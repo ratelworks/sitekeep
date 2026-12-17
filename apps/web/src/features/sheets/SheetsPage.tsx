@@ -13,6 +13,8 @@ import { useAsk } from "../../shared/ui/Ask";
 import { Dialog } from "../../shared/ui/Dialog";
 import { Icon } from "../../shared/ui/Icon";
 import { LoadingIndicator } from "../../shared/ui/LoadingIndicator";
+import { SiteReview } from "../documents/components/SiteReview";
+import { siteDrawings } from "../documents/site-drawings";
 import { sheetsApi, type SheetFilters } from "./api";
 import { SheetThumb, releaseThumbnails } from "./SheetThumb";
 import { OcrBadge } from "./OcrBadge";
@@ -167,6 +169,7 @@ export function SheetsPage() {
           <p>{t("description")}</p>
         </div>
         <div className="row sheets-head-actions">
+          <SiteReview key={project.id} pid={project.id} {...siteDrawings(sheets, selected)} />
           <a className="btn" href={sheetsApi.exportUrl(project.id, exportBase, "xlsx")} download data-testid="sheets-export-xlsx">
             <Icon name="download" size={14} /> {t("export.xlsx")}
           </a>

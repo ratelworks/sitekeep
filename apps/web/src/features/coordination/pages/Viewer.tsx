@@ -10,6 +10,9 @@ import "@sitekeephq/bim-viewer/tools.css";
 import { ApiError, api, formatDate, type ModelVersion } from "../../../shared/api/api";
 import { viewerAboutText } from "../../../shared/lib/about";
 import { BrandMark } from "../../../shared/ui/BrandMark";
+import { SiteReview } from "../../documents/components/SiteReview";
+import { siteDrawings } from "../../documents/site-drawings";
+import { sheetsApi } from "../../sheets/api";
 import { CompareDialog, ComparePanel } from "../../documents/components/ComparePanel";
 import { ModelAskPanel } from "../components/ModelAsk";
 import { publishModelAskVisibility } from "../../../shared/ai/panel-coordination";
@@ -66,6 +69,7 @@ export function ViewerPage() {
   const [askVersion, setAskVersion] = useState<string | null>(null);
   useEffect(() => publishModelAskVisibility(askOpen), [askOpen]);
   useEffect(() => () => publishModelAskVisibility(false), []);
+  const { data: drawings } = useLoad(() => sheetsApi.list(project.id, {}), [project.id]);
   const { data: models } = useLoad(() => api.models(project.id), [project.id]);
   const { data: issues, reload: reloadIssues } = useLoad(() => api.issues(project.id), [project.id]);
   // Version comparison ("Karşılaştır"): ?cmp=<old>,<new>, &ghost=1 also loads the old version.
@@ -577,6 +581,7 @@ export function ViewerPage() {
         <div ref={container} className="viewer-container" />
         <MarkupLayer mm={markups} visible={markupsOpen} />
         <div className="viewer-hud" data-tour="viewer-hud" data-loaded={loaded.length ? "" : undefined}>
+          <SiteReview key={project.id} pid={project.id} {...siteDrawings(drawings?.sheets ?? [])} />
           <button className="viewer-models-btn primary" data-tour="viewer-models" onClick={() => setModelsOpen(true)} aria-haspopup="dialog">
             {requested.length ? t("viewer.actions.modelsCount", { n: requested.length }) : t("viewer.actions.models")}
           </button>
