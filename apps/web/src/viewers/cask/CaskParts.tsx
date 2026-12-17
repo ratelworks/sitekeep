@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { CASK_PARTS, type CaskPart, type CaskSeparation, type CaskText } from "@sitekeep/shared";
+import { formatNumber } from "../../shared/lib/format";
 
 /** 파일 전체의 글자를 동시에 DOM에 넣지 않는다. */
 const PAGE_SIZE = 40;
@@ -132,7 +133,7 @@ export function CaskParts({ data, sheetId, selection, original, busy, onSelect, 
                 <input type="checkbox" checked={draft.includes(id)}
                   onChange={(e) => setDraft(e.target.checked ? [...draft, id] : draft.filter((part) => part !== id))} />
                 <span>{t(`cask.parts.${id}`)}</span>
-                <span>{count > 0 ? count.toLocaleString() : t("cask.parts.nested")}</span>
+                <span>{count > 0 ? formatNumber(count) : t("cask.parts.nested")}</span>
               </label>
             ))}
           </div>
