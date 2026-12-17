@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type DocCompareDto, type NBox, type PageRegions, type SummaryBullet, type TextChange } from "@sitekeep/shared";
@@ -188,7 +189,7 @@ export function TextDiffList({ dto, onFocus, full }: { dto: DocCompareDto; onFoc
             <div className="row small" style={{ cursor: "pointer" }} onClick={() => setOpen({ ...open, [page.page]: !isOpen })}>
               <strong>{result.kind === "pdf" ? t("compare.regions.page", { page: page.page }) : t("compare.text.text")}</strong>
               <span className="muted">{t("compare.text.pageTotals", { changed: page.changed, added: page.added, removed: page.removed })}</span>
-              <div className="spacer" />{!full && <span className="muted">{isOpen ? "▾" : "▸"}</span>}
+              <div className="spacer" />{!full && <span className="muted"><Icon name={isOpen ? "chevronDown" : "chevronRight"} /></span>}
             </div>
             {isOpen && page.changes.map((change, index) => (
               <div key={index} className="doccmp-item" onClick={() => (result.kind === "pdf" ? onFocus(change.pageB ?? change.pageA ?? page.page, change.boxB ?? change.boxA) : undefined)} style={{ cursor: result.kind === "pdf" ? "pointer" : "default" }}>

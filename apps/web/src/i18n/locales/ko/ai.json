@@ -1,0 +1,147 @@
+{
+  "actions": {
+    "cancel": "취소"
+  },
+  "mode": {
+    "options": {
+      "off": "끄기",
+      "localOnly": "완전 로컬",
+      "allowExternal": "외부 제공자 허용"
+    },
+    "badges": {
+      "off": "AI 꺼짐",
+      "localOnly": "완전 로컬 모드",
+      "allowExternal": "외부 제공자 허용됨"
+    },
+    "localOnlyHint": "AI 호출이 네트워크 밖으로 나가지 않습니다",
+    "allowExternalHint": "허용한 프로젝트에서는 데이터가 클라우드 제공자로 전송될 수 있습니다"
+  },
+  "presets": {
+    "localName": "{{label}}(로컬)",
+    "custom": {
+      "label": "직접 입력(OpenAI 호환)",
+      "dataLocation": "입력한 주소의 서버에 있습니다."
+    },
+    "cost": {
+      "low": "낮음",
+      "medium": "보통",
+      "high": "높음"
+    }
+  },
+  "tasks": {
+    "defaultClient": "AI 클라이언트",
+    "messages": {
+      "working": "{{client}}이(가) 처리 중입니다…",
+      "waiting": "AI 클라이언트에서 대기 중입니다. 연결된 클라이언트(Claude, ChatGPT 등)에 “대기 중인 CASK 작업을 처리해 줘”라고 말하세요."
+    }
+  },
+  "provider": {
+    "aria": {
+      "provider": "AI 제공자",
+      "model": "답변 모델"
+    },
+    "project": "프로젝트 제공자",
+    "projectWith": "프로젝트 제공자 · {{name}}",
+    "keyNeeded": "{{name}} · 키 필요",
+    "notAllowed": "{{name}} · 허용 안 됨",
+    "useOwnKey": "내 API 키 사용"
+  },
+  "ask": {
+    "actions": {
+      "ask": "묻기"
+    }
+  },
+  "modelAsk": {
+    "title": "모델에 묻기",
+    "compareTitle": "변경 사항에 대해 묻기",
+    "aria": {
+      "model": "모델",
+      "question": "질문",
+      "display": "표시",
+      "remove": "{{text}} 삭제"
+    },
+    "placeholder": "예: 2층 방화문",
+    "placeholderCompare": "예: 어떤 문이 바뀌었나요?",
+    "examples": {
+      "notEi60": "EI60이 아닌 문",
+      "slabArea": "슬래브는 몇 m²인가요?",
+      "wallsByStorey": "층별 벽",
+      "fireDoors": "1층 방화문"
+    },
+    "compareExamples": {
+      "changedDoors": "어떤 문이 바뀌었나요?",
+      "deletedWalls": "삭제된 벽",
+      "addedByStorey": "층별 추가 내역"
+    },
+    "messages": {
+      "searching": "검색 중…",
+      "aiWorking": "AI가 질의를 분석하는 중… {{seconds}}초",
+      "keywordAnswer": "키워드로 답했습니다. 거르기 조건을 고칠 수 있습니다.",
+      "aiFailed": "(AI를 사용할 수 없습니다: {{error}})",
+      "reportSaved": "보고서 대시보드를 저장했습니다(본인에게만 보입니다).",
+      "more_one": "… 외 객체 {{count}}개(모두 모델에서 강조 표시됨)",
+      "more_other": "… 외 객체 {{count}}개(모두 모델에서 강조 표시됨)"
+    },
+    "errors": {
+      "waitCurrent": "진행 중인 질의가 끝날 때까지 기다리세요.",
+      "tooShort": "먼저 두 글자 이상의 질문을 입력하세요."
+    },
+    "badges": {
+      "ai": "AI",
+      "quick": "빠른 결과",
+      "filter": "거르기"
+    },
+    "cached": "캐시",
+    "allModels": "열린 모든 모델({{count}})",
+    "matchCount": "객체 {{n}} / {{total}}",
+    "empty": "거르기 없음: 모든 객체.",
+    "unnamed": "(이름 없음)",
+    "firstElementsHint": "처음 5000개 객체를 선택했습니다",
+    "defaultIssueTitle": "모델 질의",
+    "actions": {
+      "addFilter": "+ 거르기",
+      "closeBuilder": "편집기 닫기",
+      "buildWithoutAi": "AI 없이 거르기 만들기",
+      "saveReport": "보고서로 저장",
+      "createIssue": "이슈 만들기"
+    },
+    "display": {
+      "options": {
+        "color": "색상",
+        "isolate": "따로 보기",
+        "none": "숨기기"
+      }
+    },
+    "fields": {
+      "type": "유형",
+      "name": "이름",
+      "material": "재료",
+      "storey": "층",
+      "class": "클래스"
+    }
+  },
+  "filterBuilder": {
+    "loading": "모델 용어를 불러오는 중…",
+    "aria": {
+      "addClass": "클래스 추가",
+      "addStorey": "층 추가",
+      "changeKind": "변경 유형",
+      "field": "항목",
+      "condition": "조건",
+      "value": "값",
+      "groupBy": "묶기 기준",
+      "total": "합계"
+    },
+    "options": {
+      "addClass": "+ 클래스",
+      "addStorey": "+ 층",
+      "addChange": "+ 변경",
+      "property": "속성…",
+      "noGrouping": "묶지 않음",
+      "groupByField": "{{field}}별",
+      "countOnly": "개수만",
+      "aggregate": "{{op}} {{field}}"
+    },
+    "placeholder": "값"
+  }
+}

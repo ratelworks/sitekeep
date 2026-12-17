@@ -1110,7 +1110,7 @@
   },
   "export": {
     "heading": "Tam Proje Dışa Aktarma",
-    "description": "Projenin verisini açık biçimlerde SiteKeep'ten alın: klasör ağacı, her dosyanın tüm versiyonları ve öznitelikleri, doküman kodu, uygunluk ve revizyon kodları, CDE durumu ve SHA-256 değeri, BCF 3.0 biçiminde sorunlar, onay adımlarıyla incelemeler, iletimler, denetim kaydı (CSV ve JSON), üyeler, roller, görev ekipleri ve klasör izinleri, bir manifest ve sağlama listesi tek bir ZIP'te. Başka bir SiteKeep kurulumuna geri yüklenebilir. Dışa aktarım arka planda hazırlanır, hazır olunca bildirim gelir; {{days}} gün indirilebilir, sonra dosyası silinir.",
+    "description": "Projenin verisini açık biçimlerde CASK'ten alın: klasör ağacı, her dosyanın tüm versiyonları ve öznitelikleri, doküman kodu, uygunluk ve revizyon kodları, CDE durumu ve SHA-256 değeri, BCF 3.0 biçiminde sorunlar, onay adımlarıyla incelemeler, iletimler, denetim kaydı (CSV ve JSON), üyeler, roller, görev ekipleri ve klasör izinleri, bir manifest ve sağlama listesi tek bir ZIP'te. Başka bir CASK kurulumuna geri yüklenebilir. Dışa aktarım arka planda hazırlanır, hazır olunca bildirim gelir; {{days}} gün indirilebilir, sonra dosyası silinir.",
     "scope": {
       "full": "Kapsam: projenin tamamı (sistem yöneticisisiniz).",
       "visible": "Kapsam: bu projede görebildikleriniz (klasör izinleri ve görev ekibi WIP kuralı geçerli). Sistem yöneticisinin dışa aktarımı her şeyi içerir.",

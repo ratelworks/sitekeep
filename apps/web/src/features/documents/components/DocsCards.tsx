@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { type FileDto, type FolderDto, type VirtualFolderDto } from "@sitekeep/shared";
@@ -37,7 +38,7 @@ export function DocsCards({
   selecting: boolean;
   /** Ticked rows as "file:<id>" / "folder:<id>". */
   checked: Set<string>;
-  iconFor(extension: string): string;
+  iconFor(extension: string): ReactNode;
   /** Approval and status badges of a file (links; a tap on them does not open the drawer). */
   badges?(file: DocsCardFile): ReactNode;
   /** Shown when there are no rows at all (null: nothing, e.g. while loading). */
@@ -72,7 +73,7 @@ export function DocsCards({
             data-tour-folder-id={f.id}
             onClick={() => (selecting ? onToggle(`folder:${f.id}`) : onOpenFolder(f.id))}
           >
-            <span aria-hidden="true">📁</span>
+            <Icon name="folder" />
             <span className="doc-card-name">{f.name}</span>
             {f.state && <span className="badge info">{f.stateLabel ?? label("folderState", f.state)}</span>}
             {!selecting && (
@@ -86,7 +87,7 @@ export function DocsCards({
       {virtualFolders.map((v) => (
         <li key={`virtual:${v.name}`} className="doc-folder virtual">
           <button type="button" className="doc-folder-main" disabled={!onVirtual} onClick={() => onVirtual?.(v.name)}>
-            <span aria-hidden="true">📁</span>
+            <Icon name="folder" />
             <span className="doc-card-name">
               {v.name}
               <span className="muted small"> · {t("page.virtual.note")}</span>

@@ -319,7 +319,7 @@
     "pages": {
       "general": {
         "title": "Yardım",
-        "body": "SiteKeep projenizin dokümanlarını, işlerini, sorunlarını ve modellerini tek yerde toplar. Sol menüden bir sayfa seçin; her sayfanın sağ üstündeki Yardım bu paneli o sayfaya göre açar.",
+        "body": "CASK projenizin dokümanlarını, işlerini, sorunlarını ve modellerini tek yerde toplar. Sol menüden bir sayfa seçin; her sayfanın sağ üstündeki Yardım bu paneli o sayfaya göre açar.",
         "tip1": "Ctrl+K ile projede her şeyi arayın.",
         "tip2": "? tuşu bütün klavye kısayollarını gösterir.",
         "tip3": "Bir şeyi yanlışlıkla sildiyseniz alttaki \"Geri al\" bildirimine basın."

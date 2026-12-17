@@ -1,0 +1,11 @@
+{
+  "entities": {
+    "feed": "데이터 연결",
+    "set": "데이터 집합"
+  },
+  "errors": {
+    "filter": "거르기 조건을 이해하지 못했습니다. 예: ProjectId eq '…' and Status eq 'open'.",
+    "unknownProperty": "{{name}}(이)라는 속성이 없습니다.",
+    "paging": "$top과 $skip은 0 또는 양의 정수여야 합니다."
+  }
+}

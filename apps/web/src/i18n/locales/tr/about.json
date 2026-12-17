@@ -1,5 +1,5 @@
 {
-  "title": "SiteKeep Hakkında",
+  "title": "CASK Hakkında",
   "fields": {
     "product": "Ürün",
     "version": "Sürüm",
@@ -12,14 +12,14 @@
   },
   "source": {
     "heading": "Kaynak Kodu",
-    "description": "SiteKeep özgür yazılımdır: GNU Affero Genel Kamu Lisansı koşullarıyla kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsiniz. Kullandığınız sürümün kaynak kodu burada yayımlanır.",
+    "description": "CASK özgür yazılımdır: GNU Affero Genel Kamu Lisansı koşullarıyla kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsiniz. Kullandığınız sürümün kaynak kodu burada yayımlanır.",
     "actions": {
       "open": "Kaynak Kodunu Al"
     }
   },
   "notices": {
     "heading": "Açık Kaynak Lisansları",
-    "description": "SiteKeep başka geliştiricilerin açık kaynak yazılımlarını içerir. Bu yazılımların lisansları ve telif hakkı bildirimleri burada listelenir.",
+    "description": "CASK başka geliştiricilerin açık kaynak yazılımlarını içerir. Bu yazılımların lisansları ve telif hakkı bildirimleri burada listelenir.",
     "actions": {
       "show": "Açık Kaynak Lisanslarını Göster"
     },

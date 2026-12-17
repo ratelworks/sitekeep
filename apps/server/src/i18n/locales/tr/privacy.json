@@ -117,7 +117,7 @@
     "name": "Silinmiş kullanıcı #{{id}}"
   },
   "export": {
-    "readme": "SiteKeep kişisel veri dışa aktarımı\nOluşturulma: {{date}}\n\nHer bölüm iki kez var: json/<bölüm>.json (makine tarafından okunabilir) ve csv/<bölüm>.csv (noktalı virgülle ayrılmış, UTF-8).\n\nBölümler (satır):\n{{sections}}\n\n{{files}}\n\nDahil olmayanlar: şifre özeti, erişim anahtarlarının değerleri, başka kişilerin kişisel verileri.\nBu dosya oluşturulduktan {{days}} gün sonra sunucudan silinir.\n",
+    "readme": "CASK kişisel veri dışa aktarımı\nOluşturulma: {{date}}\n\nHer bölüm iki kez var: json/<bölüm>.json (makine tarafından okunabilir) ve csv/<bölüm>.csv (noktalı virgülle ayrılmış, UTF-8).\n\nBölümler (satır):\n{{sections}}\n\n{{files}}\n\nDahil olmayanlar: şifre özeti, erişim anahtarlarının değerleri, başka kişilerin kişisel verileri.\nBu dosya oluşturulduktan {{days}} gün sonra sunucudan silinir.\n",
     "filesIncluded": "Yüklenen {{total}} dosya sürümünün {{count}} tanesinin içeriği files/ klasöründe (tam liste files.csv içinde).",
     "filesListed": "Yüklenen dosyalar files.csv içinde listelenir; içerikleri dahil değildir."
   },

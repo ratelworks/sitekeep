@@ -1,5 +1,5 @@
 {
-  "title": "About SiteKeep",
+  "title": "About CASK",
   "fields": {
     "product": "Product",
     "version": "Version",
@@ -12,14 +12,14 @@
   },
   "source": {
     "heading": "Source Code",
-    "description": "SiteKeep is free software: you may use, study, change and share it under the GNU Affero General Public License. The source code of the version you are using is published here.",
+    "description": "CASK is free software by Ratelworks, based on SiteKeep (7Dimensions OÜ, AGPL-3.0). You may use, study, change and share it under the GNU Affero General Public License. The source code of the version you are using is published here.",
     "actions": {
       "open": "Get the Source Code"
     }
   },
   "notices": {
     "heading": "Open-Source Licences",
-    "description": "SiteKeep includes open-source software by other authors. Their licences and copyright notices are listed here.",
+    "description": "CASK includes open-source software by other authors. Their licences and copyright notices are listed here.",
     "actions": {
       "show": "Show Open-Source Licences"
     },
@@ -27,7 +27,7 @@
       "load": "The licence list could not be loaded."
     }
   },
-  "trademark": "SiteKeep™ is a trademark of 7Dimensions OÜ.",
+  "trademark": "SiteKeep™ is a trademark of 7Dimensions OÜ. CASK is a separate product based on SiteKeep and is not an official SiteKeep product.",
   "actions": {
     "trademarkPolicy": "Trademark Policy",
     "backToSignIn": "Back to Sign In",

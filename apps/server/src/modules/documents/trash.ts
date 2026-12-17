@@ -241,13 +241,14 @@ export async function purgeFiles(
     if (v.ifcKey) keys.add(v.ifcKey);
   }
   // Viewer previews (office PDF, sheet JSON, DXF, 2D scenes) belong to one version each.
+  // sceneModelKey: 지운 2D 장면 미리보기의 모델 공간 사본 — 예전에 만든 행에만 남아 있어 함께 지운다.
   const previewKeys = versions.length
     ? (
         await db
           .select({ key: versionPreviews.storageKey, meta: versionPreviews.meta })
           .from(versionPreviews)
           .where(inArray(versionPreviews.versionId, versions.map((v) => v.id)))
-      ).flatMap((p) => [p.key, p.meta.sceneModelKey].filter((k): k is string => !!k))
+      ).flatMap((p) => [p.key, (p.meta as { sceneModelKey?: string }).sceneModelKey].filter((k): k is string => !!k))
     : [];
   await db.transaction(async (tx) => {
     await tx.delete(fileVersions).where(inArray(fileVersions.fileId, fileIds));

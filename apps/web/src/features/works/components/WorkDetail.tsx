@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -85,7 +86,7 @@ export function WorkDetail({
         </span>
         <div className="spacer" />
         <button className="ghost small" onClick={() => navigate(`/projects/${project.id}/works${keep}`)} aria-label={t("common:actions.close")}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       <div className="mono" style={{ marginTop: 4 }}>
@@ -451,7 +452,7 @@ function LinkRow({ w, l, onRemove, onSigned }: { w: WorkDetailDto; l: WorkLinkDt
       )}
       {onRemove && (
         <button className="ghost small" title={t("common:actions.remove")} onClick={onRemove}>
-          ✕
+          <Icon name="close" />
         </button>
       )}
     </div>
@@ -508,7 +509,7 @@ function Thread({ workId, count }: { workId: string; count?: number }) {
     <div style={{ marginTop: 16 }}>
       <button className="ghost small" style={{ padding: 0 }} onClick={() => setOpen(!open)} aria-expanded={open}>
         <h3 style={{ margin: 0 }}>
-          {open ? "▾" : "▸"} {t("detail.thread.title", { count: count ?? data.length - 1 })}
+          <Icon name={open ? "chevronDown" : "chevronRight"} /> {t("detail.thread.title", { count: count ?? data.length - 1 })}
         </h3>
       </button>
       {open &&

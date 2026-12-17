@@ -167,8 +167,8 @@
     "subject": "[{{code}}] {{title}}",
     "project": "Proje: {{code}}",
     "due": "Termin: {{date}}",
-    "open": "SiteKeep'te aç: {{url}}",
-    "footer": "Bu e-postayı SiteKeep bildirim ayarlarınız nedeniyle alıyorsunuz. Hesap > E-posta bildirimleri bölümünden türe göre kapatabilirsiniz."
+    "open": "CASK'te aç: {{url}}",
+    "footer": "Bu e-postayı CASK bildirim ayarlarınız nedeniyle alıyorsunuz. Hesap > E-posta bildirimleri bölümünden türe göre kapatabilirsiniz."
   },
   "delegation": {
     "notificationTitle": "Vekâleten ({{name}} adına): {{title}}",

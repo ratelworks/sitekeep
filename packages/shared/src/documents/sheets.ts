@@ -10,6 +10,34 @@ import type { CdeState } from "./cde.js";
 /** File extensions that are split into drawing sheets. */
 export const SHEET_EXTENSIONS = ["pdf", "dwg", "dxf"] as const;
 
+/** CASK가 판별한 정보의 종류. 레이어 이름과 독립적이며 한 파일 안의 모든 도곽에 같은 선택을 쓴다. */
+export const CASK_PARTS = [
+  "body", "presentation", "dimensions", "identity", "design", "instructions", "law", "management", "unresolved",
+] as const;
+export type CaskPart = (typeof CASK_PARTS)[number];
+export interface CaskText {
+  handle: string;
+  sheetId: string | null;
+  text: string;
+  x: number;
+  y: number;
+  height: number;
+  group: CaskPart;
+}
+export interface CaskSeparation {
+  schema: "cask.separation/1";
+  groups: { id: CaskPart; label: string; count: number; hasNested?: boolean }[];
+  texts: CaskText[];
+}
+
+/** 빈 선택·잘못된 종류·중복은 원본 요청이 아니다. */
+export function isCaskSelection(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  const parts = value.split(",");
+  return parts.length <= CASK_PARTS.length && new Set(parts).size === parts.length &&
+    parts.every((part) => CASK_PARTS.some((id) => id === part));
+}
+
 /** True when files with this name are drawings that become sheets. */
 export function isSheetFile(name: string): boolean {
   return (SHEET_EXTENSIONS as readonly string[]).includes(splitExtension(name).extension.toLowerCase());

@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Projeler",
-    "description": "Erişiminiz olan proje çalışma alanları. Dokümanlara, modellere ve süreçlere buradan ulaşın.",
+    "description": "Her şantiye aldığı çizimleri revizyon revizyon saklar.",
     "actions": {
       "new": "Yeni proje",
       "refresh": "Listeyi yenile",
@@ -173,7 +173,7 @@
       "template": "Şablon klasörleri, yetkileri, kodlamaları, iş akışlarını ve ISO 19650 ayarlarını getirir. Bir Enterprise modülüne ait parçalar, modül kurulu değilse atlanır.",
       "basics": "Proje kodu doküman kodlarına yazılır; kısa tutun.",
       "parties": "Şablondaki her tarafı bir firmayla eşleyin. Klasör yetkileri ve onay adımları bu firmalara verilir; görev ekibi olan her tarafın kendi çalışma alanı olur. Baş yükleniciyi (lider) seçin.",
-      "people": "SiteKeep hesabı olan kişileri ekleyin. Kişi, tarafının firmasına, onun görev ekibine ve seçtiğiniz proje rollerine katılır.",
+      "people": "CASK hesabı olan kişileri ekleyin. Kişi, tarafının firmasına, onun görev ekibine ve seçtiğiniz proje rollerine katılır.",
       "folders": "Klasör ağacı şablondan gelir. Şablon klasörlerinin altına klasör ekleyebilir, ISO 19650 durumu taşımayan klasörleri çıkarabilirsiniz.",
       "naming": "Doküman kodu standardı her dokümana çalışma aşamasından itibaren tekil bir kod verir. Liste alanlarının kodlarını düzenleyin ve örnek bir adı deneyin.",
       "codes": "Revizyon ve uygunluk kodları her sürümde tutulur. ISO 19650 P01 / C01 revizyonlarını kullanır; eski düzen sahada yaygın olan R00, R01 … düzenidir.",
@@ -206,7 +206,7 @@
       "part": "Parça",
       "appliedBy": "Uygulayan",
       "include": "Dahil",
-      "core": "SiteKeep Community",
+      "core": "CASK",
       "byModule": "SiteKeep {{module}}",
       "requiresModule": "SiteKeep {{module}} Gerekli",
       "willSkip": "Bu sunucuda atlanır; şablonun geri kalanı kurulur.",
@@ -270,7 +270,7 @@
       "admin": "Yönetici",
       "isAdmin": "Proje Yöneticisi",
       "ownCompany": "Kendi firması",
-      "noAccount": "Bu adresle SiteKeep hesabı yok: eklenmez (davetler kapalı).",
+      "noAccount": "Bu adresle CASK hesabı yok: eklenmez (davetler kapalı).",
       "groupAddress": "Ortak posta kutusu: eklenmeyecek.",
       "invite": "Hesabı Olmayan Kişileri Davet Et",
       "inviteLanguage": "Davet dili",
@@ -441,7 +441,7 @@
   "restore": {
     "action": "Projeyi Geri Yükle",
     "title": "Bir Dışa Aktarımdan Proje Geri Yükle",
-    "hint": "Bir SiteKeep proje dışa aktarımını (ZIP) yükleyin. Yeni bir proje olarak geri yüklenir: tüm versiyonları ve kodlarıyla dosyalar, durumları ve izinleriyle klasörler, üyeler (e-postayla eşleşir; burada hesabı olmayan kişiler listelenir, oluşturulmaz), roller, görev ekipleri ve sorunlar. Önce her sağlama değeri doğrulanır: değişmiş veya bozulmuş paket reddedilir.",
+    "hint": "Bir CASK proje dışa aktarımını (ZIP) yükleyin. Yeni bir proje olarak geri yüklenir: tüm versiyonları ve kodlarıyla dosyalar, durumları ve izinleriyle klasörler, üyeler (e-postayla eşleşir; burada hesabı olmayan kişiler listelenir, oluşturulmaz), roller, görev ekipleri ve sorunlar. Önce her sağlama değeri doğrulanır: değişmiş veya bozulmuş paket reddedilir.",
     "file": "Dışa aktarım paketi (ZIP)",
     "code": "Yeni projenin proje kodu",
     "name": "Proje adı (boş: paketteki ad)",

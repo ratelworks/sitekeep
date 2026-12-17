@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "sheet": "도면",
+    "set": "도면 세트",
+    "issue": "세트 발행",
+    "version": "판",
+    "merge": "병합 PDF",
+    "thumbnail": "도면 썸네일"
+  },
+  "errors": {
+    "editDenied": "이 도면을 변경하려면 폴더 편집 권한이 필요합니다.",
+    "setManageDenied": "세트를 만든 사람이나 프로젝트 관리자만 변경할 수 있습니다.",
+    "setNameTaken": "이름이 {{name}}인 도면 세트가 이미 있습니다.",
+    "emptySet": "볼 수 있는 도면이 세트에 없습니다.",
+    "notDrawing": "도면은 PDF, DWG, DXF 파일에서만 읽습니다.",
+    "unknownFolder": "선택한 폴더가 이 프로젝트에 없습니다.",
+    "notPdf": "도곽 템플릿은 PDF 도면에서만 시험할 수 있습니다.",
+    "badTemplate": "템플릿을 저장하기 전에 도면에 도곽 사각형을 그려 주세요.",
+    "badFormat": "format은 csv 또는 xlsx여야 합니다.",
+    "downloadDenied": "이 도면을 내려받을 권한이 없습니다.",
+    "mergePdfOnly": "{{name}}은(는) PDF가 아닙니다. PDF 도면만 병합할 수 있습니다."
+  },
+  "export": {
+    "listName": "도면-목록",
+    "sheetName": "도면 목록"
+  },
+  "columns": {
+    "no": "번호",
+    "number": "도면 번호",
+    "title": "제목",
+    "discipline": "공종",
+    "revision": "개정",
+    "suitability": "용도",
+    "date": "날짜",
+    "status": "상태",
+    "file": "파일",
+    "page": "쪽"
+  },
+  "states": {
+    "wip": "작업 중",
+    "shared": "공유",
+    "published": "발행",
+    "archived": "보관"
+  },
+  "flags": {
+    "returned": "반려됨",
+    "superseded": "대체됨",
+    "withdrawn": "철회됨"
+  }
+}

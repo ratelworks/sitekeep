@@ -3,6 +3,7 @@
  * documents (file versions, linked as "version" issue links). For projects that work with documents
  * only; issues with a viewpoint are still created in the model viewer.
  */
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { seededText, type IssueDto, type IssuePriority } from "@sitekeep/shared";
@@ -193,7 +194,7 @@ export function NewIssueDialog({ onClose, onCreated, initialPhotos }: { onClose(
             <span key={n} style={{ position: "relative" }} data-testid="new-issue-photo">
               <img src={p} alt={t("issueFields.photo")} style={{ height: 56, borderRadius: 6 }} />
               <button type="button" className="ghost small" aria-label={t("issueFields.removePhoto")} style={{ position: "absolute", top: 0, right: 0 }} onClick={() => setPhotos((c) => c.filter((_, i) => i !== n))}>
-                ✕
+                <Icon name="close" />
               </button>
             </span>
           ))}
@@ -210,7 +211,7 @@ export function NewIssueDialog({ onClose, onCreated, initialPhotos }: { onClose(
                 aria-label={t("issues.form.removeDocument", { name: d.name })}
                 onClick={() => setDocs((cur) => cur.filter((x) => x.versionId !== d.versionId))}
               >
-                ✕
+                <Icon name="close" />
               </button>
             </span>
           ))}

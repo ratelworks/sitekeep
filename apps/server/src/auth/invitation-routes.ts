@@ -14,6 +14,7 @@ import type { ResolvedDeps } from "../app/deps.js";
 import { invitations, projectRoles, users } from "../db/schema.js";
 import { audit } from "../core/platform/audit.js";
 import { HttpError, badRequest, forbidden, notFound } from "../core/platform/http.js";
+import { passwordLoginOpen } from "./password-login.js";
 import { passwordProblem } from "../core/security/auth.js";
 import { projectAccess, requireProjectAdmin } from "../core/security/access.js";
 import { FailureLimiter } from "../oauth/rate-limit.js";
@@ -247,12 +248,15 @@ export async function invitationRoutes(api: FastifyInstance, deps: ResolvedDeps)
         expiresAt: found.invitation.expiresAt.toISOString(),
         language: found.invitation.language,
         google: !!deps.googleAuth && !(await googleSignInRefusal(db)),
+        password: passwordLoginOpen(),
       };
     }),
   );
 
   api.post("/invitations/accept", { config: { public: true } }, async (req, reply) => {
     // G-1: the sign-in limits apply here too; a bad token counts as a failed attempt of the client IP.
+    // Google-only deployments (CDE_PASSWORD_LOGIN=off): an invitation is accepted with Google, not a new password.
+    if (!passwordLoginOpen()) throw forbidden(msg("auth:errors.passwordLoginOff"));
     await deps.signInSecurity.guard(req);
     return withToken(req, async () => {
       const body = tokenBody

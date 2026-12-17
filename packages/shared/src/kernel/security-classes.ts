@@ -63,15 +63,21 @@ const NO_RULES: SecurityClassRules = {
   allowedRoleIds: [],
 };
 
-const DEFAULT_NAMES: Record<string, { tr: string; en: string }> = {
-  open: { tr: "Açık", en: "Public" },
-  internal: { tr: "Kurum İçi", en: "Internal" },
-  sensitive: { tr: "Hassas", en: "Sensitive" },
+const DEFAULT_NAMES: Record<string, { tr: string; en: string; ko: string }> = {
+  open: { tr: "Açık", en: "Public", ko: "공개" },
+  internal: { tr: "Kurum İçi", en: "Internal", ko: "사내" },
+  sensitive: { tr: "Hassas", en: "Sensitive", ko: "민감" },
 };
+
+/** 읽는 사람 언어의 기본 이름 — CASK 는 한국어(ko)가 기본. */
+function pick(d: { tr: string; en: string; ko: string }, lang: string): string {
+  if (lang.startsWith("ko")) return d.ko;
+  return lang.startsWith("en") ? d.en : d.tr;
+}
 
 /** The list a project starts with: Açık, Kurum İçi (no public links), Hassas (every rule on). */
 export function defaultSecurityClasses(lang: string = "tr"): SecurityClass[] {
-  const name = (code: string) => (lang.startsWith("en") ? DEFAULT_NAMES[code]!.en : DEFAULT_NAMES[code]!.tr);
+  const name = (code: string) => pick(DEFAULT_NAMES[code]!, lang);
   return [
     { code: "open", name: name("open"), rank: 0, ...NO_RULES, allowedRoleIds: [] },
     { code: "internal", name: name("internal"), rank: 10, ...NO_RULES, restrictShare: true, allowedRoleIds: [] },
@@ -98,7 +104,7 @@ export const DEFAULT_SECURITY_CLASSES: readonly SecurityClass[] = defaultSecurit
  */
 export function shownSecurityClassName(c: Pick<SecurityClass, "code" | "name">, lang: string = "tr"): string {
   const d = DEFAULT_NAMES[c.code];
-  if (d && (c.name === d.tr || c.name === d.en)) return lang.startsWith("en") ? d.en : d.tr;
+  if (d && (c.name === d.tr || c.name === d.en || c.name === d.ko)) return pick(d, lang);
   return c.name;
 }
 

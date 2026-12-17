@@ -13,7 +13,7 @@ describe("modules turned on at run time", () => {
     modules.enableModules([]);
     expect(modules.webModules).toEqual([]);
     expect(edition()).toBe("Community");
-    expect(editionName()).toBe("SiteKeep Community");
+    expect(editionName()).toBe("CASK");
 
     const one = all.slice(0, 1);
     modules.enableModules(one);

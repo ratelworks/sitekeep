@@ -1,0 +1,13 @@
+{
+  "entities": {
+    "template": "템플릿"
+  },
+  "errors": {
+    "adminRequired": "프로젝트를 만들려면 시스템 관리자여야 합니다.",
+    "peopleFileUnreadable": "파일을 Excel 통합 문서(.xlsx)로 읽을 수 없습니다.",
+    "peopleFileType": ".csv 또는 .xlsx 파일로 구성원을 가져오세요."
+  },
+  "setup": {
+    "extensionUnavailable": "설치된 모듈에 설정 단계 {{id}}이(가) 없어 제외했습니다."
+  }
+}

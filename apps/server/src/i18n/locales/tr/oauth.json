@@ -7,7 +7,7 @@
     "invalidClientRequest": "Uygulamanın isteği geçersiz.",
     "publicClientNoSecret": "Açık istemcilerin gizli anahtarı yok.",
     "clientIdMissing": "Uygulama kimliği (client_id) eksik.",
-    "clientNotRegistered": "Bu uygulama SiteKeep'te kayıtlı değil. Sistem yöneticinize başvurun.",
+    "clientNotRegistered": "Bu uygulama CASK'te kayıtlı değil. Sistem yöneticinize başvurun.",
     "clientDisabled": "\"{{name}}\" uygulaması sistem yöneticisi tarafından devre dışı bırakıldı.",
     "redirectRepeated": "Yönlendirme adresi birden çok kez gönderildi.",
     "redirectMismatch": "redirect_uri ve redirect_url farklı adresler gösteriyor.",
@@ -28,7 +28,7 @@
     "client": "OAuth uygulaması"
   },
   "errorPage": {
-    "title": "Yetkilendirme Hatası · SiteKeep",
+    "title": "Yetkilendirme Hatası · CASK",
     "heading": "Uygulama Bağlanamadı"
   }
 }

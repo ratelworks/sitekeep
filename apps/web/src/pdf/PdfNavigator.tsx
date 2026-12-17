@@ -5,6 +5,7 @@
  * - Search reads each page's text layer once, lists the pages with hits, and gives the hit
  *   rectangles of the current page in PDF user space for the viewer to highlight.
  */
+import { Icon } from "../shared/ui/Icon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PDFDocumentProxy, PageViewport } from "pdfjs-dist";
@@ -190,7 +191,7 @@ export function PdfFind({ doc, page, onPage, onHits, onClose }: { doc: PDFDocume
         ↓
       </button>
       <button type="button" className="small ghost" onClick={onClose} aria-label={t("pdf.find.close")}>
-        ✕
+        <Icon name="close" />
       </button>
     </div>
   );

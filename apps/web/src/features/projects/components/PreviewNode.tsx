@@ -22,7 +22,7 @@ export function PreviewNode({ node, depth, slots }: { node: PreviewFolderDto; de
             aria-label={open ? t("wizard.preview.collapse", { name: node.name }) : t("wizard.preview.expand", { name: node.name })}
             onClick={() => setOpen(!open)}
           >
-            {open ? "▾" : "▸"}
+            <Icon name={open ? "chevronDown" : "chevronRight"} />
           </button>
         ) : (
           <span className="tree-toggle" />

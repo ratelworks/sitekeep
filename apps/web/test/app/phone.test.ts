@@ -80,7 +80,7 @@ describe("MoreMenu component", () => {
     const html = render({ defaultOpen: true });
     expect(html).toContain('class="more-menu-list" role="menu" aria-label="Diğer"');
     expect(html).toContain(
-      'role="menuitemcheckbox" aria-checked="true"><span class="more-menu-check" aria-hidden="true">✓</span><span class="more-menu-label">Seç</span>',
+      'role="menuitemcheckbox" aria-checked="true"><span class="more-menu-check" aria-hidden="true"><span class="icon material-symbols-outlined" aria-hidden="true">check</span></span><span class="more-menu-label">Seç</span>',
     );
     expect(html).toContain(
       'role="menuitem"><span class="more-menu-check" aria-hidden="true"></span><span class="more-menu-label">Klasör Ayarları</span>',
@@ -130,7 +130,7 @@ describe("DocsCards component (Dokümanlar on phones)", () => {
     const html = render({ selectedId: "f1", badges: () => createElement("span", { className: "badge ok" }, "Onaylandı") });
     expect(html).toContain('<ul class="doc-cards" aria-label="Klasör içeriği">');
     // data-tour-folder-id: the product tour points at the folder by id (#289 T1).
-    expect(html).toContain('<li class="doc-folder"><button type="button" class="doc-folder-main" data-tour-folder-id="fo1"><span aria-hidden="true">📁</span><span class="doc-card-name">01 Mimari</span>');
+    expect(html).toContain('<li class="doc-folder"><button type="button" class="doc-folder-main" data-tour-folder-id="fo1"><span class="icon material-symbols-outlined" aria-hidden="true">folder</span><span class="doc-card-name">01 Mimari</span>');
     expect(html).toContain('<span class="badge info">Paylaşılan</span>');
     expect(html).toContain('<li class="doc-card selected">');
     expect(html).toContain('<span class="doc-card-icon" aria-hidden="true">📕</span>');

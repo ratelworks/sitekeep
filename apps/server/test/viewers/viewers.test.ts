@@ -2,7 +2,8 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import * as engine from "../../src/cask/engine.js";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { and, eq } from "drizzle-orm";
 import { PDFDocument, StandardFonts } from "pdf-lib";
@@ -18,7 +19,6 @@ import { LocalStorage } from "../../src/core/platform/storage.js";
 import { Converters, ConverterTimeoutError, findSoffice, type ProcessRunner } from "../../src/previews/converters.js";
 import { officeText, pptxText } from "../../src/previews/office-text.js";
 import { cleanDxfText, decodeText, dxfInfo, parseSheet } from "../../src/previews/preview-worker.js";
-import { decodeScene, SCENE_VERSION } from "../../src/previews/scene-worker.js";
 
 // ---------------------------------------------------------------------------
 // Fixtures
@@ -308,6 +308,38 @@ describe("viewer API", () => {
     folderId = f.json().id;
   });
 
+  it("같은 현장 CAD의 판·순서와 검토 권한을 보존한다", async () => {
+    const a = await upload("Site-A.dwg", Buffer.from("AC1032 example"));
+    const b = await upload("Site-B.dxf", Buffer.from(dxf([])));
+    const other = await upload("Site-C.txt", Buffer.from("text"));
+    const root = `/projects/${pid}/cask/site`;
+    const run = (versions: string[]) => app.inject({ method: "POST", url: "/api/v1" + root, headers: { cookie }, payload: { versions } });
+    const build = vi.spyOn(engine, "caskSite").mockResolvedValue(Buffer.from("<!doctype html><title>Site</title>"));
+    vi.stubEnv("CASK_ENGINE_URL", "http://localhost");
+    try {
+      expect((await run([])).statusCode).toBe(400);
+      expect((await run([a, a])).statusCode).toBe(400);
+      expect((await run([a, other])).statusCode).toBe(400);
+      expect(build).not.toHaveBeenCalled();
+      const started = await run([b, a]);
+      expect(started.statusCode, started.body).toBe(202);
+      const path = root + "/" + started.json().id;
+      await vi.waitFor(async () => expect((await call("GET", path)).json().state).toBe("ready"));
+      expect(build.mock.calls[0]![0].map((f) => f.extension)).toEqual(["dxf", "dwg"]);
+      expect((await call("GET", path.replace(pid, crypto.randomUUID()))).statusCode).toBe(404);
+      expect((await app.inject({ method: "GET", url: "/api/v1" + path + "/view" })).statusCode).toBe(401);
+      const view = await call("GET", path + "/view");
+      expect(view.statusCode).toBe(200);
+      expect(view.headers["content-security-policy"]).toContain("sandbox allow-scripts");
+      expect(view.headers["cache-control"]).toContain("no-store");
+      expect(view.body).toContain("<title>Site</title>");
+      expect((await call("GET", path + "/view")).statusCode).toBe(404);
+    } finally {
+      build.mockRestore();
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("indexes docx text, then makes the page-layout PDF when a converter is configured", async () => {
     mode = "ok";
     pdfText = "Ofis belgesi";
@@ -445,32 +477,6 @@ describe("viewer API", () => {
     const out = await call("GET", `/projects/${pid}/versions/${dwg}/preview/dxf`);
     expect(out.body).toContain("Aks A-1 kolon");
 
-    // The prebuilt 2D scene follows the DXF: gzip container, ETag revalidation.
-    expect(preview(s, "scene")).toMatchObject({ status: "ready", meta: { scene: { format: SCENE_VERSION, model: null } } });
-    expect(preview(s, "scene")!.meta.sceneModelKey).toBeUndefined();
-    const sc = await call("GET", `/projects/${pid}/versions/${dwg}/preview/scene`);
-    expect(sc.statusCode).toBe(200);
-    expect(sc.headers["content-encoding"]).toBe("gzip");
-    expect(sc.headers["cache-control"]).toBe("private, no-cache");
-    const packed = gunzipSync(sc.rawPayload);
-    expect(Number(sc.headers["x-scene-bytes"])).toBe(packed.length);
-    const { scene, header } = decodeScene(packed);
-    expect(scene.batches.length).toBeGreaterThan(0);
-    expect(scene.hasMissingChars).toBe(false);
-    expect(header.acadver).toBe("AC1032");
-    const again = await call("GET", `/projects/${pid}/versions/${dwg}/preview/scene`, { "if-none-match": String(sc.headers.etag) });
-    expect(again.statusCode).toBe(304);
-
-    // A scene of an older format (before frozen layers were built) is built again when the drawing is opened.
-    const [row] = await handle.db.select().from(versionPreviews).where(and(eq(versionPreviews.versionId, dwg), eq(versionPreviews.kind, "scene")));
-    await handle.db
-      .update(versionPreviews)
-      .set({ meta: { ...row!.meta, scene: { ...row!.meta.scene!, format: 1 } } })
-      .where(and(eq(versionPreviews.versionId, dwg), eq(versionPreviews.kind, "scene")));
-    expect(preview(await status(dwg), "scene")!.status).toBe("pending");
-    await jobs.drain();
-    expect(preview(await status(dwg), "scene")).toMatchObject({ status: "ready", meta: { scene: { format: SCENE_VERSION } } });
-
     const dxfVid = await upload("Kesit.dxf", Buffer.from(dxf([{ type: "TEXT", value: "Döşeme kotu +3.50" }], "  9\n$ACADVER\n  1\nAC1027\n")));
     await jobs.drain();
     expect(preview(await status(dxfVid), "dxf")).toMatchObject({ status: "ready", meta: { original: true, encoding: "utf-8", repairs: 0 } });
@@ -486,15 +492,13 @@ describe("viewer API", () => {
     expect(preview(fs1, "dxf")).toMatchObject({ status: "ready", meta: { repairs: 1, cad: { status: "ok", entities: 1 } } });
     expect(preview(fs1, "dxf")!.meta.original).toBeUndefined();
     expect((await call("GET", `/projects/${pid}/versions/${fixVid}/preview/dxf`)).body).toContain("Kesit A-A Ölçek 1/50");
-    expect(preview(fs1, "scene")).toMatchObject({ status: "ready" });
 
-    // Civil 3D drawing: checked, no scene; the viewer shows its card.
+    // Civil 3D drawing: checked; the viewer shows its card.
     mode = "civil";
     const civil = await upload("Aliyman.dwg", Buffer.from("AC1024 civil"));
     await jobs.drain();
     const cs = await status(civil);
     expect(preview(cs, "dxf")).toMatchObject({ status: "ready", meta: { cad: { status: "civil3d", aeccClasses: 3, entities: 0, converterErrors: 300 } } });
-    expect(preview(cs, "scene")).toBeUndefined();
 
     mode = "missing";
     const v2 = await upload("Diğer.dwg", Buffer.from("fake"));

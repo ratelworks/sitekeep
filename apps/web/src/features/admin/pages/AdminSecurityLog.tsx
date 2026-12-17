@@ -66,7 +66,7 @@ export function SecurityAlertCards({ onShowEvent }: { onShowEvent?: (auditId: nu
       {data.map((a) => {
         const { title, body } = text(a);
         return (
-          <div key={a.id} className="card security-alert" style={{ borderLeft: "4px solid var(--danger)" }} data-testid={`security-alert-${a.rule}`}>
+          <div key={a.id} className="card security-alert" data-testid={`security-alert-${a.rule}`}>
             <div className="row wrap" style={{ gap: 12, alignItems: "flex-start" }}>
               <div style={{ flex: "1 1 320px" }}>
                 <div className="row wrap" style={{ gap: 6 }}>

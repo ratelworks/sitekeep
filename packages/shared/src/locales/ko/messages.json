@@ -1,0 +1,581 @@
+{
+  "aiPresets": {
+    "ollama": {
+      "dataLocation": "이 서버 또는 네트워크 안의 GPU 서버에 있습니다. 데이터가 네트워크 밖으로 나가지 않습니다.",
+      "note": "KVKK 기준으로 가장 안전한 선택입니다. DeepSeek, Qwen 오픈 웨이트 모델을 Ollama로 로컬에서 실행합니다."
+    },
+    "vllm": {
+      "dataLocation": "네트워크 안의 서버에 있습니다. 데이터가 네트워크 밖으로 나가지 않습니다.",
+      "note": "도구 호출을 쓰려면 서버를 --enable-auto-tool-choice와 알맞은 --tool-call-parser로 시작하세요."
+    },
+    "lmstudio": {
+      "dataLocation": "이 컴퓨터에 있습니다. 데이터가 네트워크 밖으로 나가지 않습니다."
+    },
+    "deepseek": {
+      "dataLocation": "중화인민공화국에 있는 DeepSeek 서버에 있습니다 (개인정보 처리방침 기준).",
+      "kvkk": "프로젝트 내용이 튀르키예 밖의 서버로 전송됩니다(KVKK 제9조). 명시적 동의나 그 밖의 유효한 전송 근거가 필요합니다. 민감한 프로젝트에는 로컬 모델을 쓰세요. DeepSeek 클라우드 API는 데모나 민감하지 않은 프로젝트에만 쓰세요. KVKK 기준으로 안전한 방법은 DeepSeek / Qwen 오픈 웨이트 모델을 Ollama로 로컬에서 실행하는 것입니다.",
+      "note": "reasoning_content 필드는 답변이나 JSON에 섞이지 않습니다. 예전 deepseek-chat / deepseek-reasoner 이름은 2026년 7월 24일에 없어졌으며, 모델 ID는 편집할 수 있습니다. Ollama의 deepseek-v4 \":cloud\" 태그도 클라우드에서 실행됩니다."
+    },
+    "openai": {
+      "dataLocation": "미국에 있는 OpenAI 서버에 있습니다. 데이터 상주가 필요한 프로젝트는 EU 같은 지역을 고를 수 있습니다 (튀르키예 지역은 없음).",
+      "kvkk": "프로젝트 내용이 튀르키예 밖의 서버로 전송됩니다(KVKK 제9조). 명시적 동의나 그 밖의 유효한 전송 근거가 필요합니다. 민감한 프로젝트에는 로컬 모델을 쓰세요."
+    },
+    "gemini": {
+      "dataLocation": "Google의 글로벌 인프라에 있습니다 (Gemini API는 지역 선택이 없음). 무료 등급에서는 프롬프트가 제품 개발에 쓰일 수 있습니다.",
+      "kvkk": "프로젝트 내용이 튀르키예 밖의 서버로 전송됩니다(KVKK 제9조). 명시적 동의나 그 밖의 유효한 전송 근거가 필요합니다. 민감한 프로젝트에는 로컬 모델을 쓰세요. 유료 등급만 쓰세요.",
+      "note": "OpenAI 호환 엔드포인트(베타)입니다. Gemini 3에서는 사고 기능을 끌 수 없습니다."
+    },
+    "anthropic": {
+      "dataLocation": "Anthropic 서버에 있습니다 (기본은 글로벌, 선택하면 미국만).",
+      "kvkk": "프로젝트 내용이 튀르키예 밖의 서버로 전송됩니다(KVKK 제9조). 명시적 동의나 그 밖의 유효한 전송 근거가 필요합니다. 민감한 프로젝트에는 로컬 모델을 쓰세요.",
+      "note": "JSON 모드가 없습니다. 프롬프트로 JSON을 요청하고 애플리케이션이 추출합니다."
+    },
+    "mistral": {
+      "dataLocation": "EU/EFTA에 있는 Mistral 데이터 센터에 있습니다 (api.eu.mistral.ai 주소를 쓸 때 보장).",
+      "kvkk": "프로젝트 내용이 튀르키예 밖의 서버로 전송됩니다(KVKK 제9조). 명시적 동의나 그 밖의 유효한 전송 근거가 필요합니다. 민감한 프로젝트에는 로컬 모델을 쓰세요."
+    },
+    "groq": {
+      "dataLocation": "미국(Google Cloud)에 있는 Groq 서버에 있습니다. 기본 보관 기간은 30일입니다.",
+      "kvkk": "프로젝트 내용이 튀르키예 밖의 서버로 전송됩니다(KVKK 제9조). 명시적 동의나 그 밖의 유효한 전송 근거가 필요합니다. 민감한 프로젝트에는 로컬 모델을 쓰세요."
+    },
+    "openrouter": {
+      "dataLocation": "OpenRouter(미국)를 거쳐 선택한 모델의 제공자에게 전달됩니다. 지역은 모델에 따라 다릅니다.",
+      "kvkk": "프로젝트 내용이 튀르키예 밖의 서버로 전송됩니다(KVKK 제9조). 명시적 동의나 그 밖의 유효한 전송 근거가 필요합니다. 민감한 프로젝트에는 로컬 모델을 쓰세요.",
+      "note": "키 하나로 여러 모델을 쓸 수 있습니다. 모델 ID는 provider/model 형식입니다."
+    },
+    "azure-openai": {
+      "dataLocation": "선택한 Azure 지역에 있습니다. 글로벌 배포는 어느 지역에서든 데이터를 처리할 수 있고, 데이터 존(EU) 배포는 EU 안에 머뭅니다.",
+      "kvkk": "지역이 튀르키예 밖이면 프로젝트 내용이 해외로 전송됩니다(KVKK 제9조).",
+      "note": "주소를 내 리소스 이름으로, 모델 칸을 내 배포 이름으로 바꾸세요."
+    }
+  },
+  "attributes": {
+    "required": "\"{{name}}\"은(는) 필수입니다.",
+    "notDefined": "\"{{name}}\"은(는) 이 폴더에 정의된 속성이 아닙니다. 프로젝트 관리자가 자유 속성을 꺼 두었습니다.",
+    "notAnOption": "\"{{value}}\"은(는) \"{{name}}\"에 쓸 수 있는 선택지가 아닙니다. 허용 값: {{options}}.",
+    "date": "\"{{name}}\"은(는) \"{{value}}\"이(가) 아니라 올바른 날짜(YYYY-MM-DD)여야 합니다.",
+    "number": "\"{{name}}\"은(는) \"{{value}}\"이(가) 아니라 숫자여야 합니다.",
+    "tooLong": "\"{{name}}\"은(는) 최대 {{max}}자까지 쓸 수 있습니다.",
+    "definition": {
+      "nameEmpty": "속성 이름은 비워 둘 수 없습니다.",
+      "noOptions": "드롭다운 목록에는 선택지가 하나 이상 있어야 합니다.",
+      "emptyOption": "선택지는 비워 둘 수 없습니다.",
+      "duplicateOption": "같은 선택지가 두 번 입력되었습니다."
+    }
+  },
+  "capacity": {
+    "tiers": {
+      "trial": "체험",
+      "small": "소규모",
+      "medium": "중규모",
+      "large": "대규모",
+      "enterprise": "엔터프라이즈"
+    },
+    "tierDatabase": {
+      "trial": "같은 기기",
+      "small": "같은 기기",
+      "medium": "같은 기기, 별도 디스크 권장",
+      "large": "별도 디스크, 별도 서버 권장",
+      "enterprise": "사전 검토 필요: 별도 데이터베이스 서버"
+    },
+    "requirements": {
+      "os64": "64비트 운영체제",
+      "network": "네트워크: 100 Mbit/s 이상, 큰 IFC 파일은 1 Gbit/s",
+      "ssd": "SSD 데이터 디스크 (일반 하드디스크 아님)",
+      "backup": "별도 백업 대상 (NAS / SFTP / S3). 데이터 디스크 용량에 포함되지 않습니다",
+      "fixedCores": "가상 머신의 전용 코어. 공유 “버스트” 프로세서가 아님"
+    },
+    "findings": {
+      "usersBelowSmallest_one": "사용자 {{count}}명 · 서버가 가장 작은 등급에도 못 미칩니다",
+      "usersBelowSmallest_other": "사용자 {{count}}명 · 서버가 가장 작은 등급에도 못 미칩니다",
+      "users_one": "사용자 {{count}}명 · 서버는 {{max}}명 규모입니다",
+      "users_other": "사용자 {{count}}명 · 서버는 {{max}}명 규모입니다",
+      "overLimit": "한도를 넘었습니다. {{upgrade}}",
+      "nearLimit": "한도에 가까워지고 있습니다. 하드웨어 증설을 계획하세요. {{upgrade}}",
+      "ok": "정상입니다.",
+      "upgrade": "{{tier}} 등급: vCPU {{vcpu}}개 이상, RAM {{ram}} GB 이상.",
+      "upgradeEnterprise": "엔터프라이즈 설치는 7D와 사전 검토를 진행하세요.",
+      "memory": "RAM {{ram}} GB · {{tier}} 등급은 {{need}} GB가 필요합니다",
+      "memoryOk": "RAM {{ram}} GB",
+      "memoryAction": "RAM을 {{need}} GB 이상으로 늘리세요.",
+      "cpu": "vCPU {{cpu}}개 · {{tier}} 등급은 vCPU {{need}}개가 필요합니다",
+      "cpuOk": "vCPU {{cpu}}개",
+      "cpuAction": "프로세서를 vCPU {{need}}개 이상으로 늘리세요.",
+      "disk": "데이터 디스크 {{used}}% 사용 중",
+      "diskAction": "데이터 디스크를 늘리거나 유지 관리에서 파생 파일을 정리하세요.",
+      "testMissing": "용량 시험을 실행한 적이 없습니다",
+      "testMissingAction": "실시간 시험 실행으로 측정하세요.",
+      "testOld_one": "마지막 시험이 {{count}}일 전입니다",
+      "testOld_other": "마지막 시험이 {{count}}일 전입니다",
+      "testOldAction": "시험을 다시 실행하세요.",
+      "testRecent": "마지막 시험이 최신입니다",
+      "measured": "측정값: 등록 사용자 약 {{measured}}명 · 활성 {{active}}명",
+      "measuredAction": "측정된 용량이 활성 사용자에게 충분하지 않습니다. 하드웨어를 증설하세요."
+    }
+  },
+  "chains": {
+    "pattern": {
+      "empty": "패턴은 비워 둘 수 없습니다.",
+      "braces": "패턴의 { } 짝이 맞지 않습니다.",
+      "counter": "번호 패턴에는 카운터가 정확히 하나 있어야 합니다. 예: {0000}.",
+      "noCounter": "폴더 패턴에는 카운터를 넣을 수 없습니다.",
+      "dotDot": "폴더 패턴에는 \"..\"를 넣을 수 없습니다."
+    },
+    "partyOutcomeLabel": "{{party}} {{outcome}}",
+    "partyPrefix": {
+      "designer": "설계자",
+      "contractor": "시공사",
+      "consultant": "컨설턴트",
+      "client": "발주처"
+    },
+    "partyOutcome": {
+      "approved": "승인",
+      "approved_with_comments": "의견부 승인",
+      "info": "참고용",
+      "revise": "수정 후 재제출",
+      "rejected": "반려"
+    }
+  },
+  "companyCode": {
+    "invalid": "회사 코드는 영문자나 숫자 2~8자여야 합니다 (예: PAS)."
+  },
+  "documents": {
+    "submittalTypes": {
+      "MOS": "자재 승인 제출",
+      "NUM": "견본",
+      "UCZ": "시공 상세도",
+      "YB": "공법 설명서",
+      "IP": "공정표",
+      "ISG": "보건 및 안전",
+      "TR": "기술 보고서 / 계산서",
+      "PMR": "정기 점검",
+      "KS": "품질 / 시험",
+      "IKOF": "공사 검측 승인 양식",
+      "BAS": "참고용 제출",
+      "MKF": "현장 자재 검수"
+    },
+    "submittalDisciplines": {
+      "MIM": "건축",
+      "INS": "토목 / 구조",
+      "GEO": "지반",
+      "MEK": "기계",
+      "ELK": "전기",
+      "ALT": "기반 시설",
+      "PEY": "조경",
+      "GNL": "일반"
+    },
+    "suitability": {
+      "S0": "S0 · 작업 중 (WIP)",
+      "S1": "S1 · 협업 조정용",
+      "S2": "S2 · 참고용",
+      "S3": "S3 · 검토 및 의견용",
+      "S4": "S4 · 승인용",
+      "A": "A · 승인됨 (발행)",
+      "B": "B · 부분 승인",
+      "A1": "A1 · 승인됨 (발행)",
+      "B1": "B1 · 부분 승인",
+      "CR": "CR · 준공 기록"
+    }
+  },
+  "forms": {
+    "template": {
+      "noSections": "구역이 하나 이상 필요합니다.",
+      "duplicateSectionId": "구역 ID가 두 번 쓰였습니다: {{id}}.",
+      "emptySectionTitle": "구역 제목은 비워 둘 수 없습니다.",
+      "duplicateItemId": "항목 ID가 두 번 쓰였습니다: {{id}}.",
+      "emptyItemLabel": "{{id}}: 항목 글은 비워 둘 수 없습니다.",
+      "emptyOptions": "\"{{item}}\": 선택지 목록이 비어 있습니다.",
+      "duplicateOption": "\"{{item}}\": 같은 선택지가 두 번 적혀 있습니다.",
+      "failOptionMissing": "\"{{item}}\": \"부적합\" 선택지가 목록에 없습니다.",
+      "minAboveMax": "\"{{item}}\": 최솟값이 최댓값보다 큽니다.",
+      "noColumns": "\"{{item}}\": 표에는 열이 하나 이상 필요합니다.",
+      "duplicateColumnId": "\"{{item}}\": 열 ID는 중복될 수 없습니다.",
+      "emptyColumnLabel": "\"{{item}}\": 열 이름은 비워 둘 수 없습니다.",
+      "columnNoOptions": "\"{{item}}\": \"{{column}}\" 열에 선택지가 없습니다.",
+      "scoreSource": "\"{{item}}\": 점수는 예/아니요 항목({{ref}})에서만 계산됩니다."
+    },
+    "values": {
+      "cell": "{{item}} / {{row}}행 / {{column}}",
+      "notNumber": "\"{{label}}\"은(는) 숫자여야 합니다.",
+      "belowMin": "\"{{label}}\"은(는) {{min}}{{unit}} 이상이어야 합니다 (입력값 {{value}}).",
+      "aboveMax": "\"{{label}}\"은(는) {{max}}{{unit}} 이하여야 합니다 (입력값 {{value}}).",
+      "required": "\"{{label}}\"은(는) 필수입니다.",
+      "yesNo": "\"{{label}}\"에 예, 아니요, 해당 없음 중 하나를 선택해 주세요.",
+      "naNotAllowed": "\"{{label}}\"에는 \"해당 없음\"을 선택할 수 없습니다.",
+      "notText": "\"{{label}}\"은(는) 글이어야 합니다.",
+      "textTooLong_one": "\"{{label}}\"은(는) 최대 {{count}}자까지 쓸 수 있습니다.",
+      "textTooLong_other": "\"{{label}}\"은(는) 최대 {{count}}자까지 쓸 수 있습니다.",
+      "dateFormat": "\"{{label}}\"은(는) 올바른 날짜(YYYY-MM-DD)여야 합니다.",
+      "date": "\"{{label}}\"은(는) 올바른 날짜여야 합니다.",
+      "choice": "\"{{label}}\"에 올바른 선택지를 골라 주세요.",
+      "multiChoice": "\"{{label}}\"의 선택지는 목록에서 골라야 합니다.",
+      "invalid": "\"{{label}}\"이(가) 올바르지 않습니다.",
+      "tooManyPhotos_one": "\"{{label}}\"에는 사진을 최대 {{count}}장까지 추가할 수 있습니다.",
+      "tooManyPhotos_other": "\"{{label}}\"에는 사진을 최대 {{count}}장까지 추가할 수 있습니다.",
+      "tableRows": "\"{{label}}\"의 표 행이 올바르지 않습니다.",
+      "tooManyRows_one": "\"{{label}}\"은(는) 최대 {{count}}행까지 가능합니다.",
+      "tooManyRows_other": "\"{{label}}\"은(는) 최대 {{count}}행까지 가능합니다."
+    },
+    "numberPattern": {
+      "unknownToken": "알 수 없는 필드: {{token}}. 사용 가능: {PROJE} {KOD} {YYYY} {YY} {MM} {KONUM} {000}.",
+      "noSequence": "번호 형식에는 순번 필드가 정확히 하나 있어야 합니다. 예: {0000}.",
+      "tooLong_one": "번호 형식은 최대 {{count}}자까지 가능합니다.",
+      "tooLong_other": "번호 형식은 최대 {{count}}자까지 가능합니다."
+    },
+    "print": {
+      "km": "km {{value}}",
+      "score": "{{value}}%"
+    },
+    "flow": {
+      "opener": "양식을 여는 사람",
+      "filler": "1. {{who}} 작성",
+      "byAttribute": "{{attribute}} 필드 기준",
+      "toStep": "{{step}}단계로",
+      "closes": "종결",
+      "returnsTo": "{{step}}단계로 반려",
+      "days_one": "{{count}}일",
+      "days_other": "{{count}}일",
+      "fills": "작성 항목: {{fields}}",
+      "notifyApproved": "승인 시 알림: {{who}}",
+      "notifyReturned": "반려 시 알림: {{who}}",
+      "statusNote": "상태: 승인되면 종결, 작성자에게 반려되면 초안",
+      "outcome": {
+        "approved": "승인",
+        "approved_with_comments": "의견부 승인",
+        "info": "확인",
+        "revise": "수정 요청",
+        "rejected": "반려"
+      }
+    }
+  },
+  "intake": {
+    "noText": "텍스트 층이 없습니다. 필드를 직접 채우거나 OCR / 이미지 모델을 추가하세요."
+  },
+  "letters": {
+    "translationMissing": "{{number}}: 서한이 {{language}}(으)로 인쇄됩니다. 번역에서 이 언어의 제목과 내용을 입력해 주세요."
+  },
+  "locations": {
+    "invalidKm": "km 값이 올바르지 않습니다.",
+    "invalidKmValue": "km 값이 올바르지 않습니다: \"{{value}}\". 예: 12+345.6 또는 12.3456"
+  },
+  "modelQuery": {
+    "fields": {
+      "class": "클래스",
+      "storey": "층",
+      "type": "유형",
+      "name": "이름",
+      "material": "재료",
+      "globalId": "GlobalId",
+      "change": "변경"
+    },
+    "chips": {
+      "class": "클래스: {{value}}",
+      "storey": "층: {{value}}",
+      "filter": "{{field}} {{op}} {{value}}",
+      "filterNoValue": "{{field}} {{op}}",
+      "groupBy": "{{field}}별",
+      "aggregate": "{{op}} {{field}}"
+    }
+  },
+  "modules": {
+    "offMessage": "이 프로젝트에서는 {{module}} 모듈이 꺼져 있어 새 기록을 만들 수 없습니다. 기존 기록은 열 수 있습니다. 프로젝트 관리자가 프로젝트 설정 → 모듈에서 켤 수 있습니다.",
+    "help": {
+      "correspondence": "받은 공식 서한과 보낸 공식 서한, 회신 흐름, 등기 이메일(KEP), 이메일.",
+      "rfi": "RFI와 RFI 목록.",
+      "submittals": "제출 항목, 패키지, 제출 목록.",
+      "meetings": "회의, 회의록, 조치 사항.",
+      "transmittals": "송부와 송부 표지.",
+      "issues": "현장과 모델에서 제기한 이슈.",
+      "reviews": "문서 검토와 승인 흐름.",
+      "forms": "현장 양식, 점검표, 양식 템플릿.",
+      "coordination": "모델 세트, 간섭 검사, 정보 요구 사항 점검(IDS).",
+      "schedule": "공정표, 간트 차트, 4D.",
+      "spec": "시방서 PDF로 만든 제출 목록 초안.",
+      "reports": "보고서: 구역별 목록과 CSV 내보내기. 플랫폼 모듈이 있으면 보고서 대시보드와 템플릿도 제공합니다."
+    }
+  },
+  "naming": {
+    "partCount_one": "이름은 {{expected}}개 필드여야 하는데 {{count}}개입니다 (구분 기호 \"{{delimiter}}\").",
+    "partCount_other": "이름은 {{expected}}개 필드여야 하는데 {{count}}개입니다 (구분 기호 \"{{delimiter}}\").",
+    "fieldProblem": "{{field}}: {{problem}}",
+    "noMatch": "이름이 표준을 따르지 않습니다.",
+    "tooLong": "이름이 {{length}}자입니다. 확장자를 뺀 최대 {{count}}자까지 가능합니다.",
+    "field": {
+      "missing": "없음",
+      "notAllowed": "\"{{value}}\"은(는) 허용된 값이 아닙니다",
+      "digits": "{{digits}}자리 숫자여야 합니다",
+      "minLength_one": "{{count}}자 이상",
+      "minLength_other": "{{count}}자 이상",
+      "maxLength_one": "{{count}}자 이하",
+      "maxLength_other": "{{count}}자 이하",
+      "notForParent": "\"{{value}}\"은(는) {{field}} \"{{parent}}\"와(과) 함께 쓸 수 없습니다",
+      "charset": {
+        "alphanumeric": "대문자 A–Z와 숫자만",
+        "alphabetic": "대문자 A–Z만",
+        "numeric": "숫자만"
+      }
+    },
+    "standard": {
+      "nameEmpty": "표준 이름이 비어 있습니다.",
+      "delimiter": "구분 기호는 한 글자여야 합니다.",
+      "noFields": "필드가 하나 이상 필요합니다.",
+      "noNameField": "이름에는 필드가 하나 이상 있어야 합니다.",
+      "fieldNameEmpty": "필드 이름이 비어 있습니다.",
+      "duplicateField": "\"{{field}}\" 필드가 두 번 정의되었습니다.",
+      "emptyList": "\"{{field}}\"의 값 목록이 비어 있습니다.",
+      "codeHasDelimiter": "\"{{field}}\" 필드의 코드 \"{{code}}\"에 구분 기호가 들어 있습니다.",
+      "codeDelimiterEdge": "\"{{field}}\" 필드의 코드 \"{{code}}\"는 구분 기호로 시작하거나 끝날 수 없습니다.",
+      "digits": "\"{{field}}\"의 자릿수는 1~12여야 합니다.",
+      "digitRange": "\"{{field}}\"의 최소/최대 자릿수는 1~12 사이여야 합니다 (최소 ≤ 최대).",
+      "maxLength": "이름의 최대 길이는 1 이상의 정수여야 합니다.",
+      "dependsOn": "\"{{field}}\"은(는) \"{{parent}}\"에 의존하는데, 그 필드는 이름에서 앞에 있는 목록 필드여야 합니다.",
+      "parentCodes": "\"{{field}}\"이(가) \"{{parent}}\"에 없는 코드를 가리킵니다: {{codes}}.",
+      "charset": "\"{{field}}\"의 문자 집합을 알 수 없습니다."
+    }
+  },
+  "oauth": {
+    "scopeHints": {
+      "bcf": "내 권한으로 BCF API를 통해 이슈, 의견, 시점을 읽고 쓸 수 있습니다.",
+      "documents": "OpenCDE 문서 API를 통해 내가 고른 폴더에 파일과 새 판을 올릴 수 있고, 내가 선택한 문서를 보고 내려받을 수 있습니다.",
+      "documentsRead": "OpenCDE 문서 API를 통해 내가 선택한 문서만 보고 내려받을 수 있습니다. 올릴 수는 없습니다.",
+      "read": "내 권한으로 내 프로젝트, 폴더, 파일, 기록을 볼 수 있습니다.",
+      "write": "내 권한으로 기록을 만들고 바꾸며 파일을 올릴 수 있습니다."
+    },
+    "clientTypeHints": {
+      "public": "데스크톱과 브라우저 애플리케이션입니다. 비밀 키가 없으며 PKCE(S256)가 필요합니다.",
+      "confidential": "자체 서버에서 실행되거나 비밀 키를 보관할 수 있는 애플리케이션입니다. PKCE는 선택입니다."
+    }
+  },
+  "office": {
+    "editors": {
+      "none": "끔",
+      "onlyoffice": "ONLYOFFICE Docs",
+      "collabora": "Collabora Online"
+    },
+    "converters": {
+      "auto": "자동",
+      "none": "끔",
+      "onlyoffice": "ONLYOFFICE (ConvertService)",
+      "collabora": "Collabora (convert-to)",
+      "gotenberg": "Gotenberg",
+      "local": "서버의 LibreOffice (soffice)"
+    }
+  },
+  "paramChange": {
+    "lost_one": "이전 매개변수 변경이 이 판에서 빠졌습니다: {{title}} (객체 {{count}}개)",
+    "lost_other": "이전 매개변수 변경이 이 판에서 빠졌습니다: {{title}} (객체 {{count}}개)"
+  },
+  "privacy": {
+    "statement": "이 서버는 스스로 데이터를 밖으로 보내지 않으며 제품 사용 데이터(원격 측정)도 수집하지 않습니다. 관리자가 명시적으로 허용한 프로젝트에 한해, 허용된 동안에만 데이터가 외부 AI 제공자에게 전달됩니다."
+  },
+  "register": {
+    "typeEmpty": "유형이 비어 있습니다.",
+    "typeUnknown": "알 수 없는 유형: \"{{value}}\".",
+    "disciplineEmpty": "공종이 비어 있습니다.",
+    "disciplineUnknown": "알 수 없는 공종: \"{{value}}\".",
+    "descriptionEmpty": "설명이 비어 있습니다."
+  },
+  "roles": {
+    "packages": {
+      "idare": {
+        "label": "발주처",
+        "description": "공유·발행된 모든 것을 보고 표시할 수 있으며, 승인 단계를 통해 발행된 내용을 관리합니다."
+      },
+      "musavir": {
+        "label": "컨설턴트",
+        "description": "공유된 내용을 보고 표시할 수 있고 검토 단계에서 승인하며, 발행·보관된 내용을 내려받습니다."
+      },
+      "tasarimci": {
+        "label": "설계자",
+        "description": "자기 작업 구역을 관리하고 검토를 거쳐 공유로 보내며, 발행된 내용을 내려받습니다."
+      },
+      "yuklenici": {
+        "label": "시공사",
+        "description": "자기 구역을 관리하고 공유로 보내며(RFI와 제출 요청), 발행된 내용을 내려받습니다."
+      }
+    },
+    "access": {
+      "reason": {
+        "projectAdmin": "프로젝트 관리자로서 모든 폴더를 관리합니다",
+        "systemAdmin": "시스템 관리자로서 모든 폴더를 관리합니다",
+        "grant": "{{who}}{{where}}: {{level}}"
+      },
+      "via": {
+        "user": "개인 권한",
+        "namedCompany": "회사 \"{{name}}\"을(를) 통해",
+        "company": "소속 회사를 통해",
+        "namedRole": "역할 \"{{name}}\"을(를) 통해",
+        "role": "역할을 통해"
+      },
+      "inheritedFrom": " (폴더 \"{{folder}}\"에서 상속)",
+      "inherited": " (상위 폴더에서 상속)",
+      "noAccess": "{{name}}은(는) 이 폴더를 볼 수 없습니다. 개인, 회사, 역할 권한이 없습니다.",
+      "head": {
+        "fileUploadOnly": "{{name}}은(는) 이 파일을 볼 수 없습니다. 올리기만 가능하며 자신이 올린 파일만 봅니다",
+        "uploadOnly": "{{name}}은(는) 올리기만 가능하며 자신이 올린 파일만 봅니다",
+        "canSee": "{{name}}은(는) 볼 수 있음 ({{level}})"
+      },
+      "sentence": "{{head}} — {{reasons}}.",
+      "sentenceWithLower_one": "{{head}} — {{reasons}}. 그 밖에 더 낮은 권한 {{count}}개.",
+      "sentenceWithLower_other": "{{head}} — {{reasons}}. 그 밖에 더 낮은 권한 {{count}}개."
+    }
+  },
+  "sim": {
+    "rule": {
+      "storeys": "층: {{value}}",
+      "classes": "클래스: {{value}}",
+      "nameContains": "이름에 \"{{value}}\" 포함",
+      "equalsCostCode": "{{key}} = 항목 코드",
+      "equalsActivityWbs": "{{key}} = 작업 WBS",
+      "equalsActivityCode": "{{key}} = 작업 코드",
+      "propertyContains": "{{key}}에 \"{{value}}\" 포함",
+      "propertyEquals": "{{key}} = \"{{value}}\"",
+      "propertyExists": "{{key}} 있음",
+      "allElements": "모든 객체"
+    }
+  },
+  "template": {
+    "unknownDimension": "템플릿에 \"{{name}}\"이라는 차원이 없습니다.",
+    "tooManyFolders": "템플릿이 폴더를 {{max}}개보다 많이 만듭니다.",
+    "skeletonTooDeep": "{{where}}: 뼈대가 {{max}}단계보다 깊습니다 (차원이 서로를 끼워 넣고 있을 수 있습니다).",
+    "dimensionNotDefined": "{{where}}: \"{{name}}\"이라는 차원이 정의되어 있지 않습니다.",
+    "badOnDemand": "{{path}}: onDemand \"{{onDemand}}\"은(는) \"leaves\"/\"none\"도, 차원 이름도 아닙니다.",
+    "duplicateSubfolder": "{{path}}: 하위 폴더 \"{{name}}\"이(가) 두 번 정의되었습니다.",
+    "duplicateTopFolder": "최상위 폴더 \"{{name}}\"이(가) 두 번 정의되었습니다.",
+    "nameEmpty": "템플릿 이름이 비어 있습니다.",
+    "slotKeyEmpty": "역할(슬롯) 키가 비어 있습니다.",
+    "slotKeyStar": "\"*\"는 역할 키로 쓸 수 없습니다 (모든 역할을 뜻합니다).",
+    "duplicateSlot": "역할 \"{{key}}\"이(가) 두 번 정의되었습니다.",
+    "duplicateStandard": "명명 표준 \"{{name}}\"이(가) 두 번 정의되었습니다.",
+    "duplicateAttribute": "속성 \"{{name}}\"이(가) 두 번 정의되었습니다.",
+    "grantSlotUnknown": "{{where}}: 권한에 쓰인 역할 \"{{slot}}\"이(가) 정의되어 있지 않습니다.",
+    "standardUnknown": "{{where}}: 명명 표준 \"{{name}}\"이(가) 정의되어 있지 않습니다.",
+    "attributeUnknown": "{{where}}: 속성 \"{{name}}\"이(가) 정의되어 있지 않습니다.",
+    "projectRoot": "프로젝트 최상위",
+    "folderNameEmpty": "{{path}}: 폴더 이름이 비어 있습니다.",
+    "folderNameSpaces": "{{path}}: 폴더 이름은 공백으로 시작하거나 끝날 수 없습니다.",
+    "folderNameTooLong": "{{path}}: 폴더 이름이 {{max}}자보다 깁니다.",
+    "folderNameForbidden": "{{path}}: 폴더 이름에는 \\ / : * ? \" < > |를 쓸 수 없습니다.",
+    "duplicateWorkflow": "워크플로 \"{{name}}\"이(가) 두 번 정의되었습니다.",
+    "workflowNoSteps": "\"{{name}}\": 단계가 하나 이상 필요합니다.",
+    "stepNoAssignee": "\"{{name}}\" {{step}}단계: 담당자가 한 명 이상 필요합니다.",
+    "stepSlotUnknown": "\"{{name}}\" {{step}}단계: 역할 \"{{slot}}\"이(가) 정의되어 있지 않습니다.",
+    "copyTargetInvalid": "\"{{name}}\": 사본 대상 폴더 경로가 올바르지 않습니다 (\"{{folder}}\").",
+    "cdeWorkflowUnknown": "CDE 전환 {{transition}}: 템플릿에 \"{{name}}\"이라는 워크플로가 없습니다.",
+    "cdeDuplicateTransition": "CDE 전환 {{transition}}이(가) 두 번 이상 나열되었습니다.",
+    "partSlotUnknown": "{{where}}: \"{{slot}}\"은(는) 역할(슬롯)도, 템플릿의 프로젝트 역할도 아닙니다.",
+    "duplicateTaskTeam": "cde.taskTeams: 역할 \"{{slot}}\"이(가) 두 번 이상 나열되었습니다.",
+    "duplicateMilestone": "deliveryPlan.milestones: 마일스톤 \"{{name}}\"이(가) 두 번 이상 나열되었습니다.",
+    "duplicateProjectRole": "프로젝트 역할 \"{{key}}\"이(가) 두 번 정의되었습니다.",
+    "stepProjectRoleUnknown": "\"{{name}}\" {{step}}단계: 프로젝트 역할 \"{{role}}\"이(가) roles에 정의되어 있지 않습니다.",
+    "partWorkflowUnknown": "{{where}}: 템플릿에 \"{{name}}\"이라는 워크플로가 없습니다.",
+    "rfiDefaultTypeUnknown": "rfi.defaultType: \"{{code}}\"은(는) RFI 유형이 아닙니다.",
+    "duplicateMeeting": "회의 템플릿 \"{{name}}\"이(가) 두 번 정의되었습니다.",
+    "duplicateForm": "양식 템플릿 \"{{key}}\"이(가) 두 번 정의되었습니다."
+  },
+  "viewers": {
+    "kinds": {
+      "pdf": "PDF",
+      "ifc": "IFC 모델",
+      "document": "문서",
+      "slides": "프레젠테이션",
+      "sheet": "스프레드시트",
+      "cad": "도면",
+      "image": "이미지",
+      "text": "텍스트",
+      "markdown": "Markdown",
+      "video": "동영상",
+      "audio": "오디오",
+      "email": "이메일",
+      "none": "미리 보기 없음"
+    }
+  },
+  "workFields": {
+    "unknown": "알 수 없는 필드: {{key}}",
+    "required": "\"{{label}}\"은(는) 필수입니다.",
+    "number": "\"{{label}}\"은(는) 숫자여야 합니다.",
+    "boolean": "\"{{label}}\"은(는) 예/아니요여야 합니다.",
+    "date": "\"{{label}}\"은(는) YYYY-MM-DD 형식의 날짜여야 합니다.",
+    "list": "\"{{label}}\"은(는) 목록에 있는 값이어야 합니다.",
+    "text": "\"{{label}}\"은(는) 글이어야 합니다.",
+    "tooLong": "\"{{label}}\"이(가) 너무 깁니다.",
+    "def": {
+      "key": "{{n}}번 필드: 키는 영문 소문자, 숫자, - 또는 _만 쓸 수 있습니다.",
+      "duplicateKey": "{{n}}번 필드: 키 \"{{key}}\"이(가) 두 번 쓰였습니다.",
+      "labelEmpty": "{{n}}번 필드: 이름표는 비워 둘 수 없습니다.",
+      "noOptions": "{{n}}번 필드: 목록 선택지가 필요합니다."
+    }
+  },
+  "workNumbering": {
+    "empty": "번호 패턴은 비워 둘 수 없습니다.",
+    "counter": "패턴에는 순번 필드가 정확히 하나 있어야 합니다. 예: {0000}.",
+    "unknownToken": "알 수 없는 필드: {{token}}",
+    "tokens": {
+      "project": "프로젝트 코드",
+      "type": "업무 유형 키",
+      "sender": "보낸 회사 코드 (회사가 없으면 프로젝트 코드)",
+      "recipient": "첫 조치 수신자의 회사 코드",
+      "year": "연도",
+      "year2": "연도의 마지막 두 자리",
+      "month": "월",
+      "sequence": "순번 (0의 개수 = 자릿수)",
+      "fields": "유형의 필드 (이름표 또는 키). 목록 값 \"M - Mekanik\" → M",
+      "subject": "제목 (카운터 범위에 포함되지 않음)"
+    }
+  },
+  "cde": {
+    "teams": {
+      "access": {
+        "closed": "소유한 작업 팀 밖에는 닫혀 있습니다 (작업 중)",
+        "closedNamed": "작업 팀 \"{{team}}\"의 작업 중: 팀 밖에는 닫혀 있습니다",
+        "noAccess": "{{name}}은(는) 이 폴더를 볼 수 없습니다: {{reason}}."
+      }
+    }
+  },
+  "setup": {
+    "tooManyParties": "참여 주체는 최대 {{max}}개까지 추가할 수 있습니다.",
+    "partyKeyInvalid": "참여 주체 키 \"{{key}}\"이(가) 올바르지 않습니다 (영문 소문자, 숫자, - 와 _).",
+    "partyKeyTaken": "참여 주체 키 \"{{key}}\"은(는) 템플릿에서 이미 쓰고 있습니다.",
+    "partyLabelEmpty": "참여 주체 \"{{key}}\"에 이름이 없습니다.",
+    "oneLead": "주관 참여 주체가 될 수 있는 작업 팀은 하나뿐입니다.",
+    "tooManyFolderEdits": "폴더는 최대 {{max}}개까지 추가하거나 뺄 수 있습니다.",
+    "folderNotFound": "폴더 \"{{path}}\"이(가) 템플릿에 없습니다.",
+    "folderHasState": "\"{{path}}\"에는 ISO 19650 상태나 자동 생성 폴더가 있어 뺄 수 없습니다.",
+    "folderReferenced": "\"{{path}}\"은(는) 템플릿(보관, 검토 사본 대상, 회의록)에서 쓰이고 있어 뺄 수 없습니다.",
+    "folderNameInvalid": "폴더 이름 \"{{name}}\"이(가) 올바르지 않습니다. 비어 있거나, 공백으로 시작하거나 끝나거나, 200자보다 길거나, \\ / : * ? \" < > |를 포함하면 안 됩니다.",
+    "folderExists": "폴더 \"{{path}}\"이(가) 이미 있습니다.",
+    "namingFieldNotFound": "명명 표준 \"{{standard}}\"에 \"{{field}}\" 필드가 없습니다.",
+    "namingFieldNotList": "\"{{field}}\" 필드는 목록이 아닙니다. 여기서는 목록 코드만 바꿀 수 있습니다.",
+    "namingValuesEmpty": "\"{{field}}\" 필드에는 코드가 하나 이상 있어야 하며 비어 있는 코드가 없어야 합니다.",
+    "namingValueDuplicate": "\"{{field}}\" 필드: 코드 \"{{code}}\"이(가) 두 번 나열되었습니다.",
+    "stepNotFound": "워크플로 \"{{workflow}}\"에 {{step}}단계가 없습니다.",
+    "stepNoAssignee": "\"{{workflow}}\" \"{{step}}\" 단계: 승인자를 한 명 이상 선택해 주세요.",
+    "stepDays": "\"{{workflow}}\" \"{{step}}\" 단계: 기간은 0~365일이어야 합니다.",
+    "transitionNotFound": "템플릿의 전환표에 {{transition}} 행이 없습니다.",
+    "transitionNotReview": "전환 {{transition}}은(는) 검토를 거치는 전환이 아닙니다. 워크플로는 검토 전환에만 지정할 수 있습니다.",
+    "dateInvalid": "\"{{value}}\"은(는) 날짜(YYYY-MM-DD)가 아닙니다.",
+    "endBeforeStart": "종료일이 시작일보다 빠릅니다.",
+    "csbProjectCodeInvalid": "ÇŞB 프로젝트 코드(EK-1)는 영문 대문자나 숫자 6자여야 합니다 (예: 270001): \"{{value}}\".",
+    "tooLong": "{{field}}이(가) {{max}}자보다 깁니다.",
+    "tooManyPeople": "프로젝트를 만들 때는 사람을 최대 {{max}}명까지 추가할 수 있습니다.",
+    "emailInvalid": "\"{{email}}\"은(는) 이메일 주소가 아닙니다.",
+    "emailDuplicate": "{{email}}이(가) 두 번 나열되었습니다.",
+    "personSlotUnknown": "{{email}}: 참여 주체 \"{{slot}}\"이(가) 템플릿에 없습니다.",
+    "personRoleUnknown": "{{email}}: 프로젝트 역할 \"{{role}}\"이(가) 템플릿에 없습니다.",
+    "codeTaken": "프로젝트 코드 {{code}}은(는) 다른 프로젝트에서 이미 쓰고 있습니다.",
+    "noAccount": "{{email}}은(는) CASK 계정이 없고 초대도 받지 않았습니다. 사람 단계에서 초대하거나 관리 → 사용자에서 사용자를 만들어 주세요.",
+    "groupAddress": "{{email}}은(는) 공용 사서함으로 보여 추가하지 않았습니다. 그 뒤에 있는 사람들을 추가해 주세요."
+  },
+  "peopleImport": {
+    "empty": "파일이 비어 있습니다.",
+    "noEmailColumn": "첫 행에 이메일 열이 있어야 합니다 (이메일, 이름, 회사, 역할, 작업 팀).",
+    "noRows": "파일에 머리글만 있고 사람이 없습니다.",
+    "tooManyRows": "최대 {{max}}명까지 가져올 수 있습니다. 파일의 나머지는 제외했습니다.",
+    "emailMissing": "이메일 주소가 없습니다.",
+    "partyUnknown": "회사 또는 참여 주체 \"{{value}}\"은(는) 프로젝트의 참여 주체가 아닙니다.",
+    "teamUnknown": "작업 팀 \"{{value}}\"은(는) 프로젝트의 작업 팀이 아닙니다.",
+    "teamOtherParty": "작업 팀 \"{{team}}\"은(는) \"{{party}}\" 소속이 아닙니다.",
+    "roleUnknown": "프로젝트 역할 \"{{value}}\"이(가) 템플릿에 없습니다.",
+    "roleOtherParty": "프로젝트 역할 \"{{role}}\"은(는) 다른 참여 주체의 역할입니다."
+  }
+}

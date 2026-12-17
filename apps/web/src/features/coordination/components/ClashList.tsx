@@ -3,6 +3,7 @@
  * page; choosing one sets `?clash=` and the viewer isolates and frames it. Coordinate module only (the host
  * mounts it when the viewer clash capability is there).
  */
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ClashDto, ClashResultsDto } from "@sitekeep/shared";
@@ -52,7 +53,7 @@ export function ClashList({ testId, activeId, onPick, onClose }: { testId: strin
         <strong>{t("clashList.title")}</strong>
         <div className="spacer" />
         <button type="button" className="ghost small" aria-label={t("clashList.close")} title={t("clashList.close")} onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       {data && <div className="muted small">{data.test.name}</div>}

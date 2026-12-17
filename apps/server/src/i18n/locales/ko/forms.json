@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "form": "양식"
+  },
+  "errors": {
+    "aiUnavailable": "AI를 사용할 수 없습니다: {{reason}}",
+    "assigneeNotMember": "담당자가 프로젝트 구성원이 아닙니다.",
+    "editNotAllowed": "양식을 작성한 사람이나 프로젝트 관리자만 변경할 수 있습니다.",
+    "multipartExpected": "multipart/form-data 형식이어야 합니다.",
+    "noFile": "전송된 파일이 없습니다.",
+    "noRunningWorkflow": "이 양식에는 진행 중인 승인 워크플로가 없습니다.",
+    "notInReview": "이 양식은 검토 중이 아닙니다.",
+    "numberFailed": "양식 번호를 만들지 못했습니다.",
+    "outcomeNotAllowed": "이 단계에서는 이 결과를 줄 수 없습니다.",
+    "workflowTemplateNotFound": "승인 워크플로 템플릿을 찾을 수 없습니다."
+  },
+  "messages": {
+    "issueDescription": "양식: {{number}} – {{template}}\n항목: {{item}}\n답변: {{answer}}",
+    "issueDescriptionRow": "양식: {{number}} – {{template}}\n항목: {{item}} ({{row}}행)\n답변: {{answer}}",
+    "mergeAlmostSame": "\"{{drop}}\"은(는) 거의 같습니다. \"{{keep}}\"에 병합하고 보관하세요.",
+    "mergeSimilar": "\"{{drop}}\"은(는) 비슷합니다. 다른 점을 \"{{keep}}\" 템플릿의 새 판으로 옮겨 하나의 템플릿으로 병합하세요.",
+    "records_one": "기록 {{count}}건",
+    "records_other": "기록 {{count}}건",
+    "reservedByStep": "{{step}}단계: {{name}}",
+    "root": "최상위"
+  },
+  "notifications": {
+    "approved": "양식 {{number}}이(가) 승인되었습니다",
+    "awaitingApproval": "양식 {{number}}이(가) 승인을 기다립니다",
+    "infoApproved": "참고: 양식 {{number}} 승인됨",
+    "infoReturned": "참고: 양식 {{number}} 반려됨",
+    "returnedForCorrection": "양식 {{number}}이(가) 수정을 위해 반려되었습니다",
+    "returnedToYou": "양식 {{number}}이(가) 나에게 반려되었습니다"
+  },
+  "pdf": {
+    "approvalRecords": "승인 기록",
+    "deletedLocation": "(삭제된 위치)",
+    "errors": {
+      "encrypted": "암호화(비밀번호 보호)된 PDF는 사용할 수 없습니다. 암호화하지 않은 사본을 올려 주세요.",
+      "notPdf": "올바른 PDF가 아닙니다.",
+      "password": "PDF에 비밀번호가 걸려 있습니다.",
+      "timeout": "PDF를 읽는 중 시간이 초과되었습니다.",
+      "unreadable": "PDF를 읽을 수 없습니다.",
+      "workerExit": "PDF 읽기가 코드 {{code}}(으)로 끝났습니다."
+    },
+    "extraPage": "{{project}} · {{number}} · 추가 쪽 {{page}} / {{pages}}",
+    "footer": "{{footer}}  ·  CASK  ·  {{page}} / {{pages}}쪽",
+    "formNo": "양식 번호: {{number}}",
+    "issues": "이슈: {{refs}}",
+    "messages": {
+      "acroForm_one": "입력 가능한 PDF: PDF에서 직접 칸 {{count}}개를 읽었습니다.",
+      "acroForm_other": "입력 가능한 PDF: PDF에서 직접 칸 {{count}}개를 읽었습니다.",
+      "textFound_one": "텍스트 층에서 칸 {{count}}개를 찾았습니다. 상자를 확인하세요. 빠진 칸은 페이지에 그려서 추가하세요.",
+      "textFound_other": "텍스트 층에서 칸 {{count}}개를 찾았습니다. 상자를 확인하세요. 빠진 칸은 페이지에 그려서 추가하세요.",
+      "textNone": "텍스트 층에서 칸을 찾지 못했습니다. 페이지에 칸을 직접 배치해 주세요.",
+      "tooManyPages": "PDF가 {{count}}쪽입니다. 양식으로는 처음 {{max}}쪽만 사용합니다."
+    },
+    "meta": {
+      "date": "날짜",
+      "location": "위치",
+      "preparedBy": "작성자",
+      "score": "점수",
+      "submittedBy": "제출자"
+    },
+    "noImage": "이미지 없음",
+    "percent": "{{value}}%",
+    "photoAppendix": "{{number}} · 부록: 사진",
+    "photoNote_one": "첨부: {{label}} (사진 {{count}}장)",
+    "photoNote_other": "첨부: {{label}} (사진 {{count}}장)",
+    "scanned": "스캔한 PDF로 보입니다. 텍스트 층도, 입력 가능한 칸도 없습니다. 칸을 자동으로 찾으려면 이미지 모델(예: Qwen2.5-VL)이나 OCR이 필요한데, 이 서버에는 설치되어 있지 않습니다. 페이지에 칸을 직접 배치할 수 있습니다.",
+    "signatures": "서명",
+    "signed": "{{label}}: 서명함 (서명 부분 참조)",
+    "stamp": {
+      "filled": "1. 작성",
+      "step": "{{n}}. {{name}}",
+      "stepUnnamed": "{{n}}. 단계",
+      "submitted": "제출됨"
+    },
+    "tableContinued": "{{number}} · {{label}} (계속, {{from}}–{{to}}행)",
+    "templateLine": "{{number}}  ·  템플릿 {{code}} v{{version}}  ·  {{status}}",
+    "unknownFile": "(파일)",
+    "visionNote": "스캔한 PDF에는 이미지 모델(예: Qwen2.5-VL)을 연결할 수 있습니다. 현재는 설치되어 있지 않습니다."
+  },
+  "status": {
+    "closed": "종결",
+    "draft": "초안",
+    "inReview": "검토 중",
+    "submitted": "제출됨"
+  },
+  "warnings": {
+    "attributeMissing": "{{step}}단계: 양식에 \"{{field}}\" 칸이 없습니다. 담당자를 직접 선택해 주세요.",
+    "fieldNotFound": "{{step}}단계: \"{{field}}\" 칸을 찾을 수 없습니다."
+  },
+  "yesNo": {
+    "na": "해당 없음",
+    "no": "아니요",
+    "yes": "예"
+  }
+}

@@ -29,9 +29,10 @@ import { cdeStateOf } from "../cde/state.js";
 import { extractPdfText } from "../docintel/extract.js";
 import { standardForFolder } from "../modules/documents/naming-routes.js";
 import { folderDisplayPath } from "../modules/documents/path.js";
-import { sheetFromCad, sheetsFromPdf, type ExtractedSheet, type SheetFileContext } from "./extract.js";
+import { sheetFromCad, sheetsFromCask, sheetsFromPdf, type ExtractedSheet, type SheetFileContext } from "./extract.js";
+import { caskEngineUrl, caskSheets } from "../cask/engine.js";
 import { ocrEnabledForInstance, ocrPdfPages } from "./ocr.js";
-import { thumbnailIndex } from "./thumbnails.js";
+import { thumbnailIndex, thumbnailable } from "./thumbnails.js";
 
 export const SHEETS_JOB = "sheets_extract";
 
@@ -60,12 +61,13 @@ export async function loadSheetSettings(db: Db, projectId: string): Promise<Shee
     : { states: [...DEFAULT_SHEET_STATES], folderIds: [], titleBlock: null, ocr: true, confirmAfterReading: false };
 }
 
-/** True when files in the folder become sheets: its state is chosen, or it is (below) a chosen folder. */
+/** True when files in the folder become sheets: its state is chosen, or it is (below) a chosen folder.
+ *  CASK: 폴더를 따로 고르지 않았으면 상태(CDE)가 없는 폴더의 도면도 모두 도면이 된다 — 받은 도면이 바로 목록에 보이게. */
 export function inSheetScope(tree: FolderTree, settings: SheetSettings, folderId: string): boolean {
   if (!tree.byId.has(folderId)) return false;
   const state = cdeStateOf(tree, folderId);
   if (state && settings.states.includes(state)) return true;
-  if (!settings.folderIds.length) return false;
+  if (!settings.folderIds.length) return !state;
   return tree.ancestry(folderId).some((id) => settings.folderIds.includes(id));
 }
 
@@ -99,7 +101,10 @@ export async function processSheets(
   const extracted =
     ext === "pdf"
       ? await storage.withLocalCopy(v.storageKey, (pdf) => readPdfSheets(db, pdf, ctx, settings, { log: opts.log }))
-      : [sheetFromCad(ctx)];
+      : caskEngineUrl()
+        ? // CASK: 도곽마다 한 장 — 도곽 범위·근거는 뷰어가 같은 엔진(보관본)에서 다시 받는다
+          sheetsFromCask(await storage.withLocalCopy(v.storageKey, (cad) => caskSheets(cad, f.name)), ctx)
+        : [sheetFromCad(ctx)];
   await saveSheets(db, f, v, extracted, { pending: settings.confirmAfterReading });
   return extracted.length;
 }
@@ -233,7 +238,7 @@ export async function loadSheets(
       ),
     );
   const out: SheetJoined[] = where.currentOnly ? rows.filter((r) => r.v.version === r.f.currentVersion) : rows;
-  const thumbs = await thumbnailIndex(db, out.filter((r) => r.s.pageCount > 0 && /\.pdf$/i.test(r.f.name)).map((r) => r.v.id));
+  const thumbs = await thumbnailIndex(db, out.filter((r) => r.s.pageCount > 0 && thumbnailable(r.f.name)).map((r) => r.v.id));
   for (const r of out) r.thumb = thumbs.get(r.v.id)?.has(r.s.page) ?? false;
   return out;
 }

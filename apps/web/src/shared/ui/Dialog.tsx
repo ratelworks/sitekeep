@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -72,7 +73,7 @@ export function Dialog({
           <h2 style={{ margin: 0 }}>{title}</h2>
           <div className="spacer" />
           <button className="ghost" type="button" aria-label={t("actions.close")} onClick={onClose}>
-            ✕
+            <Icon name="close" />
           </button>
         </div>
         {children}

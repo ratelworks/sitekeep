@@ -1,0 +1,102 @@
+{
+  "lists": {
+    "title": "보고서",
+    "tabs": {
+      "lists": "목록",
+      "dashboards": "대시보드"
+    },
+    "intro": "각 목록에는 볼 수 있는 기록만 표시되며, 해당 화면과 같은 권한이 적용됩니다. 목록을 CSV로 내려받아 스프레드시트에서 작업할 수 있습니다.",
+    "module": "영역",
+    "allModules": "모든 영역",
+    "dataset": "목록",
+    "choose": "목록을 선택하세요.",
+    "empty": "기록이 없습니다.",
+    "none": "이 프로젝트에서 볼 수 있는 목록이 없습니다.",
+    "rows_one": "기록 {{count}}건",
+    "rows_other": "기록 {{count}}건",
+    "shown": "{{count}}건 중 처음 {{shown}}건만 표시됩니다. CSV 파일에는 전체가 들어 있습니다(최대 {{max}}건).",
+    "capped": "처음 {{max}}건만 표시됩니다.",
+    "yes": "예",
+    "no": "아니요",
+    "actions": {
+      "csv": "CSV 내려받기",
+      "refresh": "새로 고침"
+    },
+    "enterprise": "보고서 대시보드(차트, 템플릿, AI, 공유, 판 관리)는 SiteKeep Enterprise(플랫폼 모듈)에서 제공합니다."
+  },
+  "spec": {
+    "title": "시방서 분석",
+    "actions": {
+      "backToDocuments": "문서",
+      "newAnalysis": "+ 시방서 분석 시작",
+      "report": "보고서"
+    },
+    "picker": {
+      "title": "시방서 PDF 선택",
+      "placeholder": "PDF 검색(파일 이름, 폴더)…",
+      "empty": "일치하는 PDF가 없습니다.",
+      "analysed": "분석함",
+      "uploadPdf": "새 PDF 올리기",
+      "start": "분석",
+      "running": "분석 중…"
+    },
+    "intro": "시방서 PDF에서 뽑은 제출 목록 초안입니다. 새로 분석하려면 위의 <strong>+ 시방서 분석 시작</strong>에서 PDF를 고르거나, 문서 화면 파일 패널의 도곽 부분에서 <strong>시방서에서 제출 목록 추출</strong>을 누르세요.",
+    "empty": "분석 내용이 아직 없습니다.",
+    "columns": {
+      "specification": "시방서",
+      "version": "판",
+      "items": "항목",
+      "updated": "수정일"
+    }
+  },
+  "specView": {
+    "actions": {
+      "back": "시방서 분석",
+      "viewPdf": "PDF 보기",
+      "import": "제출 항목으로 가져오기",
+      "aiClassify": "미분류 항목을 AI로 분류",
+      "rebuild": "다시 분석"
+    },
+    "badges": {
+      "aiAssisted": "AI 보조",
+      "ai": "AI"
+    },
+    "status": {
+      "aiRunning": "AI 작업 중…",
+      "unclassified": "미분류"
+    },
+    "options": {
+      "allTypes": "모든 유형",
+      "allDisciplines": "모든 공종",
+      "noDiscipline": "공종 없음",
+      "showExcluded": "제외 항목 보기"
+    },
+    "messages": {
+      "saveFirst": "먼저 저장하세요",
+      "saveChangesFirst": "먼저 변경 내용을 저장하세요"
+    },
+    "importHint": "제외하지 않은 행으로 제출 항목을 만듭니다",
+    "jsonHint": "제출 모듈로 옮기기 위한 것입니다",
+    "aiClassifyHint": "미분류 항목을 AI 모델로 분류합니다. 항목에 한 편집은 초기화됩니다.",
+    "rebuildHint": "시방서를 다시 읽습니다. 항목에 한 편집은 초기화됩니다.",
+    "pages_one": "{{count}}쪽",
+    "pages_other": "{{count}}쪽",
+    "sections_one": "절 {{count}}개",
+    "sections_other": "절 {{count}}개",
+    "items_one": "항목 {{count}}개",
+    "items_other": "항목 {{count}}개",
+    "summary": "{{pages}}, {{sections}}, {{items}} · 초안입니다. 유형과 공종을 바로잡고 필요 없는 항목은 목록에서 뺀 다음 저장하세요. 제외한 항목은 내보내기에 포함되지 않습니다.",
+    "placeholder": "검색(절, 내용)",
+    "columns": {
+      "no": "번호",
+      "section": "절",
+      "page": "쪽",
+      "type": "유형",
+      "discipline": "공종",
+      "requirement": "요구 사항",
+      "included": "포함"
+    },
+    "keywords": "키워드: {{list}}",
+    "empty": "조건에 맞는 항목이 없습니다."
+  }
+}

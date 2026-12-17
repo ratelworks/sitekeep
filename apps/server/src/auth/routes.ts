@@ -17,6 +17,7 @@ import { outboundFetch } from "../privacy/outbound.js";
 import { resolveGoogleUser } from "./google-settings.js";
 import { GOOGLE_CONNECTION, GOOGLE_PURPOSE, GOOGLE_TOKEN_URL, GOOGLE_USERINFO_URL, googleSignInRefusal } from "./google-connection.js";
 import { afterFirstFactor } from "./session.js";
+import { passwordLoginOpen } from "./password-login.js";
 import { oidcButtons } from "./oidc-routes.js";
 import { endSessions } from "./sign-in-security.js";
 import { INVITATION_COOKIE } from "./invitation-routes.js";
@@ -38,7 +39,7 @@ export async function authRoutes(api: FastifyInstance, deps: ResolvedDeps) {
   // Google is offered while it is configured and its connection is on (Privacy Centre, google-connection.ts);
   // each OpenID Connect provider while it is enabled and its own connection is on (oidc-routes.ts).
   api.get("/auth/methods", { config: { public: true } }, async () => ({
-    password: true,
+    password: passwordLoginOpen(),
     google: !!apiGoogleAuth && !(await googleSignInRefusal(db)),
     oidc: await oidcButtons(db),
   }));
@@ -154,6 +155,7 @@ export async function authRoutes(api: FastifyInstance, deps: ResolvedDeps) {
         privacyNoticeVersion: z.number().int().min(1).optional(),
       })
       .parse(req.body);
+    if (!passwordLoginOpen()) throw forbidden(msg("auth:errors.passwordLoginOff"));
     // G-1: locked IP or account → 429 with Retry-After, also for unknown addresses (no enumeration).
     await security.guard(req, body.email);
     const [user] = await db.select().from(users).where(eq(users.email, body.email));

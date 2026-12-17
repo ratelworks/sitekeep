@@ -6,6 +6,7 @@ data/
 coverage/
 apps/web/public/fragments-worker.mjs
 apps/web/public/pdfjs/
+apps/web/public/cask/
 .env.development
 data-dev/
 data-dev-*/

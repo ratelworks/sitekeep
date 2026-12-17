@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -318,7 +319,7 @@ function LocationDetail({
         <h2 style={{ margin: 0 }}>{locationLabel(loc)}</h2>
         <div className="spacer" />
         <button className="ghost" aria-label={t("common:actions.close")} onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       {loc.ifcGlobalId && (

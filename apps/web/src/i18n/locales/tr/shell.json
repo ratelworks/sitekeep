@@ -93,7 +93,8 @@
       "work": "Çalışma",
       "model": "Model ve Koordinasyon",
       "planning": "Planlama ve Analiz",
-      "admin": "Yönetim"
+      "admin": "Yönetim",
+      "drawings": "Çizimler"
     },
     "items": {
       "today": "Bugün",
@@ -119,11 +120,13 @@
       "formaEsitleme": "Forma Eşitleme",
       "delegations": "Vekâletler",
       "bridges": "Köprüler",
-      "assets": "Varlıklar"
+      "assets": "Varlıklar",
+      "receivedFiles": "Gelen dosyalar",
+      "model3d": "3B"
     }
   },
   "topbar": {
-    "homeLabel": "SiteKeep ana sayfa",
+    "homeLabel": "CASK ana sayfa",
     "tour": "Ürün Turu",
     "myTasks": "Görevlerim",
     "project": "Proje",
@@ -138,9 +141,9 @@
     "accountSettings": "Hesap ayarları",
     "systemAdmin": "Sistem yönetimi",
     "signOut": "Oturumu kapat",
-    "about": "SiteKeep Hakkında",
+    "about": "CASK Hakkında",
     "update": "Güncelleme var: {{version}}",
-    "updateTitle": "SiteKeep {{version}} yayında. Sistem Durumu'nu aç.",
+    "updateTitle": "CASK {{version}} yayında. Sistem Durumu'nu aç.",
     "updateDismiss": "Güncelleme uyarısını kapat",
     "help": "Bu sayfa için yardım",
     "shortcuts": "Klavye kısayolları"
@@ -165,7 +168,7 @@
     "menuReadOnly": "Bu bölümde yalnız görüntüleme izniniz var; değişiklikler kaydedilmez."
   },
   "app": {
-    "loading": "SiteKeep yükleniyor…"
+    "loading": "CASK yükleniyor…"
   },
   "notifications": {
     "title": "Bildirimler",

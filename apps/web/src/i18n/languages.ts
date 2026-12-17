@@ -20,7 +20,14 @@ export interface LanguageMeta {
   status: "complete" | "beta";
 }
 
-export const DEFAULT_LANGUAGE = "en";
+/**
+ * Interface language before the user's choice is known (login page, first visit). An installation can set it at
+ * build time with VITE_DEFAULT_LANGUAGE (a folder under ./locales, e.g. "ko"); unset or unknown = English.
+ */
+export const DEFAULT_LANGUAGE: string = (() => {
+  const wanted = (import.meta.env.VITE_DEFAULT_LANGUAGE ?? "").trim();
+  return wanted && `./locales/${wanted}/meta.json` in import.meta.glob("./locales/*/meta.json") ? wanted : "en";
+})();
 /** Missing keys of any language fall back to this one; it must stay complete. */
 export const FALLBACK_LANGUAGE = "en";
 /** Browser memory of the choice, read before the user is known (login page, first paint). */

@@ -697,7 +697,7 @@
     },
     "offline": {
       "title": "Çevrimdışı Mod",
-      "description": "Telefon ve tabletler SiteKeep'i uygulama olarak kurabilir. Bağlantı yokken kullanıcının daha önce açtığı sayfalar okunabilir; yeni sorunlar, sorun değişiklikleri ve form girişleri cihazda tutulur, bağlantı gelince gönderilir. Tutulanlar yalnız oturum açan kullanıcıya aittir ve oturum kapatılınca silinir. Kapatılırsa tarayıcılar uygulama dosyalarını, tutulan sayfaları ve bekleyenleri siler.",
+      "description": "Telefon ve tabletler CASK'i uygulama olarak kurabilir. Bağlantı yokken kullanıcının daha önce açtığı sayfalar okunabilir; yeni sorunlar, sorun değişiklikleri ve form girişleri cihazda tutulur, bağlantı gelince gönderilir. Tutulanlar yalnız oturum açan kullanıcıya aittir ve oturum kapatılınca silinir. Kapatılırsa tarayıcılar uygulama dosyalarını, tutulan sayfaları ve bekleyenleri siler.",
       "enabled": "Çevrimdışı Kullanıma İzin Ver"
     }
   },
@@ -890,7 +890,7 @@
         "scopes": "İzinler"
       },
       "redirectHelp": "Adresler birebir eşleşir. http://127.0.0.1 ve http://localhost adresleri masaüstü uygulamaları için her bağlantı noktasıyla (port) eşleşir. Diğer adresler https olmalı.",
-      "scopesHelp": "Okuma ve Yazma mevcut SiteKeep API'sini açar. BCF ve Documents izinleri OpenCDE API'leri içindir."
+      "scopesHelp": "Okuma ve Yazma mevcut CASK API'sini açar. BCF ve Documents izinleri OpenCDE API'leri içindir."
     },
     "tokens": {
       "title": "API erişim anahtarları"
@@ -984,7 +984,7 @@
       "invalid": "Geçersiz"
     },
     "statusText": {
-      "none": "SiteKeep Community: çekirdek ücretsizdir ve kısıtlanmaz. Enterprise modüllerini açmak için lisans yükleyin.",
+      "none": "CASK: çekirdek ücretsizdir ve kısıtlanmaz. Enterprise modüllerini açmak için lisans yükleyin.",
       "not_yet": "Lisans geçerlilik tarihinde başlar; o güne kadar Enterprise modülleri kapalı kalır.",
       "active": "Lisans geçerli.",
       "expiring": "Lisansın bitmesine {{days}} gün kaldı. Enterprise modüllerini korumak için yenileyin.",
@@ -1030,13 +1030,13 @@
     "removeTitle": "Lisans kaldırılsın mı?",
     "removeText": "Enterprise modülleri kapanır; verileri durur ve lisansla geri gelir.",
     "problems": {
-      "format": "Bu bir SiteKeep lisans dosyası değil.",
+      "format": "Bu bir CASK lisans dosyası değil.",
       "unknown_key": "Lisans bu sürümün tanımadığı bir anahtarla imzalanmış.",
       "dev_key_in_production": "Bu bir geliştirme lisansı; canlı kurulumda çalışmaz.",
       "signature": "Lisans imzası tutmuyor: dosya değiştirilmiş ya da bozulmuş.",
       "payload": "Lisansın içeriği okunamıyor.",
       "other_installation": "Bu lisans başka bir kuruluma ait.",
-      "build_after_support": "Bu SiteKeep sürümü destek süresi bittikten sonra çıktı."
+      "build_after_support": "Bu CASK sürümü destek süresi bittikten sonra çıktı."
     },
     "seatsOver": "Lisansın izin verdiğinden {{count}} fazla etkin kullanıcı var: hesaplar kapatılana ya da koltuk eklenene kadar Enterprise modülleri salt okunur.",
     "online": {
@@ -1301,13 +1301,13 @@
     },
     "help": {
       "id": "Küçük harf, rakam ve tire; yönlendirme adresinde kullanılır ve sonra değiştirilemez.",
-      "issuer": "SiteKeep, yayıncı adresinin sonuna /.well-known/openid-configuration ekleyerek okur. https:// gerekir (http:// yalnız localhost için).",
+      "issuer": "CASK, yayıncı adresinin sonuna /.well-known/openid-configuration ekleyerek okur. https:// gerekir (http:// yalnız localhost için).",
       "redirectUri": "Kaydettikten sonra sağlayıcıya kaydedilecek yönlendirme adresi burada görünür.",
       "allowedDomains": "Virgülle ayırın; alt alan adları da uyar. Boş: her alan adı.",
       "createAccounts": "Kapalı (önerilen): yalnız mevcut kullanıcılar ve açık daveti olan kişiler girer. Açık: yeni kişi normal kullanıcı olarak açılır.",
       "adminGroup": "Doluysa bu grubun üyeleri (grup talebinde) girişte sistem yöneticisi olur. Bu yetki kendiliğinden geri alınmaz.",
       "trustUnverifiedEmail": "Kapalı: adres sağlayıcı tarafından doğrulanmış olmalı (email_verified). Yalnız adresleri kurumun kendisinin verdiği bir sağlayıcı için açın.",
-      "trustProviderMfa": "Açık: sağlayıcı çok adımlı giriş bildirirse (amr) SiteKeep kendi iki adımlı doğrulama kodunu sormaz. Kapalı: iki adımlı doğrulama, şifreyle girişteki gibi uygulanır."
+      "trustProviderMfa": "Açık: sağlayıcı çok adımlı giriş bildirirse (amr) CASK kendi iki adımlı doğrulama kodunu sormaz. Kapalı: iki adımlı doğrulama, şifreyle girişteki gibi uygulanır."
     }
   },
   "updates": {
@@ -1324,19 +1324,19 @@
     "failed": "Başarısız",
     "automatic": "Otomatik denetim",
     "automaticLabel": "Yeni sürümleri günde bir kez denetle",
-    "privacy": "SiteKeep günde bir kez GitHub'a son sürüm numarasını sorar. Kurulumunuz hakkında hiçbir şey gönderilmez. Yönetim → Gizlilik Merkezi bu bağlantıyı listeler ve durdurabilir.",
+    "privacy": "CASK günde bir kez GitHub'a son sürüm numarasını sorar. Kurulumunuz hakkında hiçbir şey gönderilmez. Yönetim → Gizlilik Merkezi bu bağlantıyı listeler ve durdurabilir.",
     "check": "Güncellemeleri denetle",
-    "upToDate": "SiteKeep güncel.",
+    "upToDate": "CASK güncel.",
     "devBuild": "Bu bir geliştirme sürümü, güncelleme önerilmez.",
     "nothingFound": "Hiçbir sürüm bulunamadı.",
     "prompt": {
       "title": "Yeni sürümler otomatik denetlensin mi?",
-      "text": "SiteKeep günde bir kez GitHub'a son sürüm numarasını sorar; kurulumunuz hakkında hiçbir şey gönderilmez. İstediğiniz zaman kapatabilirsiniz.",
+      "text": "CASK günde bir kez GitHub'a son sürüm numarasını sorar; kurulumunuz hakkında hiçbir şey gönderilmez. İstediğiniz zaman kapatabilirsiniz.",
       "turnOn": "Aç",
       "notNow": "Şimdi değil"
     },
     "available": {
-      "title": "SiteKeep {{latest}} yayında — sizde {{current}} var",
+      "title": "CASK {{latest}} yayında — sizde {{current}} var",
       "published": "Yayın tarihi: {{date}}.",
       "notes": "Sürüm notları",
       "how": "Güncellemek için:",
@@ -1463,7 +1463,7 @@
     },
     "placeholder": {
       "host": "smtp.example.com",
-      "fromName": "SiteKeep",
+      "fromName": "CASK",
       "fromAddress": "sitekeep@example.com"
     }
   },

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { askShortcutLabel, searchShortcutLabel } from "../../shared/lib/shortcut";
+import { askShortcutLabel } from "../../shared/lib/shortcut";
 import { MENU_INTEGRATIONS, type ProjectDto } from "@sitekeep/shared";
 import { NavLink, Outlet, useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -14,10 +14,7 @@ import { ProjectContext } from "../context/project";
 import { useAuth } from "../context/auth";
 import { projectNav, projectNavItems } from "../navigation";
 import { SearchPalette } from "./SearchPalette";
-import { ProductTour } from "../../features/onboarding/ProductTour";
-import { PageTourButton } from "../../features/onboarding/PageTour";
 import { TOUR_MENU_EVENT } from "../../features/onboarding/tour";
-import { HelpButton } from "./HelpPanel";
 
 const PROJECT_NAV_COLLAPSED_KEY = "cde.projectNav.collapsed";
 
@@ -36,13 +33,8 @@ export function ProjectShell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [modelAskOpen, setModelAskOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [navCollapsed, setNavCollapsed] = useState(() => {
-    try {
-      return localStorage.getItem(PROJECT_NAV_COLLAPSED_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
+  // CASK: 접기 단추를 두지 않으므로(가이드 F-01 — 띠 폭은 화면 폭이 정한다) 예전에 저장한 접힘 상태를 복원하지 않는다
+  const [navCollapsed, setNavCollapsed] = useState(false);
   const openAsk = useCallback(() => {
     if (modelAskOpen) return;
     setMenuOpen(false);
@@ -164,41 +156,7 @@ export function ProjectShell() {
     <ProjectContext.Provider value={project}>
       <div className={`project-layout${navCollapsed ? " nav-collapsed" : ""}`}>
         <aside className={`sidenav${menuOpen ? " menu-open" : ""}`} aria-label={t("projectShell.navLabel")} data-collapsed={navCollapsed || undefined}>
-          <div className="sidenav-bar">
-            <button
-              type="button"
-              className="sidenav-menu-btn"
-              aria-label={menuOpen ? t("projectShell.closeMenu") : t("projectShell.openMenu")}
-              aria-expanded={menuOpen}
-              aria-controls="project-nav-drawer"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <span className="sidenav-menu-icon" aria-hidden="true" />
-            </button>
-            <span className="sidenav-code">{project.code}</span>
-            <strong className="sidenav-current">{current ? t(current.labelKey) : project.name}</strong>
-            <PageTourButton section={section} compact />
-            <button type="button" className="sidenav-ask sidenav-ask-bar" aria-label={t("search.title")} onClick={() => setSearchOpen(true)}>
-              <Icon name="search" />
-              <span>{t("search.open")}</span>
-            </button>
-            {AskPanel && (
-              <button
-                type="button"
-                className="sidenav-ask sidenav-ask-bar"
-                aria-label={t("projectShell.ask")}
-                onClick={openAsk}
-                disabled={modelAskOpen}
-                title={modelAskOpen ? t("projectShell.askBlocked") : t("projectShell.askTitle", { shortcut: askShortcutLabel() })}
-              >
-                <Icon name="spark" />
-                <span>{t("projectShell.ask")}</span>
-              </button>
-            )}
-          </div>
-          {menuOpen && (
-            <button type="button" className="sidenav-backdrop" aria-label={t("projectShell.dismissMenu")} onClick={() => setMenuOpen(false)} />
-          )}
+          {/* CASK: 휴대폰은 ☰ 대신 하단 탭(가이드 F-07·U-0B) — 같은 nav 를 CSS 가 아래 줄로 놓는다 */}
           <div className="sidenav-drawer" id="project-nav-drawer">
             <div className="sidenav-project">
               <span className="sidenav-code">{project.code}</span>
@@ -223,7 +181,7 @@ export function ProjectShell() {
                         key={item.to}
                         to={item.to}
                         className="sidenav-link"
-                        title={navCollapsed ? t(item.labelKey) : undefined}
+                        title={t(item.labelKey)}
                         aria-label={navCollapsed ? t(item.labelKey) : undefined}
                         data-tour={`nav-${item.to}`}
                       >
@@ -235,11 +193,6 @@ export function ProjectShell() {
                 );
               })}
             </nav>
-            <button className="sidenav-ask" onClick={() => setSearchOpen(true)} title={t("search.title")} aria-label={t("search.title")}>
-              <Icon name="search" />
-              <span>{t("search.open")}</span>
-              <kbd>{searchShortcutLabel()}</kbd>
-            </button>
             {AskPanel && (
               <button
                 className="sidenav-ask"
@@ -266,20 +219,6 @@ export function ProjectShell() {
           </div>
         </aside>
         <div className="project-content">
-          <div className="breadcrumbs" aria-label={t("projectShell.breadcrumbs")}>
-            <NavLink to="/home">{t("projectShell.projects")}</NavLink>
-            <span className="sep">/</span>
-            <NavLink to={`/projects/${project.id}/files`}>{project.code}</NavLink>
-            {current && (
-              <>
-                <span className="sep">/</span>
-                <span aria-current="page">{t(current.labelKey)}</span>
-              </>
-            )}
-            <span className="spacer" />
-            <HelpButton />
-            <PageTourButton section={section} />
-          </div>
           {project.closedAt && (
             <div className="notice small" role="status" data-testid="project-closed-banner" style={{ margin: "0 0 8px" }}>
               {t("projectShell.closed", { date: formatDate(project.closedAt) })}
@@ -305,7 +244,6 @@ export function ProjectShell() {
       </div>
       {searchOpen && <SearchPalette projectId={project.id} onClose={() => setSearchOpen(false)} />}
       {AskPanel && askMounted && <AskPanel projectId={project.id} open={askOpen} onClose={closeAsk} />}
-      <ProductTour />
     </ProjectContext.Provider>
   );
 }

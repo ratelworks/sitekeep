@@ -1,4 +1,5 @@
 /** Viewer side panels for model coordination: model set views and the clash detail. */
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -32,7 +33,7 @@ export function ModelSetPanel({
       <div className="row">
         <h3 style={{ margin: 0 }}>▦ {set.name}</h3>
         <div className="spacer" />
-        <button className="ghost small" onClick={onClose} title={t("setPanel.closeSet")}>✕</button>
+        <button className="ghost small" onClick={onClose} title={t("setPanel.closeSet")}><Icon name="close" /></button>
       </div>
       <div className="muted small" style={{ margin: "2px 0 6px" }}>
         {t("setPanel.modelCount", { count: set.items.filter((i) => i.resolvedVersionId).length })} ·{" "}
@@ -145,7 +146,7 @@ export function SaveViewDialog({
                 {r.action === "color" && <input type="color" value={r.color ?? "#d92d20"} onChange={(e) => update(i, { color: e.target.value })} />}
               </td>
               <td>
-                <button className="ghost small" onClick={() => setRules((l) => l.filter((_, k) => k !== i))}>✕</button>
+                <button className="ghost small" onClick={() => setRules((l) => l.filter((_, k) => k !== i))} aria-label={t("common:actions.remove")}><Icon name="close" /></button>
               </td>
             </tr>
           ))}

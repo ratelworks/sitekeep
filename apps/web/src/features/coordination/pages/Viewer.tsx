@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -642,7 +643,7 @@ export function ViewerPage() {
           <div className="viewer-status" style={error ? { color: "var(--danger)" } : undefined}>
             {error ?? busy}
             {error && (
-              <button className="ghost small" onClick={() => setError(null)}>✕</button>
+              <button className="ghost small" onClick={() => setError(null)} aria-label={t("common:actions.close")}><Icon name="close" /></button>
             )}
           </div>
         )}

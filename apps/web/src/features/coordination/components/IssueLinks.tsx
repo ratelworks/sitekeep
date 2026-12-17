@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -76,7 +77,7 @@ export function IssueLinks({ projectId, issueId, canEdit = false }: { projectId:
                 title={t("issueLinks.remove", { name: l.target.fileName })}
                 onClick={() => void run(() => api.unlinkIssue(projectId, issueId, l.id))}
               >
-                ✕
+                <Icon name="close" />
               </button>
             )}
           </div>

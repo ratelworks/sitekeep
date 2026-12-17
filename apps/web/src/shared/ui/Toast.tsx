@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./toast.css";
@@ -107,7 +108,7 @@ export function Toaster() {
             </button>
           )}
           <button type="button" className="toast-close" aria-label={t("actions.close")} onClick={() => drop(item.id, true)}>
-            ✕
+            <Icon name="close" />
           </button>
         </div>
       ))}

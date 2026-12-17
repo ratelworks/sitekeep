@@ -6,12 +6,10 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { gunzipSync } from "node:zlib";
 import { afterAll, describe, expect, it } from "vitest";
 import DxfParser from "dxf-viewer/src/parser/DxfParser.js";
 import { DXF_NORMALIZE_VERSION, LAYOUT_LAYER_PREFIX, WIPEOUT_COLOR, normalizeDxfText, rewriteEntity, scanDxf } from "@sitekeep/shared";
 import { dxfInfo, normalizeDxfFile } from "../../src/previews/preview-worker.js";
-import { buildScenes, decodeScene } from "../../src/previews/scene-worker.js";
 import { countEntityErrorLines, countErrorLines, isEntityErrorLine } from "../../src/previews/converters.js";
 import { cadCheck } from "../../src/previews/service.js";
 
@@ -193,7 +191,7 @@ describe("DXF normalisation", () => {
 });
 
 describe("preview pipeline", () => {
-  it("writes the normalised DXF, keeps the entity counts and builds a scene of it", async () => {
+  it("writes the normalised DXF and keeps the entity counts", async () => {
     const out = path.join(dir, "rebar.dxf");
     const r = await normalizeDxfFile(FIXTURE, out, "utf-8");
     expect(r?.layouts).toHaveLength(2);
@@ -201,14 +199,6 @@ describe("preview pipeline", () => {
     // Model entities plus the generated ones; nothing left in paper space at the top level.
     expect(stats.paperEntities).toBe(0);
     expect(stats.entities).toBeGreaterThan(Object.values(EXPECTED.model).reduce((a, b) => a + b, 0));
-    const scene = path.join(dir, "rebar.scene.gz");
-    const built = await buildScenes({ task: "scene", inputPath: out, encoding: "utf-8", outputPath: scene });
-    const { scene: s } = decodeScene(gunzipSync(readFileSync(scene)));
-    expect(built.batches).toBeGreaterThan(0);
-    const layers = s.layers.map((l) => l.name);
-    expect(layers).toEqual(expect.arrayContaining([`${LAYOUT_LAYER_PREFIX}1`, `${LAYOUT_LAYER_PREFIX}2`, "POZ", "TM-TARIF"]));
-    // The wipeout fills are their own batches in the marker colour.
-    expect((s.batches as { key: { color: number } }[]).some((b) => b.key.color === WIPEOUT_COLOR)).toBe(true);
     writeFileSync(path.join(dir, "done"), "1");
   });
 });

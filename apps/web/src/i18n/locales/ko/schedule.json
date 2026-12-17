@@ -1,0 +1,80 @@
+{
+  "page": {
+    "badges": {
+      "baseline": "기준 계획"
+    },
+    "actions": {
+      "import": "가져오기",
+      "more": "작업",
+      "compare": "비교",
+      "summary": "요약",
+      "sCurve": "S 곡선",
+      "sim4d": "4D 시뮬레이션",
+      "cost": "비용(5D)",
+      "makeBaseline": "기준 계획으로 지정"
+    },
+    "costHint": "단가, 비용 규칙, 현금 흐름",
+    "empty": "이 프로젝트에는 아직 공정표가 없습니다. 프로젝트 관리자가 가져올 수 있습니다."
+  },
+  "view": {
+    "actions": {
+      "today": "오늘"
+    }
+  },
+  "drawer": {
+    "actions": {
+      "showInModel": "모델에서 보기"
+    }
+  },
+  "import": {
+    "title": "공정표 가져오기",
+    "description": "MS Project XML(.xml), Primavera P6(.xer), Excel(.xlsx) 또는 CSV. 같은 공정표의 새 판은 선택한 공정표의 새 판이 되며, 첫 번째 판은 기준 계획으로 봅니다.",
+    "stats": "작업 {{activities}}개 · WBS 요약 {{summaries}}개 · 선후 관계 {{dependencies}}개",
+    "mappingHeading": "열 연결",
+    "previewHeading": "미리보기",
+    "options": {
+      "none": "— 없음 —",
+      "newSchedule": "새 공정표",
+      "newVersion": "{{name}} — 새 판(v{{version}})",
+      "makeBaseline": "이 판을 기준 계획으로 지정"
+    },
+    "actions": {
+      "basicFields": "기본 항목만",
+      "otherFields": "기타 항목(WBS, 기준 계획, 실적, 주공정, 자원 등)"
+    },
+    "warnings_one": "경고 {{count}}건",
+    "warnings_other": "경고 {{count}}건",
+    "fields": {
+      "target": "대상",
+      "name": "공정표 이름",
+      "dataDate": "기준일"
+    }
+  },
+  "compare": {
+    "title": "판 비교 — {{name}} v{{version}}",
+    "fields": {
+      "from": "비교 대상"
+    },
+    "empty": "비교할 다른 판이 없습니다.",
+    "projectFinish": "프로젝트 종료 {{days}}일",
+    "slipped_one": "{{count}}건 지연",
+    "slipped_other": "{{count}}건 지연",
+    "improved_one": "{{count}}건 앞당김",
+    "improved_other": "{{count}}건 앞당김",
+    "becameCritical_one": "{{count}}건 주공정 진입",
+    "becameCritical_other": "{{count}}건 주공정 진입",
+    "addedRemoved": "추가 {{added}} · 삭제 {{removed}}",
+    "columns": {
+      "fromFinish": "이전 종료",
+      "toFinish": "새 종료",
+      "startSlip": "시작 지연",
+      "finishSlip": "종료 지연"
+    },
+    "critical": "주공정",
+    "becameCriticalList": "주공정이 된 작업:",
+    "noLongerCriticalList": "주공정에서 빠진 작업:"
+  },
+  "summary": {
+    "title": "현황 요약 — {{name}} v{{version}}"
+  }
+}

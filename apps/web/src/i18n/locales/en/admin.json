@@ -697,7 +697,7 @@
     },
     "offline": {
       "title": "Offline Mode",
-      "description": "Phones and tablets can install SiteKeep as an app. Without a connection, the pages a user already opened stay readable, and new issues, issue changes and form entries are kept on the device and sent when the connection returns. What is kept belongs to the signed-in user only and is deleted on sign-out. Turned off, browsers remove the app files, the kept pages and anything waiting.",
+      "description": "Phones and tablets can install CASK as an app. Without a connection, the pages a user already opened stay readable, and new issues, issue changes and form entries are kept on the device and sent when the connection returns. What is kept belongs to the signed-in user only and is deleted on sign-out. Turned off, browsers remove the app files, the kept pages and anything waiting.",
       "enabled": "Allow Offline Use"
     }
   },
@@ -890,7 +890,7 @@
         "scopes": "Permissions"
       },
       "redirectHelp": "Addresses must match exactly. For desktop applications, http://127.0.0.1 and http://localhost match any port. Other addresses must use https.",
-      "scopesHelp": "Read and Write open the existing SiteKeep API. The BCF and Documents permissions are for the OpenCDE APIs."
+      "scopesHelp": "Read and Write open the existing CASK API. The BCF and Documents permissions are for the OpenCDE APIs."
     },
     "tokens": {
       "title": "API access tokens"
@@ -984,7 +984,7 @@
       "invalid": "Invalid"
     },
     "statusText": {
-      "none": "SiteKeep Community: the core is free and not limited. Install a licence to turn on Enterprise modules.",
+      "none": "CASK: the core is free and not limited. Install a licence to turn on Enterprise modules.",
       "not_yet": "The licence starts on its validity date; until then Enterprise modules stay off.",
       "active": "The licence is valid.",
       "expiring": "The licence ends in {{days}} days. Renew it to keep the Enterprise modules.",
@@ -1030,13 +1030,13 @@
     "removeTitle": "Remove the licence?",
     "removeText": "Enterprise modules turn off; their data stays and comes back with a licence.",
     "problems": {
-      "format": "This is not a SiteKeep licence file.",
+      "format": "This is not a CASK licence file.",
       "unknown_key": "The licence was signed with a key this version does not know.",
       "dev_key_in_production": "This is a development licence; it does not work on a production installation.",
       "signature": "The licence signature does not match: the file was changed or damaged.",
       "payload": "The licence content cannot be read.",
       "other_installation": "This licence belongs to another installation.",
-      "build_after_support": "This SiteKeep version was released after the support period ended."
+      "build_after_support": "This CASK version was released after the support period ended."
     },
     "seatsOver": "{{count}} more active users than the licence allows: Enterprise modules are read-only until accounts are disabled or seats are added.",
     "online": {
@@ -1301,13 +1301,13 @@
     },
     "help": {
       "id": "Lower-case letters, digits and hyphens; used in the redirect URI and cannot be changed later.",
-      "issuer": "SiteKeep reads the issuer URL followed by /.well-known/openid-configuration. https:// is required (http:// only for localhost).",
+      "issuer": "CASK reads the issuer URL followed by /.well-known/openid-configuration. https:// is required (http:// only for localhost).",
       "redirectUri": "After saving, the redirect URI to register at the provider is shown here.",
       "allowedDomains": "Separated by commas; subdomains match. Empty: any domain.",
       "createAccounts": "Off (recommended): only existing users and people with an open invitation can sign in. On: a new person becomes a normal user.",
       "adminGroup": "When set, members of this group (in the groups claim) become system administrators at sign-in. It is never taken away automatically.",
       "trustUnverifiedEmail": "Off: the address must be verified by the provider (email_verified). Turn on only for a provider whose addresses the organisation itself assigns.",
-      "trustProviderMfa": "On: when the provider reports a multi-factor sign-in (amr), SiteKeep does not ask for its own two-factor code. Off: two-factor applies as after a password."
+      "trustProviderMfa": "On: when the provider reports a multi-factor sign-in (amr), CASK does not ask for its own two-factor code. Off: two-factor applies as after a password."
     }
   },
   "updates": {
@@ -1324,19 +1324,19 @@
     "failed": "Failed",
     "automatic": "Automatic check",
     "automaticLabel": "Check for new versions once a day",
-    "privacy": "Once a day SiteKeep asks GitHub for the latest release number. Nothing about your installation is sent. Administration → Privacy Centre lists and can stop this connection.",
+    "privacy": "Once a day CASK asks GitHub for the latest release number. Nothing about your installation is sent. Administration → Privacy Centre lists and can stop this connection.",
     "check": "Check for updates",
     "upToDate": "You are up to date.",
     "devBuild": "This is a development build, so no update is offered.",
     "nothingFound": "No release was found.",
     "prompt": {
       "title": "Check for new versions automatically?",
-      "text": "Once a day SiteKeep asks GitHub for the latest release number; nothing about your installation is sent. You can turn it off any time.",
+      "text": "Once a day CASK asks GitHub for the latest release number; nothing about your installation is sent. You can turn it off any time.",
       "turnOn": "Turn on",
       "notNow": "Not now"
     },
     "available": {
-      "title": "SiteKeep {{latest}} is available — you have {{current}}",
+      "title": "CASK {{latest}} is available — you have {{current}}",
       "published": "Released {{date}}.",
       "notes": "Release notes",
       "how": "To update:",
@@ -1463,7 +1463,7 @@
     },
     "placeholder": {
       "host": "smtp.example.com",
-      "fromName": "SiteKeep",
+      "fromName": "CASK",
       "fromAddress": "sitekeep@example.com"
     }
   },

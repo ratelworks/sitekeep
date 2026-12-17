@@ -157,7 +157,7 @@
   },
   "external": {
     "number": "ACC No. {{number}}",
-    "readOnly": "Brought from Autodesk ACC ({{status}}); read-only here, its steps are taken in ACC. Nobody is notified or reminded of it in SiteKeep.",
+    "readOnly": "Brought from Autodesk ACC ({{status}}); read-only here, its steps are taken in ACC. Nobody is notified or reminded of it in CASK.",
     "workflow": "workflow {{name}}",
     "createdBy": "Started by",
     "approvedBy": "Approved by",
@@ -166,10 +166,10 @@
     "steps": "Steps in ACC",
     "by": "By",
     "files": "Files in ACC ({{count}})",
-    "waiting": "Files not in SiteKeep yet: {{count}}. Each is linked when it arrives (Bring from Autodesk or a folder mapping).",
-    "linked": "In SiteKeep",
-    "linkedOther": "In SiteKeep as v{{version}} (this version is not in SiteKeep)",
-    "linkedCopy": "In SiteKeep (approved copy)",
+    "waiting": "Files not in CASK yet: {{count}}. Each is linked when it arrives (Bring from Autodesk or a folder mapping).",
+    "linked": "In CASK",
+    "linkedOther": "In CASK as v{{version}} (this version is not in CASK)",
+    "linkedCopy": "In CASK (approved copy)",
     "fileWaiting": "File Awaited"
   },
   "workspace": {
@@ -184,6 +184,7 @@
     "noPreview": "No preview for this file type.",
     "openViewer": "Open in Viewer",
     "cadUnavailable": "The drawing cannot be shown in this pane (its preview is not ready, or you may not view the file).",
+    "cadOnePane": "Only one pane of the review can show a drawing. Open this one in a new window to compare side by side.",
     "download": "Download",
     "tools": {
       "none": "Select",

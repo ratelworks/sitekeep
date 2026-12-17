@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "invalidTime": "올바른 날짜 또는 시간이 아닙니다: {{value}}."
+  },
+  "csv": {
+    "columns": {
+      "id": "번호",
+      "time": "시간(UTC)",
+      "project": "프로젝트",
+      "user": "사용자",
+      "action": "작업",
+      "targetType": "대상 유형",
+      "targetId": "대상 ID",
+      "target": "대상",
+      "ip": "IP 주소",
+      "userAgent": "사용자 에이전트",
+      "details": "상세",
+      "hash": "해시"
+    },
+    "personalRemoved": {
+      "retention": "삭제됨(보관 기간 경과)",
+      "erased": "삭제됨(파기 요청)"
+    }
+  }
+}

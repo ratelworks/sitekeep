@@ -44,7 +44,7 @@
     }
   },
   "readme": {
-    "title": "SiteKeep close-out archive",
+    "title": "CASK close-out archive",
     "project": "Project: {{code}} {{name}}",
     "created": "Created: {{at}} (UTC) by {{user}}",
     "scope": "Published and Archived information",
@@ -66,7 +66,7 @@
     "chainBroken": "BROKEN at entry {{id}} ({{reason}})",
     "head": "Latest audit entry: {{id}}, {{at}}, hash {{hash}}",
     "noHead": "The audit log has no chained entries yet.",
-    "recordHead": "Keep this hash outside SiteKeep: any later change, removal or insertion of an audit entry up to it makes the chain check fail.",
+    "recordHead": "Keep this hash outside CASK: any later change, removal or insertion of an audit entry up to it makes the chain check fail.",
     "check": "To check the package: sha256sum -c SHA256SUMS (Linux, macOS: shasum -a 256 -c SHA256SUMS). The integrity column of the manifest says whether each file matched the SHA-256 stored when it was uploaded.",
     "problems_one": "{{count}} file could not be archived as stored:",
     "problems_other": "{{count}} files could not be archived as stored:",

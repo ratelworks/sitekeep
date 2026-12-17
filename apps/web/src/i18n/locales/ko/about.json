@@ -1,0 +1,36 @@
+{
+  "title": "CASK 정보",
+  "fields": {
+    "product": "제품",
+    "version": "버전",
+    "licence": "라이선스"
+  },
+  "developmentBuild": "개발 빌드",
+  "licence": {
+    "agpl": "GNU Affero General Public License 3판 (AGPL-3.0)",
+    "enterprise": "여기에 설치된 Enterprise 모듈은 7Dimensions OÜ가 상용 라이선스로 제공하며 AGPL의 적용을 받지 않습니다."
+  },
+  "source": {
+    "heading": "소스 코드",
+    "description": "CASK는 SiteKeep(7Dimensions OÜ, AGPL-3.0)을 바탕으로 라텔웍스가 고친 자유 소프트웨어입니다. GNU Affero General Public License에 따라 사용, 연구, 변경, 공유할 수 있습니다. 현재 사용 중인 판의 소스 코드는 여기에 공개되어 있습니다.",
+    "actions": {
+      "open": "소스 코드 받기"
+    }
+  },
+  "notices": {
+    "heading": "오픈소스 라이선스",
+    "description": "CASK에는 다른 저작자의 오픈소스 소프트웨어가 포함되어 있습니다. 해당 라이선스와 저작권 고지는 여기에 나와 있습니다.",
+    "actions": {
+      "show": "오픈소스 라이선스 보기"
+    },
+    "errors": {
+      "load": "라이선스 목록을 불러올 수 없습니다."
+    }
+  },
+  "trademark": "SiteKeep™은 7Dimensions OÜ의 상표입니다. CASK는 SiteKeep을 바탕으로 만든 별도 제품이며 SiteKeep 공식 제품이 아닙니다.",
+  "actions": {
+    "trademarkPolicy": "상표 정책",
+    "backToSignIn": "로그인으로 돌아가기",
+    "backToAbout": "정보로 돌아가기"
+  }
+}

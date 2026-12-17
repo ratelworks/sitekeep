@@ -251,7 +251,7 @@ describe("G-2 two-factor authentication", () => {
   async function enable(cookie: string) {
     const setup = await call("POST", "/auth/two-factor/setup", { cookie });
     expect(setup.status).toBe(200);
-    expect(setup.body.otpauthUrl).toMatch(/^otpauth:\/\/totp\/SiteKeep:/);
+    expect(setup.body.otpauthUrl).toMatch(/^otpauth:\/\/totp\/CASK:/);
     expect(setup.body.qrDataUrl).toMatch(/^data:image\/svg\+xml;base64,/);
     const enabled = await call("POST", "/auth/two-factor/enable", { cookie, payload: { code: codeAt(setup.body.secret) } });
     expect(enabled.status).toBe(200);

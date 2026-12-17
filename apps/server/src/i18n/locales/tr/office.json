@@ -79,7 +79,7 @@
     "proofKeyMissing": "Discovery'de proof-key yok; imza doğrulaması yapılamaz.",
     "proofOff": "İmza doğrulaması kapalı.",
     "cdeAddressEmpty": "CDE'nin editörden görünen adresi boş: tarayıcıdaki adres kullanılır. Editör CDE'ye başka adla ulaşıyorsa doldurun.",
-    "trialFileText": "SiteKeep bağlantı testi — ofis dönüştürücü.",
+    "trialFileText": "CASK bağlantı testi — ofis dönüştürücü.",
     "trialOk": "TXT → PDF {{bytes}} bayt, {{ms}} ms.",
     "trialTimeout": "Deneme dönüşümü zaman aşımına uğradı.",
     "allOff": "Editör ve dönüştürücü kapalı."

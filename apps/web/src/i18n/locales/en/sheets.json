@@ -132,14 +132,14 @@
     "badgeHint": "Number, title and revision were read from a scanned page by text recognition (confidence {{percent}} %). Check them and correct them if needed.",
     "readBy": "Read From",
     "readByValues": {
-      "text": "text of the PDF",
+      "text": "Text in the PDF or drawing",
       "ocr": "scanned page (OCR)",
       "none": "nothing readable (scanned page)"
     },
     "fromTemplate": "with the title-block template",
     "admin": {
       "title": "Text Recognition (OCR) for Scanned Drawings",
-      "description": "Scanned sheets get their title block read by OCR on this server ({{languages}}, {{dpi}} dpi). The language data is installed with SiteKeep; nothing is downloaded or sent. Projects can switch it off in their sheet settings.",
+      "description": "Scanned sheets get their title block read by OCR on this server ({{languages}}, {{dpi}} dpi). The language data is installed with CASK; nothing is downloaded or sent. Projects can switch it off in their sheet settings.",
       "enabled": "OCR On for This Installation",
       "disabledByEnv": "Switched off on the server (SITEKEEP_SHEETS_OCR=off)."
     }

@@ -1,21 +1,21 @@
 .getting-started { margin-bottom: 16px; }
-.gs-bar { height: 6px; margin: 10px 0 4px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.gs-bar { height: 6px; margin: 12px 0 4px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
 .gs-bar span { display: block; height: 100%; background: var(--ok); }
 .gs-steps { list-style: none; margin: 8px 0 0; padding: 0; }
-.gs-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.gs-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
 .gs-steps li:first-child { border-top: 0; }
 .gs-mark {
   flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--border-strong);
-  border-radius: 50%; color: var(--on-primary); font-size: 13px; font-weight: 700;
+  border-radius: 50%; color: var(--on-primary); font-size: 16px; font-weight: 700;
 }
 .gs-steps li.done .gs-mark { border-color: var(--ok); background: var(--ok); }
 .gs-steps li.done .gs-text strong { color: var(--muted); text-decoration: line-through; }
-.gs-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.gs-go { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--primary); border-radius: var(--radius-sm); color: var(--primary); font-weight: 600; text-decoration: none; }
+.gs-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.gs-go { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--primary); border-radius: var(--radius-sm); color: var(--primary); font-weight: 700; text-decoration: none; }
 .gs-go:hover { background: var(--primary-soft); }
 @media (max-width: 760px) {
   .gs-steps li { flex-wrap: wrap; }
   .gs-go { margin-left: 36px; }
 }
 /* "Bana Düşenler" order on Bugün (ProjectToday.tsx). */
-.today-focus { width: auto; margin-left: auto; font-size: 12px; font-weight: 500; min-height: 32px; }
+.today-focus { width: auto; margin-left: auto; font-size: 16px; font-weight: 400; min-height: 32px; }

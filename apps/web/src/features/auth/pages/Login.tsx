@@ -1,11 +1,10 @@
-import { useEffect, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../../../shared/api/api";
 import { useAuth } from "../../../app/context/auth";
-import { edition } from "../../../app/brand";
 import { BrandMark, BrandName } from "../../../shared/ui/BrandMark";
-import { LanguageSwitcher } from "../../../app/layout/LanguageSwitcher";
+import { CompanyFooter } from "../../../shared/ui/CompanyFooter";
 import { securityApi } from "../../../shared/api/api-security";
 import { TwoFactorSignInStep } from "../components/TwoFactor";
 import { PrivacyNoticePanel, noticeBlocks, noticeVersion, usePrivacyNotice } from "../components/PrivacyNotice";
@@ -37,6 +36,7 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [googleEnabled, setGoogleEnabled] = useState(false);
+  const [passwordEnabled, setPasswordEnabled] = useState(false);
   const [oidcProviders, setOidcProviders] = useState<OidcButtonDto[]>([]);
   /** Second step (two-factor) after the password, Google or an invitation. */
   const [step, setStep] = useState<"password" | "verify" | "enrol">("password");
@@ -56,9 +56,11 @@ export function LoginPage() {
     api.authMethods().then(
       (methods) => {
         setGoogleEnabled(methods.google);
+        setPasswordEnabled(methods.password);
         setOidcProviders(methods.oidc ?? []);
       },
-      () => undefined,
+      // 방법을 못 읽으면 비밀번호 칸이라도 보인다(로그인 길이 하나도 없는 화면을 만들지 않는다)
+      () => setPasswordEnabled(true),
     );
     // Back from Google or an invitation with a second step waiting (the server keeps it in a cookie).
     if (new URLSearchParams(window.location.search).get("twoFactor")) {
@@ -96,69 +98,39 @@ export function LoginPage() {
   }
 
   return (
-    <main className="login">
-      <section className="login-showcase" aria-label={t("login.showcaseLabel")}>
-        <div className="login-showcase-inner">
-          <div className="login-logo">
-            <span className="login-logo-mark">
-              <BrandMark size={48} />
-            </span>
-            <BrandName edition={edition()} />
+    <main className="login cask-login">
+      <div className="cask-login-panel">
+        {/* 제품 이름 = 로고 글(ux-guide T-13 · 대표 2026-12-14 "로고 없이 CASK만") */}
+        <Link className="cask-logo" to="/">
+          <BrandMark size={32} />
+          <BrandName />
+        </Link>
+        {step === "password" && (
+          <div className="cask-login-heading">
+            <h1>{t("login.title")}</h1>
+            <p>{t("login.description")}</p>
           </div>
-          <div className="login-hero">
-            <span className="login-eyebrow">{t("login.eyebrow")}</span>
-            <h1>{t("login.headline")}</h1>
-            <p>{t("login.intro")}</p>
-          </div>
-          <div className="login-features">
-            <Feature icon={<DocumentIcon />} title={t("login.features.documents.title")}>
-              {t("login.features.documents.description")}
-            </Feature>
-            <Feature icon={<ModelIcon />} title={t("login.features.coordination.title")}>
-              {t("login.features.coordination.description")}
-            </Feature>
-            <Feature icon={<WorkflowIcon />} title={t("login.features.workflows.title")}>
-              {t("login.features.workflows.description")}
-            </Feature>
-          </div>
-          <div className="login-trust">
-            <span className="login-trust-dot" />
-            {t("login.trust")}
-          </div>
-        </div>
-      </section>
+        )}
 
-      <section className="login-access">
-        <div className="login-access-inner">
-          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
-            <LanguageSwitcher signedIn={false} variant="plain" />
-          </div>
-          <div className="login-mobile-logo">
-            <BrandMark size={32} /> <BrandName edition={edition()} />
-          </div>
-          {step === "password" && (
-            <div className="login-heading">
-              <span className="login-kicker">{t("login.kicker")}</span>
-              <h2>{t("login.title")}</h2>
-              <p>{t("login.description")}</p>
-            </div>
-          )}
-
-          {step !== "password" ? (
-            <TwoFactorSignInStep
-              mode={step}
-              onSignedIn={(u) => completeSignIn(u, password)}
-              onCancel={() => {
-                setStep("password");
-                setPassword("");
-                setError(null);
-              }}
-            />
-          ) : (
+        {step !== "password" ? (
+          <TwoFactorSignInStep
+            mode={step}
+            onSignedIn={(u) => completeSignIn(u, password)}
+            onCancel={() => {
+              setStep("password");
+              setPassword("");
+              setError(null);
+            }}
+          />
+        ) : (
           <>
-          <PrivacyNoticePanel notice={notice} accepted={noticeRead} onAccepted={setNoticeRead} disabled={busy} />
-          {(googleEnabled || oidcProviders.length > 0) && (
-            <>
+            {error && (
+              <div className="login-error" role="alert">
+                {error}
+              </div>
+            )}
+            <PrivacyNoticePanel notice={notice} accepted={noticeRead} onAccepted={setNoticeRead} disabled={busy} />
+            {(googleEnabled || oidcProviders.length > 0) && (
               <div className="login-providers">
                 {googleEnabled && (
                   <a className="login-google" href={`/api/v1/auth/google${noticeQuery}`} aria-disabled={blocked || undefined} onClick={guardNotice}>
@@ -179,81 +151,55 @@ export function LoginPage() {
                   </a>
                 ))}
               </div>
-              <div className="login-divider">
-                <span>{t("login.orEmail")}</span>
-              </div>
-            </>
-          )}
-
-          <form className="login-form" onSubmit={submit}>
-            <label htmlFor="email">{t("login.fields.email")}</label>
-            <input
-              id="email"
-              type="email"
-              autoComplete="username"
-              placeholder={t("login.emailPlaceholder")}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={busy}
-              required
-              autoFocus
-            />
-            <label htmlFor="password">{t("common:fields.password")}</label>
-            <div className="login-password">
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="current-password"
-                placeholder={t("login.passwordPlaceholder")}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={busy}
-                required
-              />
-              <button
-                type="button"
-                className="login-password-toggle"
-                onClick={() => setShowPassword((shown) => !shown)}
-                aria-label={showPassword ? t("password.hide") : t("password.show")}
-              >
-                {showPassword ? <EyeOffIcon /> : <EyeIcon />}
-              </button>
-            </div>
-            {error && (
-              <div className="login-error" role="alert">
-                {error}
-              </div>
             )}
-            <button className="primary login-submit" disabled={busy || blocked}>
-              {busy ? <><span className="login-spinner" /> {t("login.signingIn")}</> : t("login.actions.signIn")}
-            </button>
-          </form>
+            {/* 비밀번호 로그인은 서버가 열어 둘 때만(CDE_PASSWORD_LOGIN — CASK 는 off, Google 만) */}
+            {passwordEnabled && (
+              <form className="login-form" onSubmit={submit}>
+                <label htmlFor="email">{t("login.fields.email")}</label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="username"
+                  placeholder={t("login.emailPlaceholder")}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={busy}
+                  required
+                />
+                <label htmlFor="password">{t("common:fields.password")}</label>
+                <div className="login-password">
+                  <input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    placeholder={t("login.passwordPlaceholder")}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    disabled={busy}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="login-password-toggle"
+                    onClick={() => setShowPassword((shown) => !shown)}
+                    aria-label={showPassword ? t("password.hide") : t("password.show")}
+                  >
+                    {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+                  </button>
+                </div>
+                <button className="primary login-submit" disabled={busy || blocked}>
+                  {busy ? <><span className="login-spinner" /> {t("login.signingIn")}</> : t("login.actions.signIn")}
+                </button>
+              </form>
+            )}
           </>
-          )}
-
-          <p className="login-help">
-            {t("login.helpQuestion")} <span>{t("login.helpContact")}</span>
-          </p>
-        </div>
-        <footer className="login-footer">
-          {t("login.footer")} · <Link to="/about">{t("login.actions.about")}</Link>
-        </footer>
-      </section>
+        )}
+      </div>
+      <CompanyFooter />
     </main>
   );
 }
 
-function Feature({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
-  return (
-    <div className="login-feature">
-      <span className="login-feature-icon">{icon}</span>
-      <span>
-        <strong>{title}</strong>
-        <small>{children}</small>
-      </span>
-    </div>
-  );
-}
 
 export function GoogleIcon() {
   return (
@@ -276,17 +222,8 @@ function OidcIcon({ color }: { color: string }) {
   );
 }
 
-function DocumentIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h5M10 12h5M10 16h5" /></svg>;
-}
 
-function ModelIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg>;
-}
 
-function WorkflowIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12M6 12h8M6 19h12M3 5h.01M3 12h.01M3 19h.01M17 10l2 2-2 2" /></svg>;
-}
 
 function EyeIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.5" /></svg>;

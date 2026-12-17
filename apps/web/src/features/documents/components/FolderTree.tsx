@@ -184,7 +184,7 @@ export function FolderTree({ projectId, rootId, activeId, version, onSelect }: P
             toggle(f.id);
           }}
         >
-          {(kids ? kids.length > 0 : !!f.hasChildren) ? (isOpen ? "▾" : "▸") : ""}
+          {(kids ? kids.length > 0 : !!f.hasChildren) ? (isOpen ? <Icon name="chevronDown" /> : <Icon name="chevronRight" />) : ""}
         </span>
         <span className="row-icon"><Icon name="folder" /></span>
         <span className="tree-name" title={f.name}>

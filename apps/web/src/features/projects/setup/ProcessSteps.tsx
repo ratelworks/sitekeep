@@ -1,4 +1,5 @@
 /** Wizard steps 9–10: workflows (approvers per step, the D-7 transitions) and the ISO 19650 rules. */
+import { Icon } from "../../../shared/ui/Icon";
 import { useTranslation } from "react-i18next";
 import {
   CDE_WIP_POLICIES,
@@ -141,7 +142,7 @@ export function WorkflowsStep({ draft, update, template, base }: StepProps) {
                           disabled={chosen.length === 1 && !s.assigneeRule}
                           onClick={() => setStep(w, index, { assignees: chosen.filter((x) => assigneeValue(x) !== assigneeValue(a)) })}
                         >
-                          ✕
+                          <Icon name="close" />
                         </button>
                       </li>
                     ))}

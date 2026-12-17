@@ -31,7 +31,8 @@ import { editionName } from "./app/module-ids.js";
 import { backfillDocumentCodesAtStart } from "./cde/document-code.js";
 import { queueNameFieldsBackfillAtStart } from "./modules/documents/name-fields.js";
 import { queueModelBackfill, queueModelReconversion } from "./files/model-backfill.js";
-import { queueSheetThumbnailBackfill } from "./sheets/thumbnails.js";
+import { queueCaskThumbnailRebuild, queueSheetThumbnailBackfill } from "./sheets/thumbnails.js";
+import { caskEngineUrl, caskThumbsVersion } from "./cask/engine.js";
 import { trustProxyFromEnv } from "./app/trust-proxy.js";
 
 /**
@@ -90,6 +91,9 @@ import { trustProxyFromEnv } from "./app/trust-proxy.js";
  *   CDE_S3_FORCE_PATH_STYLE / CDE_S3_PREFIX      CDE_GCS_BUCKET / CDE_GCS_PREFIX (credentials: ADC)
  *   CDE_STORAGE_CACHE_GB  local read cache of object storage (default 2, 0 = off)
  */
+/** CASK 엔진 썸네일 판 확인: 엔진이 답할 때까지 다시 묻는 횟수와 간격 */
+const CASK_REBUILD_TRIES = 20;
+const CASK_REBUILD_RETRY_MS = 30_000;
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.resolve(process.env.DATA_DIR ?? "./data");
 const dbUrl = process.env.DATABASE_URL || path.join(dataDir, "db");
@@ -204,6 +208,26 @@ try {
   if (again) app.log.info(`model formats: ${again} version(s) queued to convert again (new converter or failed before)`);
 } catch (err) {
   app.log.error({ err }, "model formats: queueing stored versions failed");
+}
+// CASK 썸네일 판이 바뀌었으면 다시 굽는다 — 엔진이 도면함보다 늦게 뜰 수 있어(설치 순서·재시작) 답할 때까지
+// 30초마다 최대 20번 묻는다(시작을 막지 않는다).
+if (caskEngineUrl()) {
+  let tries = 0;
+  const tryRebuild = async (): Promise<void> => {
+    tries++;
+    try {
+      if ((await caskThumbsVersion()) === null) {
+        if (tries < CASK_REBUILD_TRIES) setTimeout(() => void tryRebuild(), CASK_REBUILD_RETRY_MS).unref();
+        else app.log.warn("sheet thumbnails: CASK engine did not answer; CAD thumbnails were not checked for a new version");
+        return;
+      }
+      const rebuilt = await queueCaskThumbnailRebuild(db, jobs);
+      if (rebuilt) app.log.info(`sheet thumbnails: ${rebuilt} CAD version(s) queued to render again (new CASK thumbnail version)`);
+    } catch (err) {
+      app.log.error({ err }, "sheet thumbnails: checking CASK thumbnail versions failed");
+    }
+  };
+  void tryRebuild();
 }
 // Sheets read before the server made thumbnails: their PDF pages are rendered once, in the bulk lane.
 try {

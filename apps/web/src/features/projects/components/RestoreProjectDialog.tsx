@@ -141,7 +141,7 @@ export function RestoreProjectDialog({ onClose, onRestored }: { onClose: () => v
             </button>
           )}
           {job?.status === "done" && job.projectId && (
-            <button className="primary" onClick={() => navigate(`/projects/${job.projectId}/files`)}>
+            <button className="primary" onClick={() => navigate(`/projects/${job.projectId}/sheets`)}>
               {t("restore.open")}
             </button>
           )}

@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -296,7 +297,7 @@ export function ModelAskPanel({
           <div className="spacer" />
           {onClose && (
             <button className="ghost small" onClick={onClose} title={t("common:actions.close")}>
-              ✕
+              <Icon name="close" />
             </button>
           )}
         </div>
@@ -450,7 +451,7 @@ export function ModelAskPanel({
             <span key={`${c.part}-${c.index}`} className="mq-chip">
               {c.text}
               <button type="button" onClick={() => removeChip(c.part, c.index)} aria-label={t("modelAsk.aria.remove", { text: c.text })} title={t("common:actions.remove")}>
-                ✕
+                <Icon name="close" />
               </button>
             </span>
           ))}

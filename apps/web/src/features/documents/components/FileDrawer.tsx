@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { LocationLinkField } from "../../../shared/ui/LocationSelect";
@@ -149,10 +150,10 @@ export function FileDrawer({
             title={favourite ? t("drawer.favourite.remove") : t("drawer.favourite.add")}
             data-testid="file-favourite"
           >
-            {favourite ? "★" : "☆"}
+            <Icon name="star" fill={favourite} />
           </button>
         )}
-        <button className="ghost" onClick={onClose} aria-label={t("common:actions.close")}>✕</button>
+        <button className="ghost" onClick={onClose} aria-label={t("common:actions.close")}><Icon name="close" /></button>
       </div>
       {error && <p className="error">{error}</p>}
       {msg && <p className="error">{msg}</p>}

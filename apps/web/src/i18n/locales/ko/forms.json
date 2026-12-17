@@ -1,0 +1,178 @@
+{
+  "page": {
+    "title": "양식",
+    "tabs": {
+      "forms": "양식",
+      "templates": "템플릿"
+    },
+    "actions": {
+      "report": "보고서"
+    }
+  },
+  "list": {
+    "messages": {
+      "draftsSent_one": "초안 {{count}}건을 보냈습니다.",
+      "draftsSent_other": "초안 {{count}}건을 보냈습니다."
+    },
+    "actions": {
+      "syncNow": "지금 동기화",
+      "newForm": "+ 새 양식"
+    },
+    "options": {
+      "allStatuses": "모든 상태",
+      "openOnly": "진행 중(종결 제외)"
+    },
+    "fields": {
+      "from": "시작",
+      "to": "종료"
+    },
+    "empty": "양식이 없습니다. \"+ 새 양식\"으로 시작하세요. 템플릿이 없으면 \"템플릿\" 탭에서 준비된 템플릿을 추가하세요.",
+    "columns": {
+      "number": "번호"
+    }
+  },
+  "newForm": {
+    "title": "새 양식"
+  },
+  "templates": {
+    "messages": {
+      "draftReady": "{{provider}}({{model}})이(가) 초안을 만들었습니다. 확인한 뒤 저장하세요.",
+      "draftReadyRepaired": "{{provider}}({{model}})이(가) 초안을 만들었습니다(한 번 보정됨). 확인한 뒤 저장하세요."
+    },
+    "fromPdf": {
+      "heading": "PDF로 템플릿 만들기",
+      "description": "사용하는 공식 양식의 PDF를 올리면 항목을 찾아내고, 흐름을 설명하면 같은 PDF 모양으로 작성된 양식이 나옵니다.",
+      "actions": {
+        "create": "PDF로 템플릿 만들기"
+      }
+    },
+    "fromText": {
+      "heading": "한 문장으로 템플릿 만들기",
+      "description": "양식을 한두 문장으로 설명하면 로컬 AI가 초안을 만들고, 이를 고쳐서 저장합니다. 예: \"미장 타설 전 점검: 레벨, 습도, 표면 청결, 줄눈. 사진과 서명 포함.\"",
+      "placeholder": "양식을 설명하세요…",
+      "generating": "만드는 중…",
+      "actions": {
+        "generate": "초안 만들기"
+      }
+    },
+    "actions": {
+      "library": "준비된 템플릿",
+      "blank": "+ 빈 템플릿",
+      "workflow": "승인 워크플로",
+      "archive": "보관"
+    },
+    "similar": {
+      "heading": "비슷한 템플릿",
+      "description": "기간별 / \"현재\" / \"이전\" 사본 대신 판이 있는 템플릿 하나를 사용하세요. 합치면 이전 템플릿은 보관되고, 작성된 양식은 자기 판을 유지합니다.",
+      "mergeTitle": "템플릿 합치기",
+      "confirm": "\"{{from}}\"을(를) 보관하고 \"{{into}}\"에 합칠까요?",
+      "actions": {
+        "merge": "합치기"
+      },
+      "differences": "차이점: {{list}}"
+    },
+    "itemCount_one": "항목 {{count}}개",
+    "itemCount_other": "항목 {{count}}개",
+    "formCount_one": "양식 {{count}}건",
+    "formCount_other": "양식 {{count}}건",
+    "withWorkflow": "승인 워크플로 있음",
+    "archiveTitle": "템플릿 보관",
+    "archiveConfirm": "\"{{name}}\"을(를) 보관할까요? 작성된 양식은 그대로 유지됩니다.",
+    "empty": "아직 템플릿이 없습니다.",
+    "emptyAdmin": "아직 템플릿이 없습니다. 준비된 템플릿에서 추가하거나 한 문장으로 만드세요.",
+    "workflowTitle": "승인 워크플로 · {{name}}"
+  },
+  "library": {
+    "title": "준비된 템플릿",
+    "itemCount_one": "항목 {{count}}개.",
+    "itemCount_other": "항목 {{count}}개.",
+    "actions": {
+      "add": "프로젝트에 추가"
+    }
+  },
+  "editor": {
+    "defaultSection": "일반",
+    "newSection": "새 구역",
+    "messages": {
+      "savedNewVersion": "저장했습니다. 사용 중인 판은 유지하고 v{{version}}을(를) 만들었습니다.",
+      "saved": "저장했습니다(v{{version}}).",
+      "created": "\"{{name}}\"을(를) 만들었습니다."
+    },
+    "editTitle": "템플릿 편집",
+    "newTitle": "새 양식 템플릿",
+    "hint": "작성된 양식에 쓰인 판은 바뀌지 않습니다. 저장하면 새 판이 열리고, 이전 양식은 자기 판을 유지합니다.",
+    "categoryPlaceholder": "품질, 안전보건…",
+    "fields": {
+      "numberPattern": "번호 형식({{tokens}})",
+      "workflow": "제출 시 승인 워크플로"
+    },
+    "options": {
+      "noWorkflow": "— 없음(관리자가 종결) —"
+    },
+    "sectionUp": "구역 위로 이동",
+    "sectionDown": "구역 아래로 이동",
+    "actions": {
+      "deleteSection": "구역 삭제",
+      "addItem": "+ 항목",
+      "addSection": "+ 구역"
+    }
+  },
+  "item": {
+    "dragHint": "끌어서 이동",
+    "labelPlaceholder": "항목 문구",
+    "moveUp": "위로",
+    "moveDown": "아래로",
+    "options": {
+      "allowNa": "\"해당 없음\" 허용",
+      "multiline": "여러 줄"
+    },
+    "unitPlaceholder": "단위",
+    "minPlaceholder": "최소",
+    "maxPlaceholder": "최대",
+    "optionsPlaceholder": "한 줄에 선택지 하나",
+    "failOptions": "부적합으로 셉니다:",
+    "maxPhotosBefore": "최대",
+    "maxPhotosAfter": "장",
+    "scoreHelp": "예 / 아니오 항목에서 \"예\" 답의 비율(해당 없음 제외)을 자동으로 계산합니다."
+  },
+  "media": {
+    "actions": {
+      "addPhoto": "사진 추가",
+      "resign": "다시 서명",
+      "saveSignature": "서명 저장"
+    },
+    "signature": "서명",
+    "pendingHint": "온라인이 되면 올립니다",
+    "pending": "대기 중"
+  },
+  "workflow": {
+    "issue": "이슈 #{{number}}",
+    "issueOnRow": "이슈 #{{number}}({{row}}행)",
+    "actions": {
+      "createIssue": "이슈 만들기",
+      "createIssueOnRow": "이슈 만들기({{row}}행)"
+    },
+    "step": "승인 단계 {{index}}/{{total}}: {{name}}",
+    "stepWithDue": "승인 단계 {{index}}/{{total}}: {{name}} · 기한 {{due}}",
+    "notePlaceholder": "메모(선택)"
+  },
+  "inputs": {
+    "outOfRange": "범위를 벗어났습니다({{min}} – {{max}})",
+    "deleteRow": "행 삭제",
+    "actions": {
+      "addRow": "+ 행"
+    }
+  },
+  "filePicker": {
+    "placeholder": "파일 이름으로 검색…"
+  },
+  "flow": {
+    "steps": {
+      "heading": "단계",
+      "badges": {
+        "saved": "저장됨",
+        "unsaved": "저장 안 됨"
+      }
+    }
+  }
+}

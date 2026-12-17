@@ -19,7 +19,7 @@ export function SavedSearchTree({
   return (
     <div className="saved-search-tree" data-testid="saved-search-tree">
       <div className="tree-node" style={{ paddingLeft: 8 }} onClick={() => setOpen((o) => !o)} role="button" aria-expanded={open}>
-        <span className="tree-toggle">{open ? "▾" : "▸"}</span>
+        <span className="tree-toggle"><Icon name={open ? "chevronDown" : "chevronRight"} /></span>
         <span className="row-icon">
           <Icon name="filter" />
         </span>

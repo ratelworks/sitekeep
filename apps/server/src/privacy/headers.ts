@@ -49,7 +49,9 @@ export function newCspNonce(): string {
  * office editor (iframe, its form post and its favicon).
  *   scripts   own files; wasm (pdf.js decoders, web-ifc); the report iframe's inline scripts by nonce
  *             (an about:srcdoc frame inherits this policy; its own meta CSP narrows it further)
- *   styles    own files and inline (React style attributes, docx-preview and the pptx renderer)
+ *   styles    own files and inline (React style attributes, docx-preview and the pptx renderer); the Google Fonts
+ *             stylesheet for the CASK brand font (Google Sans, Ratelworks design system)
+ *   fonts     own, data: and the Google Fonts files (fonts.gstatic.com)
  *   workers   own files (pdf.js, That Open fragments, diff and dxf workers) and blob:
  *   images    own, data: and blob: (canvas exports, thumbnails)
  */
@@ -59,10 +61,11 @@ export function buildCsp(o: { nonce?: string | null; editorOrigins?: string[] })
   return [
     "default-src 'self'",
     `script-src 'self' 'wasm-unsafe-eval'${o.nonce ? ` 'nonce-${o.nonce}'` : ""}`,
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     `img-src 'self' data: blob:${extra}`,
-    "font-src 'self' data:",
-    "connect-src 'self' blob: data:",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    // CASK: MLightCAD 도면 글꼴(SHX·한글 noto-sans-kr·whgtxt)을 글꼴 저장소에서 받는다 — 도면 바이트는 나가지 않는다
+    "connect-src 'self' blob: data: https://cdn.jsdelivr.net",
     "media-src 'self' data: blob:",
     "worker-src 'self' blob:",
     `frame-src 'self' blob:${extra}`,

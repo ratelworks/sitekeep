@@ -123,4 +123,6 @@ export interface InvitationInfoDto {
   language: string;
   /** Google sign-in is configured: the person may accept with a Google account of the same address. */
   google: boolean;
+  /** A new password may be set here (false when the server runs Google-only, CDE_PASSWORD_LOGIN=off). */
+  password: boolean;
 }

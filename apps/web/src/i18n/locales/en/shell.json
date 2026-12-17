@@ -93,7 +93,8 @@
       "work": "Work",
       "model": "Model and Coordination",
       "planning": "Planning and Analysis",
-      "admin": "Administration"
+      "admin": "Administration",
+      "drawings": "Drawings"
     },
     "items": {
       "today": "Today",
@@ -119,11 +120,13 @@
       "formaEsitleme": "Forma Sync",
       "delegations": "Delegations",
       "bridges": "Bridges",
-      "assets": "Assets"
+      "assets": "Assets",
+      "receivedFiles": "Received files",
+      "model3d": "3D"
     }
   },
   "topbar": {
-    "homeLabel": "SiteKeep home",
+    "homeLabel": "CASK home",
     "tour": "Product Tour",
     "myTasks": "My Tasks",
     "project": "Project",
@@ -138,9 +141,9 @@
     "accountSettings": "Account Settings",
     "systemAdmin": "System Administration",
     "signOut": "Sign Out",
-    "about": "About SiteKeep",
+    "about": "About CASK",
     "update": "Update available: {{version}}",
-    "updateTitle": "SiteKeep {{version}} is available. Open System Status.",
+    "updateTitle": "CASK {{version}} is available. Open System Status.",
     "updateDismiss": "Dismiss update notice",
     "help": "Help for this page",
     "shortcuts": "Keyboard shortcuts"
@@ -165,7 +168,7 @@
     "menuReadOnly": "You can only view this section; changes are not saved."
   },
   "app": {
-    "loading": "Loading SiteKeep…"
+    "loading": "Loading CASK…"
   },
   "notifications": {
     "title": "Notifications",

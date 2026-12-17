@@ -1,4 +1,15 @@
 {
+  "bim": {
+    "title": "Rebuild 3D BIM",
+    "close": "Close",
+    "choose": "Select the architectural and structural drawings for one site. The latest versions will be used.",
+    "empty": "Open a folder containing DWG or DXF files or upload drawings.",
+    "start": "Rebuild ({{count}})",
+    "pending": "Comparing drawings and building the model. Keep this window open.",
+    "busy": "Another model is being built. Try again shortly.",
+    "denied": "View and download access to all selected drawings is required.",
+    "failed": "Could not rebuild. Select drawings from one site, up to 100 files and 200 MB in total."
+  },
   "newFolder": {
     "title": "New Folder",
     "fields": {
@@ -28,7 +39,7 @@
       "goToPage": "Go to page",
       "pageShort": "p.{{page}}",
       "createIssue": "Create an issue from this item",
-      "heading": "✨ Change Summary",
+      "heading": "Change Summary",
       "rewriteHint": "Rewrites the summary with AI",
       "actions": {
         "rewrite": "Rewrite"
@@ -114,7 +125,7 @@
       "zoomIn": "Zoom in",
       "actions": {
         "fit": "⤢ Fit",
-        "regions": "▢ Regions"
+        "regions": "Regions"
       },
       "regionsHint": "Frames of changed regions",
       "alignHint": "Align by shifting the old page (1 pt)",
@@ -134,16 +145,16 @@
   },
   "drawer": {
     "actions": {
-      "download": "⬇ Download (V{{version}})",
-      "open": "👁 Open",
-      "compareRevision": "⇄ Compare with Previous Revision",
-      "openInModel": "🧊 Open in Model",
-      "compareVersion": "⇄ Compare with Previous Version",
-      "access": "↗ Sharing and Access",
-      "move": "↪ Move",
-      "rename": "✎ Rename",
-      "delete": "🗑 Delete",
-      "copy": "▣ Copy",
+      "download": "Download (V{{version}})",
+      "open": "Open",
+      "compareRevision": "Compare with Previous Revision",
+      "openInModel": "Open in Model",
+      "compareVersion": "Compare with Previous Version",
+      "access": "Sharing and Access",
+      "move": "Move",
+      "rename": "Rename",
+      "delete": "Delete",
+      "copy": "Copy",
       "saveAttributes": "Save Attributes"
     },
     "compareRevisionHint": "Compares the current version with the previous one: visual difference, text difference, AI summary",
@@ -159,12 +170,12 @@
       "approximated_other": "{{count}} elements with an approximate shape",
       "experimental": "conversion is experimental for this release",
       "incomplete": "part of the file was too large to read; the model may be incomplete",
-      "download": "⬇ Download IFC",
+      "download": "Download IFC",
       "downloadHint": "The IFC this version was converted to",
-      "convertAgain": "↻ Convert Again",
+      "convertAgain": "Convert Again",
       "convertAgainHint": "Converts this version again with the converter installed now; the current model stays open meanwhile",
       "convertAgainQueued": "Conversion queued.",
-      "retryFailed": "↻ Convert All Failed Models Again",
+      "retryFailed": "Convert All Failed Models Again",
       "retryFailedConfirm": "Convert every model of this project whose conversion failed again?",
       "retryFailedQueued_one": "{{count}} version queued.",
       "retryFailedQueued_other": "{{count}} versions queued."
@@ -398,7 +409,7 @@
     "actions": {
       "openInViewer": "Open in Viewer",
       "openReview": "Open Review",
-      "saveMarkups": "☁ Save as Markup",
+      "saveMarkups": "Save as Markup",
       "addToReview": "Add Summary to Review"
     },
     "issueTitle": "Revision difference: page {{page}}, {{kind}} region",
@@ -440,16 +451,16 @@
     "deleteConfirm": "Delete the markup?",
     "details": "Details",
     "actions": {
-      "download": "⬇ Download",
+      "download": "Download",
       "publish": "Publish",
-      "createIssue": "⚑ Create Issue",
+      "createIssue": "Create Issue",
       "publishDrafts": "Publish Drafts ({{count}})",
       "issueOnVersion": "+ Issue on Version",
-      "details": "☰ Details",
+      "details": "Details",
       "fitWidth": "⤢ Fit Width",
       "takeoff": "2D Take-off",
       "askRfi": "Ask an RFI",
-      "finish": "✓ Finish"
+      "finish": "Finish"
     },
     "compareHint": "Compares with the previous version: visual difference, text difference, AI summary",
     "oldVersion": "This is an old version (V{{version}}). The current version is V{{current}}.",
@@ -537,7 +548,7 @@
       "aiThinking": "AI Is Thinking…"
     },
     "actions": {
-      "refineWithAi": "✨ Refine with AI ({{count}})",
+      "refineWithAi": "Refine with AI ({{count}})",
       "applyAll": "Apply to All",
       "upload_one": "Upload {{count}} File",
       "upload_other": "Upload {{count}} Files"
@@ -919,10 +930,10 @@
       "reread": "Read Again",
       "revisionTable": "Revision Table ({{count}})",
       "rename": "Rename as Suggested",
-      "refineWithAi": "✨ Refine with AI",
+      "refineWithAi": "Refine with AI",
       "fillAttributes": "Fill Attributes",
-      "specAnalysis": "📋 Specification Analysis",
-      "buildRegister": "📋 Build Submittal Register from Specification",
+      "specAnalysis": "Specification Analysis",
+      "buildRegister": "Build Submittal Register from Specification",
       "analyseSpec": "Analyse as Specification"
     },
     "reading": "Reading title block…",
@@ -946,7 +957,7 @@
     }
   },
   "modelCompare": {
-    "heading": "⇄ Comparison",
+    "heading": "Comparison",
     "close": "Close the comparison",
     "kinds": {
       "added": "Added",
@@ -1091,8 +1102,8 @@
       "clear": "Clear Filters"
     },
     "export": {
-      "xlsx": "⬇ Excel",
-      "csv": "⬇ CSV"
+      "xlsx": "Excel",
+      "csv": "CSV"
     },
     "cad": {
       "open": "Open the New Version",
@@ -1269,7 +1280,7 @@
       "recipients": "To recipients"
     },
     "disabledNotice": "External links are switched off by the administrator. You can still copy a link for project members.",
-    "membersHint": "Project members open this link in SiteKeep. They see the file only if their folder permissions allow it.",
+    "membersHint": "Project members open this link in CASK. They see the file only if their folder permissions allow it.",
     "copied": "Copied",
     "copyAll": "Copy all links",
     "externalHint": "Anyone who has the link can download these files until it expires. Add a password and send it separately.",
@@ -1297,7 +1308,7 @@
     "passwordSeparately": "Send the password separately, not in the same message as the link.",
     "anyoneWithLink": "Anyone with the link",
     "mailed": "E-mailed",
-    "onceNote": "The link is shown only now: SiteKeep keeps just a fingerprint of it. Copy it before you close this window.",
+    "onceNote": "The link is shown only now: CASK keeps just a fingerprint of it. Copy it before you close this window.",
     "another": "Create another",
     "existing": "Links for these files",
     "columns": {

@@ -2,6 +2,7 @@
  * Model markups beside the viewer: the list for the loaded models, markups of older versions to
  * carry over, and the selected markup with its comments, status, visibility and "Create Issue".
  */
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -24,7 +25,7 @@ export function MarkupPanel({ mm, onClose }: { mm: ModelMarkups; onClose(): void
         <h3>{t("title")}</h3>
         <div className="spacer" />
         <button type="button" className="ghost small" aria-label={t("actions.closePanel")} onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       <div className="mm-actions">
@@ -39,8 +40,8 @@ export function MarkupPanel({ mm, onClose }: { mm: ModelMarkups; onClose(): void
       {mm.error && (
         <p className="error small">
           {mm.error}{" "}
-          <button type="button" className="ghost small" onClick={() => mm.setError(null)}>
-            ✕
+          <button type="button" className="ghost small" onClick={() => mm.setError(null)} aria-label={t("common:actions.close")}>
+            <Icon name="close" />
           </button>
         </p>
       )}

@@ -44,7 +44,7 @@
       "workerExit": "PDF okuma işlemi {{code}} koduyla bitti."
     },
     "extraPage": "{{project}} · {{number}} · Ek sayfa {{page}} / {{pages}}",
-    "footer": "{{footer}}  ·  SiteKeep  ·  Sayfa {{page}} / {{pages}}",
+    "footer": "{{footer}}  ·  CASK  ·  Sayfa {{page}} / {{pages}}",
     "formNo": "Form No: {{number}}",
     "issues": "Sorun: {{refs}}",
     "messages": {

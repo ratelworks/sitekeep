@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { FolderDto } from "@sitekeep/shared";
@@ -62,7 +63,7 @@ export function FolderMultiPicker({
             aria-label={open.has(f.id) ? t("searchPanel.pickFolders.collapse") : t("searchPanel.pickFolders.expand")}
             onClick={() => toggleOpen(f.id)}
           >
-            {open.has(f.id) ? "▾" : "▸"}
+            <Icon name={open.has(f.id) ? "chevronDown" : "chevronRight"} />
           </button>
           <label className="row" style={{ gap: 6, margin: 0, fontWeight: 400, cursor: "pointer" }}>
             <input

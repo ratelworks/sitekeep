@@ -1,0 +1,507 @@
+{
+  "datasets": {
+    "files": {
+      "label": "파일",
+      "description": "볼 수 있는 폴더의 파일(파일당 한 행, 현재 판 기준).",
+      "fields": {
+        "id": "파일 ID",
+        "name": "파일 이름",
+        "extension": "확장자",
+        "folder": "폴더",
+        "folderPath": "폴더 경로",
+        "folderState": "ISO 19650 상태",
+        "currentVersion": "현재 판 번호",
+        "size": "크기(바이트)",
+        "uploader": "마지막으로 올린 사람",
+        "uploaderCompany": "마지막으로 올린 사람의 회사",
+        "uploadedAt": "마지막 올린 날짜",
+        "createdBy": "처음 올린 사람",
+        "createdAt": "처음 올린 날짜",
+        "securityClass": "보안 등급"
+      },
+      "hints": {
+        "extension": "소문자, 점 없이: pdf, ifc, dwg",
+        "folderPath": "최상위 폴더 제외, ' / '로 구분",
+        "size": "현재 판의 크기",
+        "securityClass": "ISO 19650-5 보안 등급(파일 자체 등급 또는 폴더의 등급)."
+      },
+      "dynamicDescription": "파일 속성. 예: attributes.Status, attributes.Revision, attributes.Discipline"
+    },
+    "versions": {
+      "label": "판",
+      "description": "볼 수 있는 파일의 모든 판(올린 건당 한 행). 올리기 현황을 볼 때 사용합니다.",
+      "fields": {
+        "fileId": "파일 ID",
+        "file": "파일 이름",
+        "extension": "확장자",
+        "folderPath": "폴더 경로",
+        "folderState": "ISO 19650 상태",
+        "version": "판 번호",
+        "isLatest": "현재 판 여부",
+        "uploader": "올린 사람",
+        "uploaderCompany": "올린 사람의 회사",
+        "uploadedAt": "올린 날짜",
+        "size": "크기(바이트)",
+        "derivativeStatus": "모델 변환 상태"
+      }
+    },
+    "issues": {
+      "label": "이슈",
+      "description": "프로젝트의 이슈(이슈당 한 행).",
+      "fields": {
+        "number": "번호",
+        "title": "제목",
+        "status": "상태",
+        "isOpen": "열림 여부",
+        "priority": "우선순위",
+        "type": "유형",
+        "assignee": "담당자",
+        "assigneeCompany": "담당 회사",
+        "createdBy": "작성자",
+        "createdByCompany": "작성자의 회사",
+        "dueDate": "마감일",
+        "createdAt": "작성",
+        "updatedAt": "수정",
+        "overdue": "기한 초과 여부",
+        "daysOverdue": "지연(일)"
+      },
+      "hints": {
+        "isOpen": "상태가 'closed'가 아니면 true",
+        "assigneeCompany": "지정된 회사 또는 담당자의 회사",
+        "dueDate": "YYYY-MM-DD",
+        "overdue": "마감일이 오늘 이전이고 이슈가 닫히지 않음",
+        "daysOverdue": "마감일을 넘긴 일수, 아니면 null"
+      }
+    },
+    "activity": {
+      "label": "활동 기록",
+      "description": "프로젝트의 감사 기록: 올리기, 내려받기, 이슈와 권한 변경. 프로젝트 관리자만 볼 수 있습니다.",
+      "fields": {
+        "targetType": "대상 종류",
+        "user": "사용자",
+        "userCompany": "사용자의 회사",
+        "at": "시각",
+        "action": "동작"
+      },
+      "hints": {
+        "targetType": "file, folder, issue, user, dashboard",
+        "action": "예: file.uploaded, file.version_added, file.downloaded, file.deleted, issue.created, issue.updated, issue.commented, folder.permissions_set, member.added, report.saved"
+      }
+    },
+    "members": {
+      "label": "프로젝트 구성원",
+      "description": "프로젝트 구성원과 소속 회사.",
+      "fields": {
+        "name": "이름",
+        "company": "회사",
+        "projectAdmin": "프로젝트 관리자 여부"
+      }
+    },
+    "models": {
+      "label": "모델(IFC)",
+      "description": "볼 수 있는 IFC 판. IFC 클래스당 한 행(ifcClass, classCount). 클래스별 분포는 sum(classCount)를 쓰세요. elementCount는 모든 행에 반복됩니다.",
+      "fields": {
+        "fileId": "파일 ID",
+        "file": "파일 이름",
+        "folderPath": "폴더 경로",
+        "version": "판 번호",
+        "isLatest": "현재 판 여부",
+        "uploadedAt": "올린 날짜",
+        "uploader": "올린 사람",
+        "uploaderCompany": "올린 사람의 회사",
+        "derivativeStatus": "변환 상태",
+        "schema": "IFC 스키마",
+        "elementCount": "전체 객체 수(판)",
+        "ifcClass": "IFC 클래스",
+        "classCount": "이 클래스의 객체 수"
+      },
+      "hints": {
+        "schema": "IFC2X3, IFC4, IFC4X3",
+        "ifcClass": "예: IfcWall, IfcSlab, IfcDoor"
+      }
+    },
+    "workCommon": {
+      "fields": {
+        "number": "번호",
+        "title": "제목",
+        "type": "업무 유형",
+        "status": "상태",
+        "statusLabel": "상태 이름",
+        "isOpen": "열림 여부",
+        "fromCompany": "발신 회사",
+        "toCompany": "수신 회사",
+        "toCompanies": "수신 회사 목록",
+        "ballInCourt": "처리 차례",
+        "assignee": "담당자",
+        "assigneeCompany": "담당자의 회사",
+        "createdBy": "작성자",
+        "dueDate": "마감일",
+        "overdue": "기한 초과 여부",
+        "daysOverdue": "지연(일)",
+        "daysOpen": "경과 일수",
+        "createdAt": "작성",
+        "sentAt": "발송",
+        "answeredAt": "답변",
+        "closedAt": "종결",
+        "replyRequired": "답변 필요",
+        "awaitingReply": "답변 대기 여부",
+        "deliveryChannel": "전달 방법",
+        "deliveryStatus": "전달 상태",
+        "mailSent": "이메일 발송",
+        "letterLanguage": "공문 언어",
+        "discipline": "공종"
+      },
+      "hints": {
+        "isOpen": "상태가 closed가 아니면 true",
+        "toCompany": "첫 번째 수신(조치) 회사",
+        "toCompanies": "쉼표로 구분",
+        "ballInCourt": "지금 차례인 회사(들). 종결된 업무는 비어 있음",
+        "dueDate": "YYYY-MM-DD",
+        "overdue": "열려 있고 마감일이 오늘 이전",
+        "daysOverdue": "마감일을 넘긴 일수, 아니면 null",
+        "daysOpen": "발송부터 답변·종결까지, 또는 오늘까지의 일수",
+        "awaitingReply": "답변이 필요하고 상태가 sent/received",
+        "discipline": "예: 'A - 건축'",
+        "status": "상태 코드. 이름은 statusLabel에 있음"
+      }
+    },
+    "works": {
+      "label": "업무(전체)",
+      "description": "볼 수 있는 모든 업무: 공문, 질의(RFI), 제출, 회의, 조치, 송부. 업무당 한 행.",
+      "fields": {
+        "category": "분류",
+        "parent": "상위 업무"
+      },
+      "hints": {
+        "parent": "묶음 / 회의 번호"
+      }
+    },
+    "correspondence": {
+      "label": "공문",
+      "description": "받은 공문과 보낸 공문(공문당 한 행): 답변 대기, 마감일, 회사, 전달 방법, 언어.",
+      "fields": {
+        "title": "제목",
+        "direction": "방향",
+        "counterparty": "상대방",
+        "letterDate": "공문 날짜"
+      },
+      "hints": {
+        "counterparty": "받은 공문은 발신자, 보낸 공문은 수신 회사"
+      }
+    },
+    "rfis": {
+      "label": "질의(RFI)",
+      "description": "질의(RFI)(건당 한 행): 처리 차례, 경과 일수, 공종, 분류, 영향, 답변.",
+      "fields": {
+        "title": "제목",
+        "answered": "답변 여부",
+        "rfiCategory": "분류",
+        "priority": "우선순위",
+        "costImpact": "비용 영향",
+        "scheduleImpact": "공정 영향",
+        "submittedAt": "발송",
+        "revisionCount": "제출 횟수"
+      },
+      "hints": {
+        "rfiCategory": "예: 설계 조정, 현장 시공",
+        "priority": "낮음, 보통, 높음, 긴급",
+        "costImpact": "없음, 있음, 알 수 없음",
+        "scheduleImpact": "없음, 있음, 알 수 없음"
+      }
+    },
+    "submittals": {
+      "label": "제출",
+      "description": "제출 항목(항목당 한 행): 개정, 마지막 결과, 시방 절, 유형, 공종, 묶음, 처리 차례, 지연.",
+      "fields": {
+        "sectionCode": "시방 절 코드",
+        "sectionTitle": "시방 절 제목",
+        "kind": "유형",
+        "package": "묶음",
+        "rev": "개정",
+        "outcome": "결과",
+        "outcomeLabel": "결과 이름",
+        "decided": "결정 여부",
+        "submittedAt": "발송",
+        "decidedAt": "결정일",
+        "reviewDays": "검토 기간(일)"
+      },
+      "hints": {
+        "sectionCode": "예: 05 12 00",
+        "package": "제출 묶음 번호",
+        "rev": "0 = 최초 제출",
+        "submittedAt": "마지막 개정의 제출",
+        "reviewDays": "마지막 개정: 제출부터 결정까지, 또는 오늘까지",
+        "outcome": "마지막 결정의 코드. 결정이 없으면 null"
+      }
+    },
+    "meetings": {
+      "label": "회의",
+      "description": "회의(회의당 한 행): 유형, 날짜, 참석자, 회의록 항목과 조치 수.",
+      "fields": {
+        "kind": "회의 유형",
+        "date": "회의 날짜",
+        "place": "장소",
+        "attendeeCount": "참석 대상",
+        "presentCount": "참석자",
+        "minutesItemCount": "회의록 항목",
+        "actionCount": "조치",
+        "openActionCount": "열린 조치"
+      },
+      "hints": {
+        "kind": "예: 협업 조정, 공정, 안전보건"
+      }
+    },
+    "actions": {
+      "label": "조치",
+      "description": "회의 조치(조치당 한 행): 책임자와 회사, 마감일, 지연, 회의.",
+      "fields": {
+        "title": "조치",
+        "assignee": "책임자",
+        "responsibleCompany": "책임 회사",
+        "meeting": "회의 번호",
+        "meetingTitle": "회의",
+        "meetingDate": "회의 날짜"
+      }
+    },
+    "transmittals": {
+      "label": "송부",
+      "description": "송부(송부당 한 행): 목적, 수신자, 발송일과 수신일, 첨부 파일 수.",
+      "fields": {
+        "purpose": "목적",
+        "received": "수신 여부",
+        "receivedAt": "수신",
+        "fileCount": "파일"
+      },
+      "hints": {
+        "received": "수신 회사 한 곳 이상이 수신을 확인함",
+        "receivedAt": "처음 수신 확인한 시각"
+      }
+    },
+    "reviews": {
+      "label": "검토",
+      "description": "문서 검토(검토당 한 행): 상태, 현재 단계, 단계 마감일, 지연, 파일 결과, 총 소요 시간, 대상 폴더 관문.",
+      "fields": {
+        "number": "번호",
+        "name": "이름",
+        "code": "검토 코드",
+        "workflow": "워크플로 템플릿",
+        "status": "상태",
+        "isOpen": "진행 중 여부",
+        "currentStep": "현재 단계",
+        "stepNo": "단계 번호",
+        "stepCount": "단계 수",
+        "stepDueAt": "단계 마감일",
+        "overdue": "기한 초과 여부",
+        "daysInStep": "단계 경과 일수",
+        "totalDays": "총 소요 시간(일)",
+        "fileCount": "파일",
+        "approvedCount": "승인된 파일",
+        "reviseCount": "수정할 파일",
+        "rejectedCount": "반려된 파일",
+        "targetFolder": "대상 폴더",
+        "gated": "관문 폴더 여부",
+        "startedBy": "시작한 사람",
+        "startedByCompany": "시작한 사람의 회사",
+        "startedAt": "시작",
+        "completedAt": "종료"
+      },
+      "hints": {
+        "currentStep": "진행 중일 때 단계 이름",
+        "stepNo": "1부터 시작",
+        "overdue": "진행 중이고 단계 마감일이 지남",
+        "totalDays": "시작부터 종료까지, 또는 오늘까지",
+        "gated": "승인된 검토를 거쳐야만 파일이 대상 폴더에 들어감"
+      }
+    },
+    "reviewFiles": {
+      "label": "검토 파일",
+      "description": "검토 중인 파일(검토 × 파일당 한 행): 파일별 마지막 결과와 결정일.",
+      "fields": {
+        "review": "검토 번호",
+        "reviewName": "검토",
+        "reviewStatus": "검토 상태",
+        "file": "파일 이름",
+        "extension": "확장자",
+        "folderPath": "원본 폴더",
+        "version": "판 번호",
+        "outcome": "결과",
+        "outcomeLabel": "결과 이름",
+        "decided": "결정 여부",
+        "decidedAt": "결정일",
+        "stoppedAtStep": "멈춘 단계",
+        "copied": "대상에 복사됨"
+      },
+      "hints": {
+        "outcomeLabel": "템플릿의 이름(예: A - 승인)",
+        "stoppedAtStep": "이 단계에서 흐름이 멈췄다면 그 단계(1부터 시작)",
+        "outcome": "파일의 마지막 결과. 결정이 없으면 null"
+      }
+    },
+    "workflowSteps": {
+      "label": "워크플로 단계",
+      "description": "검토, 질의(RFI), 제출, 양식의 승인 워크플로 단계(단계 통과당 한 행): 담당자, 담당 회사, 시작, 종료, 소요 시간(일), 기한 초과. '누가 얼마나 지연시켰나'는 일수의 합계/평균으로 봅니다.",
+      "fields": {
+        "subjectType": "기록 종류",
+        "subject": "기록",
+        "workflow": "워크플로",
+        "stepNo": "단계 번호",
+        "stepName": "단계",
+        "responsible": "담당자",
+        "responsibleCompany": "담당 회사",
+        "status": "단계 상태",
+        "outcome": "단계 결과",
+        "startedAt": "단계 시작",
+        "endedAt": "단계 종료",
+        "days": "소요 시간(일)",
+        "dueAt": "단계 마감일",
+        "late": "지연 여부",
+        "onBehalfOf": "대리"
+      },
+      "hints": {
+        "subject": "검토 이름 / 업무 번호 / 양식 번호",
+        "stepNo": "1부터 시작",
+        "responsible": "단계에 지정된 사람, 회사 또는 팀(쉼표로 구분)",
+        "endedAt": "진행 중이면 null",
+        "days": "종료 또는 오늘까지, 소수 포함",
+        "late": "마감일을 넘김(끝난 단계 또는 진행 중인 단계)",
+        "onBehalfOf": "대리인으로 낸 답변, \"A 대리 B\". 없으면 비어 있음"
+      },
+      "values": {
+        "onBehalfOf": "{{person}} 대리 {{delegate}}"
+      }
+    },
+    "locations": {
+      "label": "위치",
+      "description": "위치 트리(동, 층, 실, 측점. 위치당 한 행)와 거기에 연결된 양식·이슈 수.",
+      "fields": {
+        "name": "이름",
+        "code": "코드",
+        "type": "유형",
+        "path": "경로",
+        "level": "깊이",
+        "parent": "상위 위치",
+        "kmStart": "시작 측점(km)",
+        "kmEnd": "끝 측점(km)",
+        "formCount": "양식",
+        "openFormCount": "열린 양식",
+        "failedItemCount": "불합격 항목",
+        "issueCount": "이슈",
+        "openIssueCount": "열린 이슈"
+      },
+      "hints": {
+        "type": "예: 동, 층, 실, 역",
+        "level": "1 = 최상위",
+        "failedItemCount": "이 위치 양식의 합계"
+      }
+    },
+    "docComparisons": {
+      "label": "문서 비교",
+      "description": "두 판의 비교(비교당 한 행): 변경된 쪽과 줄 수, 도곽 변경, 개정 경고.",
+      "fields": {
+        "file": "파일 이름",
+        "extension": "확장자",
+        "folderPath": "폴더 경로",
+        "fromVersion": "이전 판",
+        "toVersion": "새 판",
+        "fromRevision": "이전 개정",
+        "toRevision": "새 개정",
+        "status": "상태",
+        "identical": "동일 여부",
+        "contentChanged": "내용 변경",
+        "pagesChanged": "변경된 쪽",
+        "added": "추가",
+        "removed": "삭제",
+        "changed": "변경",
+        "antetChanges": "도곽 변경",
+        "warningCount": "경고 수",
+        "hasWarnings": "경고 있음",
+        "warnings": "경고",
+        "createdBy": "비교한 사람",
+        "createdAt": "비교 시각"
+      },
+      "hints": {
+        "contentChanged": "도곽 밖의 텍스트 변경",
+        "antetChanges": "바뀐 도곽 항목 수",
+        "warningCount": "예: 개정 미갱신, 개정 표 미갱신"
+      }
+    },
+    "specRegisters": {
+      "label": "시방서 제출 목록",
+      "description": "시방서에서 뽑은 제출 항목(항목당 한 행): 원본 파일, 절, 유형, 공종, 쪽.",
+      "fields": {
+        "file": "시방서 파일",
+        "version": "판 번호",
+        "sectionCode": "절 코드",
+        "sectionTitle": "절 제목",
+        "description": "항목",
+        "kind": "유형",
+        "discipline": "공종",
+        "page": "쪽",
+        "excluded": "제외 여부",
+        "usedAi": "AI 사용",
+        "updatedAt": "수정"
+      },
+      "hints": {
+        "description": "짧은 설명. 예: '자료집 / 카탈로그 – 공조기'"
+      }
+    }
+  },
+  "values": {
+    "subject": {
+      "review": "문서 검토",
+      "rfi": "질의(RFI)",
+      "submittal": "제출",
+      "form": "양식",
+      "work": "업무"
+    },
+    "stepStatus": {
+      "running": "진행 중",
+      "done": "완료",
+      "cancelled": "취소됨"
+    },
+    "compareStatus": {
+      "running": "진행 중",
+      "done": "완료",
+      "failed": "실패"
+    },
+    "direction": {
+      "gelen": "수신",
+      "giden": "발신"
+    }
+  },
+  "errors": {
+    "queryProblem": "{{id}}: {{problems}}"
+  },
+  "messages": {
+    "invalidSavedQuery": "저장된 조회가 현재 데이터 구조와 맞지 않습니다(항목이 삭제되었거나 이름이 바뀌었을 수 있습니다): {{problems}}"
+  },
+  "validation": {
+    "at": "{{where}}: {{problem}}",
+    "unknownField": "'{{dataset}}' 데이터 집합에 '{{field}}' 항목이 없습니다(항목: {{fields}}).",
+    "unknownFieldSimilar": "'{{dataset}}' 데이터 집합에 '{{field}}' 항목이 없습니다(비슷한 항목: '{{similar}}')(항목: {{fields}}).",
+    "unknownFieldBrief": "'{{dataset}}' 데이터 집합에 '{{field}}' 항목이 없습니다.",
+    "unknownFieldSimilarBrief": "'{{dataset}}' 데이터 집합에 '{{field}}' 항목이 없습니다(비슷한 항목: '{{similar}}').",
+    "inNeedsArray": "'in'의 value는 배열이어야 합니다.",
+    "betweenNeedsPair": "'between'의 value는 [낮은 값, 높은 값]이어야 합니다.",
+    "isNullNeedsBoolean": "'isNull'의 value는 true/false여야 합니다.",
+    "singleValue": "'{{op}}'의 value는 단일 값이어야 합니다(배열은 'in'을 쓰세요).",
+    "valueMissing": "value가 없습니다.",
+    "containsNeedsText": "'contains'는 텍스트 항목에만 쓸 수 있습니다.",
+    "notOnBoolean": "'{{op}}'은(는) 예/아니오 항목에 쓸 수 없습니다.",
+    "bucketNeedsDate": "bucket은 날짜 항목에만 쓸 수 있습니다('{{field}}'은(는) {{type}}).",
+    "fieldRequired": "'{{op}}'에는 field가 필요합니다.",
+    "needsNumber": "'{{op}}'은(는) 숫자 항목에만 쓸 수 있습니다('{{field}}'은(는) {{type}}).",
+    "needsNumberOrDate": "'{{op}}'에는 숫자 또는 날짜 항목이 필요합니다.",
+    "duplicateOutput": "출력 열이 중복됩니다: '{{column}}'(지표에 'as'를 지정하세요).",
+    "notAnOutput": "'{{field}}'은(는) 출력 열이 아닙니다(사용 가능: {{outputs}}).",
+    "unknownDataset": "'{{dataset}}' 데이터 집합이 없습니다(데이터 집합: {{datasets}}).",
+    "adminOnly": "'{{dataset}}' 데이터 집합은 프로젝트 관리자만 볼 수 있습니다."
+  },
+  "entities": {
+    "dataset": "데이터 집합"
+  },
+  "lists": {
+    "yes": "예",
+    "no": "아니요"
+  }
+}

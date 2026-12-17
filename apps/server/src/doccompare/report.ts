@@ -42,7 +42,7 @@ export async function comparisonReportPdf(p: ReportInput): Promise<Uint8Array> {
   const t = tFor(lang);
   const doc = await PDFDocument.create();
   doc.setTitle(t("doccompare:report.docTitle", { file: p.fileB }));
-  doc.setProducer("SiteKeep");
+  doc.setProducer("CASK");
   doc.setCreationDate(p.date);
   const f = await pdfFonts(doc);
   let page: PDFPage = doc.addPage([W, H]);

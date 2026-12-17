@@ -1,0 +1,9 @@
+{
+  "errors": {
+    "noNewVersionPermission": "이 파일의 새 판을 올릴 권한이 없습니다.",
+    "noUploadPermission": "이 폴더에 올릴 권한이 없습니다.",
+    "editLocked": "{{name}} 님이 브라우저에서 이 파일을 편집 중입니다. 편집이 끝난 뒤 새 판을 올려 주세요.",
+    "editLockedUnknown": "다른 사용자가 브라우저에서 이 파일을 편집 중입니다. 편집이 끝난 뒤 새 판을 올려 주세요.",
+    "nameNotStandard": "파일 이름이 폴더의 이름 규칙에 맞지 않습니다: {{errors}}"
+  }
+}

@@ -1,10 +1,10 @@
 {
   "title": "Markups",
-  "toggle": "✎ Markups",
+  "toggle": "Markups",
   "panel": "Markups",
   "actions": {
-    "pin": "📍 Pin Markup",
-    "draw": "✎ Draw on View",
+    "pin": "Pin Markup",
+    "draw": "Draw on View",
     "save": "Save",
     "cancel": "Cancel",
     "undo": "Undo",
@@ -17,7 +17,7 @@
     "toIssue": "Create Issue",
     "carryOver": "Carry Over",
     "send": "Send",
-    "back": "← All Markups",
+    "back": "All Markups",
     "closePanel": "Close Markups"
   },
   "kind": {

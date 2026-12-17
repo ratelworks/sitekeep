@@ -27,7 +27,7 @@
   "spec": {
     "title": "Şartname Analizi",
     "actions": {
-      "backToDocuments": "← Dokümanlar",
+      "backToDocuments": "Dokümanlar",
       "newAnalysis": "+ Şartname Analizi Başlat",
       "report": "Rapor"
     },
@@ -51,7 +51,7 @@
   },
   "specView": {
     "actions": {
-      "back": "← Şartname Analizi",
+      "back": "Şartname Analizi",
       "viewPdf": "PDF Görüntüle",
       "import": "Teknik Onay Kalemi Olarak İçe Aktar",
       "aiClassify": "Belirsizleri Yapay Zekâyla Sınıflandır",

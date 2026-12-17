@@ -64,7 +64,7 @@ export function VersionHistoryDrawer({
           {file && <p title={file.name}>{file.name}</p>}
         </div>
         <button className="ghost icon-button" onClick={onClose} aria-label={t("common:actions.close")} title={t("common:actions.close")}>
-          ✕
+          <Icon name="close" />
         </button>
       </header>
 

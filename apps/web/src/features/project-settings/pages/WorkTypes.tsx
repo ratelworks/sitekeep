@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import {
@@ -284,7 +285,7 @@ function TypeEditor({ type, onClose, onSaved }: { type: WorkTypeDto | null; onCl
                   aria-label={tr("workTypes.editor.removeField")}
                   onClick={() => setFields(fields.filter((_, j) => j !== i))}
                 >
-                  ✕
+                  <Icon name="close" />
                 </button>
               </td>
             </tr>

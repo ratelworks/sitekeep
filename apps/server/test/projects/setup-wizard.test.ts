@@ -168,7 +168,7 @@ describe("project set-up wizard: dry run and creation", () => {
       { email: "nobody@7d.test", status: "no_account" },
       { email: "info@7d.test", status: "group_address" },
     ]);
-    expect(dry.body.warnings).toEqual(expect.arrayContaining([expect.stringContaining("nobody@7d.test has no SiteKeep account")]));
+    expect(dry.body.warnings).toEqual(expect.arrayContaining([expect.stringContaining("nobody@7d.test has no CASK account")]));
     const general = dry.body.tree.find((f: { name: string }) => f.name === "00-GENERAL");
     expect(general.children.map((f: { name: string }) => f.name)).toContain("09-Photographs");
     expect(general.children.map((f: { name: string }) => f.name)).not.toContain("08-Site Handover Records");

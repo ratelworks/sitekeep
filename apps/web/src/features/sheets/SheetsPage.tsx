@@ -24,7 +24,8 @@ type View = "grid" | "list";
 
 /** Where a sheet opens: the PDF viewer at its page, other formats in their viewer. */
 export function sheetViewerPath(pid: string, s: Pick<DrawingSheetDto, "format" | "versionId" | "page">): string {
-  return s.format === "pdf" ? `/projects/${pid}/open/${s.versionId}?page=${s.page}` : `/projects/${pid}/open/${s.versionId}`;
+  // CASK: DWG·DXF 도 도곽마다 한 장 — 그 도곽(page)을 확대해 연다
+  return `/projects/${pid}/open/${s.versionId}?page=${s.page}`;
 }
 
 export function SheetsPage() {

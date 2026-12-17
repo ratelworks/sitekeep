@@ -32,7 +32,7 @@
     "defaultClient": "The AI client",
     "messages": {
       "working": "{{client}} is working on it…",
-      "waiting": "Waiting in the AI client — tell your connected client (Claude, ChatGPT…) “do the pending SiteKeep tasks”."
+      "waiting": "Waiting in the AI client — tell your connected client (Claude, ChatGPT…) “do the pending CASK tasks”."
     }
   },
   "provider": {

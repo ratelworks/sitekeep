@@ -105,7 +105,7 @@
       "grants": "Klasör yetkileri olduğu gibi geçerlidir; sahip ekip bilgi amaçlıdır.",
       "team_only": "Bir ekibin çalışma klasörü ekip dışına kapalıdır. Ekip dışından birine verilen yetki gerekçeli bir istisnadır."
     },
-    "empty": "Henüz görev ekibi yok. Her firma için bir ekip ekleyin ya da SiteKeep projedeki firmalardan oluştursun.",
+    "empty": "Henüz görev ekibi yok. Her firma için bir ekip ekleyin ya da CASK projedeki firmalardan oluştursun.",
     "lead": "Lider",
     "columns": {
       "team": "Ekip",

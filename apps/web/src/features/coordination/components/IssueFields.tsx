@@ -2,6 +2,7 @@
  * Issue fields shared by the new-issue dialog and the detail panel: root cause, assigned firm and
  * role, watchers, the project's custom fields and photos (camera on the phone).
  */
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { CompanyDto, IssueDto, IssueFieldValue, MemberDto, ProjectDto, ProjectRoleDto } from "@sitekeep/shared";
@@ -179,7 +180,7 @@ export function WatcherPicker({
               {name}{" "}
               {!disabled && (
                 <button type="button" className="ghost small" aria-label={t("issueFields.removeWatcher", { name })} onClick={() => onChange(value.filter((x) => x !== id))}>
-                  ✕
+                  <Icon name="close" />
                 </button>
               )}
             </span>
@@ -268,7 +269,7 @@ export function IssuePhotos({ projectId, issue, canEdit, canRemove }: { projectI
                   }
                 }}
               >
-                ✕
+                <Icon name="close" />
               </button>
             )}
           </span>

@@ -651,6 +651,23 @@ describe("sheets API (FP-2)", () => {
   });
 });
 
+describe("CASK: 상태 없는 폴더의 도면도 도면이 된다", () => {
+  it("폴더를 따로 고르지 않았으면 상태 없는 폴더에 올린 도면이 목록에 나오고, WIP 는 여전히 빠진다", async () => {
+    const admin = api(await login("admin@7d.test"));
+    const p = await admin.post("/projects", { code: "CSK", name: "Cask", template: "empty" });
+    expect(p.status, JSON.stringify(p.body)).toBe(200);
+    const pid = p.body.id;
+    const plain = (await admin.post(`/projects/${pid}/folders`, { parentId: p.body.rootFolderId, name: "받은 도면" })).body.id;
+    const wip = (await admin.post(`/projects/${pid}/folders`, { parentId: p.body.rootFolderId, name: "작업" })).body.id;
+    expect((await admin.patch(`/projects/${pid}/folders/${wip}`, { state: "wip" })).status).toBe(200);
+    expect((await admin.upload(`/projects/${pid}/folders/${plain}/files`, "받은.pdf", await drawingSet([{ no: "C-101", title: "CASK" }]))).status).toBe(200);
+    expect((await admin.upload(`/projects/${pid}/folders/${wip}/files`, "작업.pdf", await drawingSet([{ no: "W-9", title: "WIP" }]))).status).toBe(200);
+    await jobs.drain();
+    const list = await admin.get(`/projects/${pid}/sheets`);
+    expect(list.body.sheets.map((s: any) => s.number)).toEqual(["C-101"]);
+  });
+});
+
 describe("title-block template and OCR of scanned sheets (API)", () => {
   let admin: Api;
   let member: Api;

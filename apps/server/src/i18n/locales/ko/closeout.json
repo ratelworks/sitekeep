@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "archive": "준공 보관본"
+  },
+  "errors": {
+    "projectClosed": "이 프로젝트는 준공 보관본을 만든 뒤 종료되어(읽기 전용) 파일을 보고 내려받을 수만 있고 올리거나 변경할 수 없습니다. 시스템 관리자가 다시 열 수 있습니다.",
+    "busy": "이 프로젝트의 준공 보관본을 만드는 중입니다. 끝날 때까지 기다리세요.",
+    "nothingToArchive": "보관할 것이 없습니다. 발행 또는 보관 폴더(포함을 선택했다면 공유 폴더)에 파일이 없습니다.",
+    "tooLarge": "보관본이 {{size}} GB로, 한도 {{max}} GB(CDE_CLOSEOUT_MAX_GB)를 넘습니다.",
+    "noDiskSpace": "보관본을 만들 디스크 공간이 부족합니다. 약 {{size}} GB에 여유분 {{reserve}} GB가 필요한데 남은 공간은 {{free}} GB입니다.",
+    "notReady": "보관본을 아직 내려받을 수 없습니다.",
+    "expired": "이 보관본의 내려받기 기간이 끝나 파일이 삭제되었습니다. 보관본을 새로 만드세요.",
+    "archiveFirst": "프로젝트를 종료하기 전에 빠지거나 바뀐 파일이 없는 완전한 준공 보관본을 만드세요.",
+    "alreadyClosed": "프로젝트가 이미 종료되었습니다.",
+    "notClosed": "프로젝트가 종료되지 않았습니다.",
+    "reopenAdminOnly": "종료된 프로젝트는 시스템 관리자만 다시 열 수 있습니다.",
+    "projectArchived": "이 프로젝트는 보관되어 있습니다(읽기 전용). 시스템 관리자가 관리 → 프로젝트에서 복원할 수 있습니다."
+  },
+  "manifestCsv": {
+    "yes": "예",
+    "no": "아니요",
+    "columns": {
+      "path": "경로",
+      "documentCode": "문서 코드",
+      "containerId": "컨테이너 ID",
+      "fileId": "파일 ID",
+      "versionId": "판 ID",
+      "version": "판",
+      "latest": "최신",
+      "revision": "개정",
+      "suitability": "용도",
+      "cdeState": "CDE 상태",
+      "cdeStatus": "CDE 단계",
+      "size": "크기(바이트)",
+      "sha256": "SHA-256",
+      "integrity": "무결성",
+      "uploadedBy": "올린 사람",
+      "uploadedAt": "올린 시각(UTC)",
+      "approvals": "승인",
+      "supersededBy": "대체한 판",
+      "supersedes": "대체된 판",
+      "namingStandard": "명명 표준",
+      "namingResult": "명명 점검"
+    }
+  },
+  "readme": {
+    "title": "CASK 준공 보관본",
+    "project": "프로젝트: {{code}} {{name}}",
+    "created": "만든 시각: {{at}}(UTC), 만든 사람: {{user}}",
+    "scope": "발행 및 보관 정보",
+    "scopeWithShared": "공유, 발행 및 보관 정보",
+    "versionsAll": "파일의 모든 판",
+    "versionsLatest": "파일의 현재 판",
+    "scopeLine": "내용: {{scope}}, {{versions}}",
+    "counts": "파일 {{files}}개, 판 {{versions}}개, {{bytes}} 바이트",
+    "purpose": "이 묶음은 프로젝트 준공 시점의 프로젝트 정보 모델을 보관합니다(ISO 19650-2:2018, 5.8.1). 파일을 프로젝트 폴더 구조 그대로 두고 메타데이터, 승인, 대체 관계와 프로젝트 감사 기록을 함께 담습니다.",
+    "contents": "묶음의 구성:",
+    "files": "프로젝트 폴더 구조 그대로의 파일. 이전 판은 \"이름 (V2).확장자\"로 표시합니다",
+    "manifestJson": "판마다 한 항목: 문서 코드, 컨테이너, 개정, 용도, CDE 상태, 크기, SHA-256, 올린 사람, 승인, 대체 관계, 명명 표준 점검(스키마 {{schema}})",
+    "manifestCsv": "위와 같은 내용을 표로 만든 것, 판마다 한 행(\";\"로 구분, UTF-8)",
+    "auditCsv": "항목 {{id}}까지의 프로젝트 감사 기록(IP 주소와 브라우저 정보 제외)",
+    "auditVerify": "보관본을 만들 때 수행한 감사 체인 점검 결과",
+    "sums": "묶음 안 모든 파일의 SHA-256",
+    "chain": "감사 체인 점검: {{result}}",
+    "chainOk": "이상 없음, {{count}}개 항목 점검",
+    "chainBroken": "항목 {{id}}에서 끊김({{reason}})",
+    "head": "마지막 감사 항목: {{id}}, {{at}}, 해시 {{hash}}",
+    "noHead": "감사 기록에 체인으로 연결된 항목이 아직 없습니다.",
+    "recordHead": "이 해시를 CASK 밖에 보관하세요. 이후 이 항목까지의 감사 기록을 바꾸거나 빼거나 끼워 넣으면 체인 점검이 실패합니다.",
+    "check": "묶음 점검 방법: sha256sum -c SHA256SUMS (Linux, macOS: shasum -a 256 -c SHA256SUMS). 목록의 무결성 열은 각 파일이 올릴 때 저장한 SHA-256과 일치했는지 알려 줍니다.",
+    "problems_one": "저장된 상태 그대로 보관하지 못한 파일 {{count}}개:",
+    "problems_other": "저장된 상태 그대로 보관하지 못한 파일 {{count}}개:",
+    "integrity": {
+      "missing": "저장소에 없음",
+      "mismatch": "내용이 저장된 SHA-256과 일치하지 않음"
+    }
+  }
+}

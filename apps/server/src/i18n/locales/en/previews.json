@@ -19,7 +19,7 @@
     "dwg2dxfHint": "LibreDWG (dwg2dxf) was not found on the server. Administrator: install LibreDWG or give its path with CDE_DWG2DXF_PATH (docs/features/VIEWERS.md).",
     "timeout": "The conversion timed out.",
     "libreofficeFailed": "LibreOffice could not produce a PDF (code {{code}}). {{detail}}",
-    "acadrustHint": "sitekeep-dwg (acadrust) was not found on the server, but CDE_DWG_CONVERTER=acadrust asks for it. Administrator: use the SiteKeep image (it includes it), give its path with CDE_ACADRUST_PATH, or set CDE_DWG_CONVERTER=libredwg (docs/features/VIEWERS.md).",
+    "acadrustHint": "sitekeep-dwg (acadrust) was not found on the server, but CDE_DWG_CONVERTER=acadrust asks for it. Administrator: use the CASK image (it includes it), give its path with CDE_ACADRUST_PATH, or set CDE_DWG_CONVERTER=libredwg (docs/features/VIEWERS.md).",
     "dwgFailed": "The DWG could not be converted (code {{code}}). {{detail}}"
   },
   "jobs": {

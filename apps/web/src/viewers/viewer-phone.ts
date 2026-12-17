@@ -10,8 +10,8 @@ export type ViewerMoreKey = "pin_issue" | "view_issue" | "four_d";
 export function viewerMoreItems(loaded: boolean, fourD: boolean): MoreMenuItem<ViewerMoreKey>[] {
   if (!loaded) return [];
   return [
-    { key: "pin_issue", label: `📍 ${i18n.t("viewers:modelMore.actions.pinIssue")}` },
+    { key: "pin_issue", label: i18n.t("viewers:modelMore.actions.pinIssue") },
     { key: "view_issue", label: `+ ${i18n.t("viewers:modelMore.actions.viewIssue")}` },
-    { key: "four_d", label: `🗓 ${i18n.t("viewers:modelMore.actions.fourD")}`, checked: fourD },
+    { key: "four_d", label: i18n.t("viewers:modelMore.actions.fourD"), checked: fourD },
   ];
 }

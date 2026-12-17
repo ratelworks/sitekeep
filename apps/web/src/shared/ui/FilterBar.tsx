@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { HUB_LABELS } from "../../app/navigation/nav";
@@ -86,7 +87,7 @@ export function FilterBar({
             <span key={c.key} className="filter-chip">
               {c.label}
               <button className="ghost small" onClick={c.clear} aria-label={t("filterBar.removeFilter", { filter: c.label })} title={t("filterBar.remove")}>
-                ✕
+                <Icon name="close" />
               </button>
             </span>
           ))}

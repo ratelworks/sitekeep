@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "export": "프로젝트 내보내기",
+    "import": "프로젝트 복원"
+  },
+  "errors": {
+    "busy": "이 프로젝트의 내보내기를 만드는 중입니다. 끝날 때까지 기다려 주세요.",
+    "notReady": "내보내기를 아직 내려받을 수 없습니다.",
+    "expired": "이 내보내기의 내려받기 기간이 끝나 파일이 삭제되었습니다. 새로 내보내기를 만들어 주세요.",
+    "fullExportAdminOnly": "이 내보내기는 시스템 관리자가 만든 것이며 프로젝트 전체를 담고 있습니다. 시스템 관리자만 내려받거나 삭제할 수 있습니다.",
+    "importAdminOnly": "프로젝트 복원은 새 프로젝트를 만들기 때문에 시스템 관리자만 할 수 있습니다.",
+    "noFile": "복원할 내보내기 패키지(ZIP)를 선택해 주세요.",
+    "fileTooLarge": "패키지가 이 설치의 올리기 한도보다 큽니다.",
+    "codeRequired": "복원할 프로젝트의 프로젝트 코드를 입력해 주세요."
+  },
+  "import": {
+    "notZip": "읽을 수 있는 ZIP 패키지가 아닙니다: {{detail}}",
+    "tooManyEntries": "패키지의 항목이 {{max}}개를 넘습니다.",
+    "unsafePath": "패키지에 안전하지 않은 항목 이름이 있습니다: {{name}}",
+    "duplicateEntry": "패키지에 {{name}} 항목이 두 번 들어 있습니다.",
+    "missingEntry": "패키지가 불완전합니다. {{name}}이(가) 없습니다.",
+    "unlistedEntry": "패키지에 {{name}}이(가) 있지만 체크섬 목록에 없습니다.",
+    "partTooLarge": "{{name}} 부분이 너무 커서 읽을 수 없습니다.",
+    "badJson": "{{name}} 부분이 올바른 JSON이 아닙니다.",
+    "badSums": "패키지의 체크섬 목록(SHA256SUMS)이 올바르지 않거나 manifest.json과 맞지 않습니다.",
+    "checksumMismatch": "체크섬이 맞지 않습니다. {{name}}이(가) 내보낸 뒤 변경되었거나 손상되었습니다. 아무것도 복원하지 않았습니다.",
+    "wrongSchema": "알려진 버전의 CASK 프로젝트 내보내기가 아닙니다 ({{schema}}, 기대한 값 {{expected}}).",
+    "uploadGone": "올린 패키지를 더 이상 쓸 수 없습니다. 다시 올려 주세요.",
+    "fileWithoutFolder": "{{name}}: 패키지에 해당 폴더가 없어 이 파일은 제외했습니다.",
+    "hashDiffers": "{{path}}: 원본에서 올릴 때 기록된 SHA-256과 바이트가 다릅니다 (내보내기에서 이미 알린 내용). 있는 그대로 복원했습니다.",
+    "transitionsOff": "원본 프로젝트는 ISO 19650 상태 전환을 강제했습니다. 전환표는 패키지에 들어 있지 않습니다. 프로젝트 설정 → CDE에서 설정한 뒤 강제를 다시 켜 주세요."
+  },
+  "notifications": {
+    "exportReady": "프로젝트 내보내기 준비 완료",
+    "exportReadyBody": "파일 {{files}}개(판 {{versions}}개)와 이슈 {{issues}}개입니다. 프로젝트 설정 → 내보내기에서 내려받으세요.",
+    "exportFailed": "프로젝트 내보내기 실패",
+    "importReady": "프로젝트 복원 완료",
+    "importReadyBody": "프로젝트 {{code}}을(를) 복원했습니다. 여기에 계정이 없는 사람: {{unknown}}.",
+    "importFailed": "프로젝트 복원 실패"
+  },
+  "readme": {
+    "title": "CASK 프로젝트 전체 내보내기",
+    "project": "프로젝트: {{code}} {{name}}",
+    "created": "만든 때: {{at}}, 만든 사람: {{user}}",
+    "scopeFull": "범위: 프로젝트 전체 (시스템 관리자가 내보냄).",
+    "scopeVisible": "범위: 내보낸 사람이 볼 수 있는 것 (폴더 권한과 작업 팀 작업 중 규칙).",
+    "counts": "파일 {{files}}개, 판 {{versions}}개, {{bytes}}바이트, 이슈 {{issues}}개.",
+    "purpose": "이 패키지는 프로젝트 정보를 공개 형식(JSON, CSV, BCF 3.0)으로 담고 있어 다른 CASK 설치에 복원하거나 다른 CDE에서 읽을 수 있습니다. 형식: {{schema}}, CASK의 docs/features/PROJECT_EXPORT.md에 설명되어 있습니다.",
+    "contents": "내용:",
+    "manifest": "스키마 버전, 프로젝트, 건수, 부분 목록, 모든 항목의 체크섬",
+    "sums": "모든 항목의 SHA-256 (sha256sum -c SHA256SUMS)",
+    "projectJson": "프로젝트, CDE 설정, 명명 표준",
+    "folders": "CDE 상태와 폴더 권한이 담긴 폴더 구조",
+    "filesJson": "모든 판이 포함된 모든 파일: 문서 코드, 코드, 상태, SHA-256, 승인",
+    "files": "폴더 구조에 따른 모든 판의 파일 내용 (이전 판은 \"이름 (V2).확장자\")",
+    "members": "구성원, 회사, 역할, 작업 팀",
+    "reviews": "검토, 워크플로 단계, 모든 검토자의 표시",
+    "transmittals": "파일, 이벤트, 수신 확인이 담긴 송부",
+    "supersessions": "판 사이의 ISO 19650 대체 관계",
+    "issues": "BCF 3.0 형식의 이슈",
+    "audit": "프로젝트의 감사 기록 (IP 주소와 사용자 에이전트 제외)",
+    "check": "패키지 확인: sha256sum -c SHA256SUMS (macOS: shasum -a 256 -c SHA256SUMS)."
+  }
+}

@@ -157,7 +157,7 @@
   },
   "external": {
     "number": "ACC No. {{number}}",
-    "readOnly": "Autodesk ACC'den getirildi ({{status}}); burada salt okunur, adımları ACC'de yürütülür. SiteKeep'te kimseye bildirim ya da hatırlatma gitmez.",
+    "readOnly": "Autodesk ACC'den getirildi ({{status}}); burada salt okunur, adımları ACC'de yürütülür. CASK'te kimseye bildirim ya da hatırlatma gitmez.",
     "workflow": "iş akışı {{name}}",
     "createdBy": "Başlatan",
     "approvedBy": "Onaylayan",
@@ -166,10 +166,10 @@
     "steps": "ACC'deki adımlar",
     "by": "Kim",
     "files": "ACC'deki dosyalar ({{count}})",
-    "waiting": "Henüz SiteKeep'te olmayan dosya: {{count}}. Her biri geldiğinde bağlanır (Autodesk'ten Getir ya da klasör eşlemesi).",
-    "linked": "SiteKeep'te",
-    "linkedOther": "SiteKeep'te v{{version}} (bu sürüm SiteKeep'te yok)",
-    "linkedCopy": "SiteKeep'te (onaylı kopya)",
+    "waiting": "Henüz CASK'te olmayan dosya: {{count}}. Her biri geldiğinde bağlanır (Autodesk'ten Getir ya da klasör eşlemesi).",
+    "linked": "CASK'te",
+    "linkedOther": "CASK'te v{{version}} (bu sürüm CASK'te yok)",
+    "linkedCopy": "CASK'te (onaylı kopya)",
     "fileWaiting": "Dosya Bekleniyor"
   },
   "workspace": {
@@ -184,6 +184,7 @@
     "noPreview": "Bu dosya türü için önizleme yok.",
     "openViewer": "Görüntüleyicide Aç",
     "cadUnavailable": "Çizim bu bölmede gösterilemiyor (önizleme hazır değil ya da dosyayı görme yetkiniz yok).",
+    "cadOnePane": "İncelemede yalnızca bir bölme çizim gösterebilir. Yan yana karşılaştırmak için bunu yeni pencerede açın.",
     "download": "İndir",
     "tools": {
       "none": "Seç",

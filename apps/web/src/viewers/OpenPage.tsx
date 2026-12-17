@@ -24,7 +24,9 @@ const DocumentViewer = lazy(() => import("./DocumentViewer"));
 const SheetViewer = lazy(() => import("./SheetViewer"));
 const SlidesViewer = lazy(() => import("./SlidesViewer"));
 // Picks the prebuilt 2D scene or the DXF and shows the Civil 3D / size cards (cad/CadGate.tsx).
-const CadViewer = lazy(() => import("./cad/CadGate"));
+// CASK: DWG·DXF 는 MLightCAD 로 CASK 표준 DXF 를 그리고 도곽마다 확대해 연다(cask/CaskCadViewer.tsx).
+// 엔진이 없는 설치는 미리보기 없음으로 보인다(내려받기만)
+const CaskCadViewer = lazy(() => import("./cask/CaskCadViewer"));
 const ImageViewer = lazy(() => import("./SimpleViewers").then((m) => ({ default: m.ImageViewer })));
 const TextViewer = lazy(() => import("./SimpleViewers").then((m) => ({ default: m.TextViewer })));
 const MediaViewer = lazy(() => import("./SimpleViewers").then((m) => ({ default: m.MediaViewer })));
@@ -33,7 +35,6 @@ const EmailViewer = lazy(() => import("./SimpleViewers").then((m) => ({ default:
 /** Preview the viewer needs before it can show anything (office files: see officeShow). */
 const NEEDS: Partial<Record<VersionPreviewDto["viewer"], PreviewKind>> = {
   sheet: "sheet",
-  cad: "dxf",
 };
 
 const busy = (p?: PreviewDto) => p?.status === "pending" || p?.status === "processing";
@@ -93,7 +94,7 @@ export default function OpenPage() {
   };
 
   let body: ReactNode;
-  if (info.viewer === "none") body = <NoPreview info={info} />;
+  if (info.viewer === "none" || (info.viewer === "cad" && !info.caskEngine)) body = <NoPreview info={info} />;
   else if (office?.show === "convert") body = <ConverterNeeded info={info} preview={preview} onRetry={() => void request("pdf")} />;
   else if (office?.show === "wait") body = <OfficePdfWait info={info} preview={preview} onRequest={() => void request("pdf")} />;
   else if (need && preview?.status !== "ready") body = <PreviewState info={info} preview={preview} onRetry={() => void request(need)} />;
@@ -110,7 +111,7 @@ export default function OpenPage() {
         body = <SlidesViewer {...props} />;
         break;
       case "cad":
-        body = <CadViewer {...props} />;
+        body = <CaskCadViewer {...props} />;
         break;
       case "image":
         body = <ImageViewer {...props} />;
@@ -182,7 +183,7 @@ function PreviewState({ info, preview, onRetry }: { info: VersionPreviewDto; pre
           {canRetry && <button onClick={onRetry}>{t("common:actions.retry")}</button>}
           {info.canDownload && (
             <a className="btn" href={documentsApi.downloadUrl(project.id, info.versionId)}>
-              ⬇ {t("common:actions.download")}
+              {t("common:actions.download")}
             </a>
           )}
         </div>
@@ -233,7 +234,7 @@ function ConverterNeeded({ info, preview, onRetry }: { info: VersionPreviewDto; 
           {failed && info.pdfConverter && <button onClick={onRetry}>{t("common:actions.retry")}</button>}
           {info.canDownload ? (
             <a className="btn primary" href={documentsApi.downloadUrl(project.id, info.versionId)}>
-              ⬇ {t("common:actions.download")}
+              {t("common:actions.download")}
             </a>
           ) : (
             <p className="notice small">{t("open.messages.noDownload")}</p>
@@ -255,7 +256,7 @@ function NoPreview({ info }: { info: VersionPreviewDto }) {
         <FileFacts info={info} />
         {info.canDownload ? (
           <a className="btn primary" href={documentsApi.downloadUrl(project.id, info.versionId)}>
-            ⬇ {t("common:actions.download")}
+            {t("common:actions.download")}
           </a>
         ) : (
           <p className="notice small">{t("open.messages.noDownload")}</p>

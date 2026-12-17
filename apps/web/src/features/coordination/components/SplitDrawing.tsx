@@ -3,6 +3,7 @@
  * opens in the project's own document viewer in embedded mode (`?embed=1`: no menus), so markup, pages and
  * layers behave as on the Dokümanlar page. Only drawings in folders the user can see are offered.
  */
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ModelVersion } from "../../../shared/api/api";
@@ -42,7 +43,7 @@ export function SplitDrawing({ versionId, onPick, onClose }: { versionId: string
           ))}
         </select>
         <button type="button" className="ghost small" aria-label={t("split.close")} title={t("split.close")} onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       {error && (

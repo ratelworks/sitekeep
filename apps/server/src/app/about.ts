@@ -28,9 +28,14 @@ export function sourceCommit(env: string | undefined = process.env.SITEKEEP_SOUR
 }
 
 /** Version and source link of GET /api/v1/app-info. */
-export function sourceInfo(env: string | undefined = process.env.SITEKEEP_VERSION): { version: string | null; sourceUrl: string } {
+export function sourceInfo(
+  env: string | undefined = process.env.SITEKEEP_VERSION,
+  override: string | undefined = process.env.CDE_SOURCE_URL,
+): { version: string | null; sourceUrl: string } {
   const version = appVersion(env);
-  return { version, sourceUrl: sourceCodeUrl(version) };
+  // A modified build (fork) points at its own source, not upstream's (AGPL-3.0 §13): CDE_SOURCE_URL, an http(s) URL
+  const own = override?.trim();
+  return { version, sourceUrl: own && /^https?:\/\//i.test(own) ? own : sourceCodeUrl(version) };
 }
 
 /**

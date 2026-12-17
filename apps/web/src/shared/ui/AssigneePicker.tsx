@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -80,7 +81,7 @@ export function AssigneePicker({
               aria-label={t("assignee.remove")}
               onClick={() => onChange(value.filter((x) => !(x.type === a.type && x.id === a.id)))}
             >
-              ✕
+              <Icon name="close" />
             </button>
           </span>
         ))}

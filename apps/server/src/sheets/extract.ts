@@ -20,6 +20,8 @@ import { analyzePage, antetValue } from "../docintel/antet.js";
 import type { WorkerOutput } from "../docintel/pdf-worker.js";
 import { applyTitleBlock, pageWithin, type TitleBlockValues } from "./titleblock.js";
 
+import type { CaskSheets } from "../cask/engine.js";
+
 export interface ExtractedSheet {
   page: number;
   pageCount: number;
@@ -140,4 +142,32 @@ export function sheetFromCad(ctx: SheetFileContext): ExtractedSheet {
     ocrConfidence: null,
     fromTemplate: false,
   };
+}
+
+/**
+ * CASK: DWG·DXF 한 판의 도곽마다 한 장(cask.sheets/1). 도면번호가 없는 도곽은 파일 이름에 순번을 붙인다.
+ * 도면명은 도곽 속성보다 안쪽 제목이 실제 도면을 가리킬 때가 많아(복사 도곽) 안쪽 제목을 먼저 쓴다.
+ */
+export function sheetsFromCask(cask: CaskSheets, ctx: SheetFileContext): ExtractedSheet[] {
+  const list = cask.sheets.length ? cask.sheets : [];
+  if (!list.length) return [sheetFromCad(ctx)];
+  const numbers = numberSheets(
+    list.map((s, i) => ({ page: i + 1, titleBlockNumber: s.number?.text ?? null })),
+    ctx.fileName,
+    ctx.documentCode,
+  );
+  return list.map((s, i) => ({
+    page: i + 1,
+    pageCount: list.length,
+    number: numbers[i]!.number,
+    shortNumber: null,
+    numberSource: numbers[i]!.source,
+    title: s.drawnTitle?.text ?? s.title?.text ?? null,
+    discipline: s.discipline?.text ?? fallbackDiscipline(ctx),
+    revision: null,
+    date: null,
+    readBy: "text",
+    ocrConfidence: null,
+    fromTemplate: false,
+  }));
 }

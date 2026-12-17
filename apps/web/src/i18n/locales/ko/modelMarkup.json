@@ -1,0 +1,77 @@
+{
+  "title": "표시",
+  "toggle": "표시",
+  "panel": "표시",
+  "actions": {
+    "pin": "핀 표시",
+    "draw": "화면에 그리기",
+    "save": "저장",
+    "cancel": "취소",
+    "undo": "되돌리기",
+    "show": "시점 보기",
+    "closeMarkup": "표시 종료",
+    "reopen": "다시 열기",
+    "share": "프로젝트와 공유",
+    "makePrivate": "비공개로 전환",
+    "delete": "삭제",
+    "toIssue": "이슈 만들기",
+    "carryOver": "가져오기",
+    "send": "보내기",
+    "back": "전체 표시",
+    "closePanel": "표시 닫기"
+  },
+  "kind": {
+    "pin": "핀",
+    "drawing": "그림"
+  },
+  "status": {
+    "open": "열림",
+    "closed": "종료"
+  },
+  "visibility": {
+    "private": "비공개",
+    "project": "프로젝트"
+  },
+  "visibilityHint": {
+    "private": "나만 볼 수 있습니다.",
+    "project": "이 모델을 볼 수 있는 모든 사람이 볼 수 있습니다."
+  },
+  "fields": {
+    "title": "제목",
+    "colour": "색",
+    "visibility": "공개 범위",
+    "description": "설명",
+    "priority": "우선순위"
+  },
+  "colour": "색 {{colour}}",
+  "untitled": "(제목 없음)",
+  "empty": "이 모델에는 아직 표시가 없습니다.",
+  "noModels": "표시를 보려면 모델을 여세요.",
+  "noPermission": "이 모델이 있는 폴더에서 표시 권한이 없습니다.",
+  "older": "이전 판의 표시",
+  "olderHint": "이 모델의 이전 판에서 만든 표시입니다. 여기서 계속 작업하려면 가져오세요. 핀은 GlobalId로 객체를 다시 찾습니다.",
+  "olderBadge": "V{{version}}",
+  "olderDetail": "이 표시는 {{version}}판에 속합니다. 시점은 그림으로 보이며, 가져오면 현재 모델에서 열 수 있습니다.",
+  "carried": "이전 판에서 가져왔습니다.",
+  "anchorMissing": "이 핀의 객체가 이 판에 없습니다. 핀은 이전 위치에 그대로 있습니다.",
+  "pickPin": "표시할 지점을 모델에서 클릭하세요 (Esc: 취소).",
+  "drawHint": "화면에 그리세요. 그림은 카메라 위치와 함께 저장됩니다.",
+  "hidden": "그림은 저장된 시점에 속합니다. 화면을 움직여서 숨겨졌습니다.",
+  "saveTitle": "표시로 저장",
+  "saving": "시점을 담는 중…",
+  "meta": "{{author}} · {{date}}",
+  "versionMeta": "{{file}} · V{{version}}",
+  "issueBadge": "이슈 #{{number}}",
+  "issueTitle": "표시에서 이슈 만들기",
+  "issueHint": "이슈에 이 표시의 시점, 그림, 핀이 담기고 BCF 내보내기에도 포함됩니다. 비공개 표시는 프로젝트와 공유됩니다.",
+  "issueCreated": "이슈 #{{number}}을(를) 만들었습니다.",
+  "openIssue": "이슈 열기",
+  "comments": "의견",
+  "commentCount_one": "의견 {{count}}개",
+  "commentCount_other": "의견 {{count}}개",
+  "noComments": "아직 의견이 없습니다.",
+  "commentPlaceholder": "의견을 입력하세요",
+  "confirmDelete": "이 표시를 삭제할까요? 의견도 함께 삭제됩니다.",
+  "textPlaceholder": "글 (Enter로 추가)",
+  "shapes": "도형 {{count}}개"
+}

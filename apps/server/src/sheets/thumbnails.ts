@@ -13,6 +13,13 @@ import { drawingSheets, fileVersions, files, versionPreviews } from "../db/schem
 import type { JobQueue } from "../jobs/queue.js";
 import type { Storage } from "../core/platform/storage.js";
 import { renderRegions } from "./ocr.js";
+import { caskEngineUrl, caskThumbs, caskThumbsVersion } from "../cask/engine.js";
+
+/** 썸네일을 만드는 판: PDF, 그리고 CASK 엔진이 있으면 DWG·DXF(도곽마다 엔진이 굽는다). */
+export function thumbnailable(fileName: string, env: NodeJS.ProcessEnv = process.env): boolean {
+  const ext = splitExtension(fileName).extension.toLowerCase();
+  return ext === "pdf" || ((ext === "dwg" || ext === "dxf") && !!caskEngineUrl(env));
+}
 
 export const SHEET_THUMBS_JOB = "sheet_thumbnails";
 /** Image width in pixels: a 220 px card on a 2x screen. */
@@ -52,7 +59,7 @@ export async function buildSheetThumbnails(db: Db, storage: Storage, versionId: 
     .from(fileVersions)
     .innerJoin(files, eq(files.id, fileVersions.fileId))
     .where(eq(fileVersions.id, versionId));
-  if (!row || row.f.deletedAt || splitExtension(row.f.name).extension.toLowerCase() !== "pdf") {
+  if (!row || row.f.deletedAt || !thumbnailable(row.f.name)) {
     await db.delete(versionPreviews).where(and(eq(versionPreviews.versionId, versionId), eq(versionPreviews.kind, "thumbs")));
     return 0;
   }
@@ -86,9 +93,22 @@ export async function buildSheetThumbnails(db: Db, storage: Storage, versionId: 
     const parts: Uint8Array[] = [];
     const thumbs: SheetThumbEntry[] = [];
     let offset = 0;
+    let caskVersion: number | undefined;
     const copy = await storage.acquireLocal(row.v.storageKey);
     try {
-      for (let i = 0; i < pages.length; i += CHUNK) {
+      if (splitExtension(row.f.name).extension.toLowerCase() !== "pdf") {
+        // CASK: 도곽마다 엔진이 구운 JPEG — 도면 목록에 있는 page 만
+        const wanted = new Set(pages);
+        const made = await caskThumbs(copy.path, row.f.name);
+        caskVersion = made.version;
+        for (const t of made.thumbs) {
+          if (!wanted.has(t.page)) continue;
+          parts.push(t.jpeg);
+          thumbs.push({ page: t.page, offset, length: t.jpeg.byteLength });
+          offset += t.jpeg.byteLength;
+        }
+      }
+      for (let i = 0; !/^(dwg|dxf)$/i.test(splitExtension(row.f.name).extension) && i < pages.length; i += CHUNK) {
         const regions = await renderRegions(
           {
             filePath: copy.path,
@@ -119,7 +139,7 @@ export async function buildSheetThumbnails(db: Db, storage: Storage, versionId: 
       at += p.byteLength;
     }
     const stored = await storage.putBytes(bytes, `projects/${row.f.projectId}/previews`);
-    await set({ status: "ready", storageKey: stored.key, error: null, meta: { thumbs } });
+    await set({ status: "ready", storageKey: stored.key, error: null, meta: caskVersion ? { thumbs, caskThumbs: caskVersion } : { thumbs } });
     if (prev?.storageKey && prev.storageKey !== stored.key) await storage.remove(prev.storageKey).catch(() => undefined);
     return thumbs.length;
   } catch (err) {
@@ -142,7 +162,9 @@ export async function queueSheetThumbnailBackfill(db: Db, jobs: JobQueue, limit 
     .where(
       and(
         isNull(files.deletedAt),
-        sql`lower(${files.name}) like '%.pdf'`,
+        caskEngineUrl()
+          ? sql`(lower(${files.name}) like '%.pdf' or lower(${files.name}) like '%.dwg' or lower(${files.name}) like '%.dxf')`
+          : sql`lower(${files.name}) like '%.pdf'`,
         notExists(
           db
             .select({ one: sql`1` })
@@ -155,6 +177,31 @@ export async function queueSheetThumbnailBackfill(db: Db, jobs: JobQueue, limit 
   rows.sort((x, y) => Number(y.current) - Number(x.current));
   let queued = 0;
   for (const r of rows) if (await queueSheetThumbnails(db, jobs, r.versionId)) queued++;
+  return queued;
+}
+
+/**
+ * CASK 썸네일 다시 굽기: 엔진의 그리는 방식 판이 바뀌면(THUMBS_VERSION) 판이 다른 DWG·DXF 썸네일을
+ * 다시 굽는다 — 설치 스크립트로 엔진만 올려도 옛 그림이 남지 않게. 엔진이 없거나 답이 없으면 하지 않는다.
+ */
+export async function queueCaskThumbnailRebuild(db: Db, jobs: JobQueue, env: NodeJS.ProcessEnv = process.env): Promise<number> {
+  const version = await caskThumbsVersion(env);
+  if (version === null) return 0;
+  const rows = await db
+    .select({ versionId: versionPreviews.versionId, meta: versionPreviews.meta })
+    .from(versionPreviews)
+    .innerJoin(fileVersions, eq(fileVersions.id, versionPreviews.versionId))
+    .innerJoin(files, eq(files.id, fileVersions.fileId))
+    .where(
+      and(
+        eq(versionPreviews.kind, "thumbs"),
+        eq(versionPreviews.status, "ready"),
+        isNull(files.deletedAt),
+        sql`(lower(${files.name}) like '%.dwg' or lower(${files.name}) like '%.dxf')`,
+      ),
+    );
+  let queued = 0;
+  for (const r of rows) if (r.meta.caskThumbs !== version && (await queueSheetThumbnails(db, jobs, r.versionId, { force: true }))) queued++;
   return queued;
 }
 

@@ -1,0 +1,351 @@
+{
+  "audit": {
+    "history": {
+      "heading": "감사 내역",
+      "empty": "아직 항목이 없습니다.",
+      "when": "시각",
+      "who": "누가",
+      "what": "내용",
+      "system": "시스템",
+      "loading": "불러오는 중…",
+      "more": "더 보기",
+      "personalRemoved": {
+        "retention": "삭제됨(보존 기간 만료)",
+        "erased": "삭제됨(파기)"
+      }
+    },
+    "viewKinds": {
+      "preview": "뷰어",
+      "pdf": "PDF 뷰어",
+      "media": "미디어 플레이어",
+      "model": "모델 보기"
+    }
+  },
+  "settings": {
+    "description": "이 프로젝트에서 문서가 작업 중, 공유, 발행, 보관 사이를 오가는 방식입니다(ISO 19650).",
+    "general": {
+      "enforceOff": "꺼짐: 전환 표는 저장되지만 적용되지 않습니다."
+    },
+    "codes": {
+      "heading": "개정 및 용도 코드",
+      "scheme": "코드 체계"
+    },
+    "transitions": {
+      "heading": "상태 전환",
+      "from": "이전",
+      "to": "이후",
+      "mode": "방식",
+      "workflow": "워크플로",
+      "reason": "사유 필수",
+      "upload": "새로 올리기",
+      "empty": "정의된 전환이 없습니다. 적용을 켜면 없는 전환은 금지됩니다.",
+      "anyReview": "승인된 모든 검토"
+    },
+    "teams": {
+      "heading": "작업 팀",
+      "wipPolicy": "작업 중 문서를 보는 사람",
+      "adminSeesWip": "프로젝트 관리자는 모든 작업 중 문서를 봄"
+    },
+    "yes": "예",
+    "no": "아니요"
+  },
+  "states": {
+    "wip": "작업 중",
+    "shared": "공유",
+    "published": "발행",
+    "archived": "보관"
+  },
+  "modes": {
+    "direct": "바로",
+    "review": "검토를 거쳐",
+    "auto": "자동",
+    "forbidden": "금지"
+  },
+  "schemes": {
+    "iso_uk_na": "ISO 19650(영국 국가 부속서)",
+    "legacy_r": "기존 방식(R00)",
+    "custom": "사용자 지정",
+    "letter_rev": "문자 개정(A, B, C …)"
+  },
+  "wipPolicies": {
+    "grants": "폴더 권한",
+    "team_only": "소유 작업 팀만"
+  },
+  "statuses": {
+    "returned": "반송",
+    "superseded": "대체됨",
+    "withdrawn": "철회"
+  },
+  "documentCode": {
+    "upload": {
+      "taken": "코드 {{code}}은(는) 이미 사용 중입니다",
+      "duplicate": "코드 {{code}}은(는) 다른 곳에서도 사용됩니다",
+      "heldBy": "해당 문서:",
+      "hint": "다른 코드를 쓰거나 그 문서의 새 판을 올리세요."
+    },
+    "standard": {
+      "label": "문서 코드 표준",
+      "none": "없음: 폴더별 명명 표준만 적용",
+      "help": "자체 명명 표준이 없는 폴더의 파일은 이 표준으로 문서 코드를 정하므로, 작업 중 단계부터 프로젝트 전체에서 코드가 겹치지 않습니다.",
+      "save": "표준 저장",
+      "saved": "저장했습니다."
+    },
+    "conflicts": {
+      "heading": "코드 충돌",
+      "description": "문서 코드를 하나로 정하기 전에 올린 파일 중 코드가 다른 문서의 것인 파일입니다. 계속 사용할 수 있으며, 이름을 바꾸면 충돌이 풀립니다.",
+      "empty": "충돌 없음: 모든 문서 코드가 문서 하나에 속합니다.",
+      "code": "코드",
+      "holder": "등록된 문서",
+      "others": "함께 사용한 문서"
+    }
+  },
+  "teams": {
+    "description": "작업 팀은 이 프로젝트에서 한 회사의 팀입니다(ISO 19650). 작업 중 폴더는 팀 하나가 소유할 수 있으며, \"소유 작업 팀만\"을 선택하면 상위 폴더에서 상속된 권한이 있어도 팀 밖의 누구에게도 보이지 않습니다.",
+    "policyHelp": {
+      "grants": "폴더 권한이 정한 대로 적용되며 소유 팀은 참고 정보입니다.",
+      "team_only": "팀의 작업 중 폴더는 팀 밖에 닫힙니다. 다른 사람에게 주는 권한은 사유가 있는 예외입니다."
+    },
+    "empty": "아직 작업 팀이 없습니다. 회사마다 하나씩 만들거나 프로젝트의 회사로 CASK가 만들게 하세요.",
+    "lead": "팀장",
+    "columns": {
+      "team": "팀",
+      "code": "코드",
+      "company": "회사",
+      "members": "구성원"
+    },
+    "fields": {
+      "name": "팀 이름",
+      "code": "코드",
+      "company": "회사",
+      "noCompany": "회사 없음"
+    },
+    "actions": {
+      "create": "팀 추가",
+      "delete": "팀 삭제",
+      "seed": "회사별 팀 만들기",
+      "addMember": "구성원 추가",
+      "removeMember": "{{name}} 제외",
+      "setLead": "팀장으로 지정",
+      "unsetLead": "팀장 해제"
+    },
+    "deleteConfirm": "작업 팀 \"{{name}}\"을(를) 삭제할까요? 팀의 구성원 정보와 폴더 권한이 삭제되고, 팀이 소유한 폴더는 소유 팀이 없어집니다.",
+    "seeded_one": "팀 {{count}}개를 만들었고, 작업 중 폴더 {{folders}}개에 소유 팀이 지정되었습니다.",
+    "seeded_other": "팀 {{count}}개를 만들었고, 작업 중 폴더 {{folders}}개에 소유 팀이 지정되었습니다.",
+    "ownerTeam": {
+      "label": "소유 작업 팀",
+      "none": "소유 팀 없음",
+      "help": "이 작업 중 폴더에서 일하는 팀입니다. \"소유 작업 팀만\"을 선택하면 팀 밖의 모든 사람에게 닫힙니다."
+    },
+    "reason": {
+      "title": "작업 팀 밖 예외",
+      "message": "작업 팀 \"{{team}}\"의 작업 중 폴더입니다. 팀 밖 사람에게 접근을 주는 것은 예외이며 감사 기록에 남습니다. 왜 필요한가요?",
+      "confirm": "접근 허용"
+    },
+    "whoCanSee": {
+      "via": "작업 팀 작업 중 규칙",
+      "note": "작업 팀 \"{{team}}\"의 작업 중 문서(폴더 \"{{folder}}\"): 예외 권한을 제외하고 팀 밖의 모든 사람에게 닫혀 있습니다."
+    }
+  },
+  "codes": {
+    "suitability": "용도",
+    "revision": "개정",
+    "chipSuitability": "용도 코드: {{code}}",
+    "chipRevision": "개정: {{code}}",
+    "warning": "경고",
+    "panel": {
+      "heading": "코드",
+      "current": "V{{version}}",
+      "none": "이 판에는 코드가 없습니다.",
+      "edit": "코드 편집",
+      "override": "코드 강제 변경"
+    },
+    "editor": {
+      "title": "V{{version}}의 코드",
+      "stateHelp": "{{state}}: 허용되는 용도 코드 {{codes}}, 개정 형식 {{revision}}.",
+      "noStateHelp": "이 폴더에는 CDE 상태가 없습니다. 프로젝트 프로필의 모든 코드를 쓸 수 있습니다.",
+      "nextRevision": "다음 개정: {{revision}}",
+      "useNext": "사용",
+      "reason": "사유",
+      "reasonHelp": "이 판은 {{state}} 상태입니다. 코드를 바꾸는 것은 관리자의 강제 변경이며 사유와 함께 감사 기록에 남습니다.",
+      "reasonRequired": "사유를 적으세요.",
+      "save": "코드 저장",
+      "clear": "비우기"
+    },
+    "upload": {
+      "heading": "ISO 19650 코드",
+      "help": "이번에 올리는 모든 파일에 적용됩니다. {{state}}: 용도 {{codes}}, 개정 형식 {{revision}}.",
+      "noStateHelp": "이 폴더에는 CDE 상태가 없습니다. 프로젝트 프로필의 모든 코드를 쓰거나 비워 둘 수 있습니다.",
+      "autoFill": "비워 두면 프로젝트가 파일마다 용도와 다음 개정을 채웁니다.",
+      "multipleVersions": "여러 파일에 새 판이 생깁니다. 개정을 비워 두면 파일마다 다음 개정이 붙습니다."
+    },
+    "errors": {
+      "suitabilityUnknown": "{{value}}은(는) 이 프로젝트의 용도 코드가 아닙니다. 여기서 허용: {{allowed}}.",
+      "suitabilityState": "{{value}}은(는) {{state}}에서 쓸 수 없습니다. 여기서 허용: {{allowed}}.",
+      "revisionFormat": "개정 {{value}}이(가) 프로젝트의 개정 체계에 맞지 않습니다. 여기서 기대하는 형식: {{allowed}}.",
+      "revisionState": "개정 {{value}}은(는) {{state}}에서 쓸 수 없습니다. 여기서 기대하는 형식: {{allowed}}."
+    },
+    "settings": {
+      "schemeHelp": {
+        "iso_uk_na": "작업 중: S0과 P01.01, P01.02 …; 공유: S1–S4와 P01, P02 …; 발행: A1…An, B1…Bn, CR과 C01, C02 …",
+        "legacy_r": "모든 상태에서 개정 R00, R01 …을 쓰며, 용도 코드는 상태와 연결되지 않습니다.",
+        "custom": "ISO 개정에 프로젝트 자체 용도 코드를 씁니다.",
+        "letter_rev": "모든 상태에서 개정 A, B … Z, 그다음 AA, AB …을 씁니다(Autodesk Forma / ACC에서 가져온 프로젝트). 용도 코드는 상태와 연결되지 않습니다."
+      },
+      "save": "체계 저장",
+      "apply": "기존 파일에 적용",
+      "applyHelp": "현재 판의 예전 개정·용도 속성(예: REVİZYON, STATUS)을 저장한 체계의 코드로 바꿉니다. 비어 있는 코드만 채우며 이미 있는 값은 덮어쓰지 않습니다.",
+      "applied": "판 {{count}}개에 코드를 적용했고, 값 {{unmapped}}개는 변환하지 못했습니다.",
+      "saved": "저장했습니다.",
+      "allowedHeading": "상태별 허용 코드",
+      "state": "상태",
+      "ownList": "프로젝트 자체 용도 목록을 사용합니다.",
+      "unmappedHeading": "변환하지 못한 값",
+      "unmappedHelp": "예전 자유 속성의 용도·개정 값 중 이 프로필의 코드가 아닌 것입니다. 속성에는 그대로 남으며, 이 판들의 코드는 직접 지정하세요.",
+      "unmappedEmpty": "예전 값을 모두 변환했습니다.",
+      "unmappedTruncated": "처음 {{count}}개만 표시합니다.",
+      "file": "파일",
+      "field": "항목",
+      "value": "값"
+    }
+  },
+  "transitions": {
+    "heading": "상태 전환",
+    "sendToShared": "공유로 보내기",
+    "publish": "발행",
+    "next": "다음 단계: {{from}} → {{to}}, 검토를 거침.",
+    "dialog": {
+      "heading": "상태 전환:",
+      "suitability": "복사본의 용도",
+      "revisions": "제안 개정:",
+      "notEnforced": "프로젝트가 전환을 강제하지 않으므로 복사본은 검토한 판의 코드를 그대로 유지합니다."
+    },
+    "override": {
+      "open": "강제 변경",
+      "title": "전환 강제 변경: {{name}}",
+      "description": "전환 표와 관계없이 파일을 선택한 폴더로 옮깁니다. 프로젝트 관리자만 할 수 있으며 사유는 감사 기록에 남습니다.",
+      "target": "대상:",
+      "reason": "사유",
+      "save": "강제로 이동"
+    }
+  },
+  "statusHints": {
+    "returned": "검토에서 반송되었습니다. 수정한 뒤 다시 보내세요.",
+    "superseded": "더 새로운 판이 발행되었습니다. 이것은 보관된 사본입니다.",
+    "withdrawn": "이 공유 사본의 발행이 거부되었습니다."
+  },
+  "transitionEditor": {
+    "enforce": "전환 표 적용",
+    "enforceHelp": "켜면 표가 허용하는 곳에만 바로 올릴 수 있고, 상태 변경은 나열된 검토를 거쳐야 하며, 프로젝트 관리자도 사유를 적고 강제 변경을 해야 합니다. 엔터프라이즈 모듈(Connect 가져오기, 오피스 편집, 현장, 관리)도 같은 규칙을 따릅니다.",
+    "archiveFolder": "보관 폴더",
+    "archiveHelp": "새로 발행하면 이전 발행본이 발행 폴더에 있던 것과 같은 경로로 여기에 복사됩니다.",
+    "noFolder": "지정 안 함",
+    "defaultsNote": "표가 비어 있습니다. 적용을 켜 두면 ISO 19650 기본값이 쓰입니다(작업 중에 올리기, 작업 중 → 공유 → 발행은 승인된 모든 검토를 거침).",
+    "add": "전환 추가",
+    "remove": "제거",
+    "defaults": "ISO 19650 기본값 사용",
+    "save": "전환 저장",
+    "saved": "저장했습니다.",
+    "anyWorkflow": "모든 검토"
+  },
+  "supersession": {
+    "supersededBy": "대체한 판",
+    "supersedes": "대체된 판",
+    "noAccess": "이 파일을 열 수 없습니다.",
+    "summaryBy": "{{target}}이(가) 대체함",
+    "summarySupersedes": "{{target}}을(를) 대체함"
+  },
+  "deliveryPlan": {
+    "title": "납품 계획",
+    "description": "작업 팀별로 무엇을 언제까지 어떤 용도와 개정으로 납품할지 정리한 계획입니다(ISO 19650 TIDP, MIDP). 상태는 CDE의 문서에서 가져옵니다.",
+    "tabs": {
+      "label": "계획",
+      "midp": "마스터 계획(MIDP)",
+      "tidp": "{{team}}(TIDP)"
+    },
+    "export": {
+      "xlsx": "Excel 내보내기",
+      "csv": "CSV 내보내기"
+    },
+    "filters": {
+      "search": "코드 또는 제목 검색",
+      "team": "작업 팀",
+      "allTeams": "모든 팀",
+      "status": "상태",
+      "allStatuses": "모든 상태",
+      "late": "지연만"
+    },
+    "columns": {
+      "code": "문서 코드",
+      "title": "제목",
+      "team": "작업 팀",
+      "discipline": "공종",
+      "docType": "유형",
+      "dueShared": "공유 기한",
+      "duePublished": "발행 기한",
+      "status": "상태",
+      "document": "문서",
+      "actions": "작업"
+    },
+    "statuses": {
+      "not_started": "시작 전",
+      "wip": "작업 중",
+      "shared": "공유",
+      "published": "발행"
+    },
+    "late": {
+      "shared": "지연: 공유 안 됨",
+      "published": "지연: 발행 안 됨"
+    },
+    "summary": "납품물 {{count}}건 · 지연 {{late}}건",
+    "empty": "아직 계획된 납품물이 없습니다.",
+    "emptyFiltered": "조건에 맞는 납품물이 없습니다.",
+    "noTeams": "이 프로젝트에는 아직 작업 팀이 없습니다. 프로젝트 관리자가 프로젝트 설정 → CDE → 작업 팀에서 만듭니다.",
+    "notMember": "회원님은 이 프로젝트의 작업 팀에 속해 있지 않아 보여 드릴 납품 계획이 없습니다. 프로젝트 관리자는 전체 계획을 봅니다.",
+    "noTeam": "(팀 없음)",
+    "notVisible": "볼 수 없음",
+    "notRegistered": "이 코드의 문서가 아직 없습니다",
+    "milestones": {
+      "heading": "마일스톤",
+      "none": "아직 마일스톤이 없습니다.",
+      "add": "마일스톤 추가",
+      "edit": "마일스톤 편집",
+      "code": "코드",
+      "name": "이름",
+      "dueDate": "날짜",
+      "noDate": "날짜 없음",
+      "deleteConfirm": "마일스톤 \"{{name}}\"을(를) 삭제할까요? 이 마일스톤에 계획된 목표가 모든 납품물에서 삭제됩니다."
+    },
+    "lead": {
+      "label": "팀장",
+      "none": "팀장 없음",
+      "hint": "프로젝트 관리자 외에 팀장도 이 팀의 계획을 편집합니다."
+    },
+    "deliverable": {
+      "add": "납품물 추가",
+      "edit": "납품물 편집",
+      "delete": "삭제",
+      "deleteConfirm": "계획된 납품물 {{code}}을(를) 삭제할까요?",
+      "codeHint": "프로젝트 명명 표준에 따른 문서 코드이며, 코드에 속하지 않는 항목(예: ÇŞB Revizyon No)은 뺍니다.",
+      "targets": "마일스톤별 계획 용도와 개정",
+      "suitability": "용도",
+      "revision": "개정",
+      "notes": "비고",
+      "save": "저장",
+      "saved": "납품물을 저장했습니다."
+    },
+    "import": {
+      "button": "가져오기",
+      "title": "납품 계획 가져오기",
+      "hint": "머리글 행이 있는 Excel(.xlsx) 또는 CSV 파일: 문서 코드, 제목, 작업 팀, 공종, 유형, 마일스톤별 열(\"S2 / P01\"), 공유 기한, 발행 기한, 비고. 행은 문서 코드로 맞춥니다. 새 코드는 추가하고 있는 코드는 갱신합니다. 내보낸 파일을 다시 가져올 수 있습니다.",
+      "file": "파일",
+      "into": "작업 팀이 없는 행은 다음으로",
+      "check": "확인",
+      "apply": "가져오기",
+      "report": "신규 {{created}}건, 갱신 {{updated}}건, 변경 없음 {{unchanged}}건.",
+      "errors": "먼저 이 행들을 고치세요. 아무것도 가져오지 않았습니다:",
+      "row": "{{row}}행",
+      "done": "가져왔습니다: 신규 {{created}}건, 갱신 {{updated}}건."
+    },
+    "cancel": "취소"
+  }
+}

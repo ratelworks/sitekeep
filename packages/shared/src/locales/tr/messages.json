@@ -563,7 +563,7 @@
     "personSlotUnknown": "{{email}}: \"{{slot}}\" tarafı şablonda yok.",
     "personRoleUnknown": "{{email}}: \"{{role}}\" proje rolü şablonda yok.",
     "codeTaken": "{{code}} proje kodu başka bir projede kullanılıyor.",
-    "noAccount": "{{email}} için SiteKeep hesabı yok ve davet edilmiyor; kişiler adımında davet edin ya da kullanıcıyı Yönetim → Kullanıcılar'da açın.",
+    "noAccount": "{{email}} için CASK hesabı yok ve davet edilmiyor; kişiler adımında davet edin ya da kullanıcıyı Yönetim → Kullanıcılar'da açın.",
     "groupAddress": "{{email}} ortak bir posta kutusu gibi görünüyor, eklenmedi; arkasındaki kişileri ekleyin."
   },
   "peopleImport": {

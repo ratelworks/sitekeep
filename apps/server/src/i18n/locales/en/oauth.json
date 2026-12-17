@@ -7,7 +7,7 @@
     "invalidClientRequest": "The application's request is invalid.",
     "publicClientNoSecret": "Public clients have no secret.",
     "clientIdMissing": "The application ID (client_id) is missing.",
-    "clientNotRegistered": "This application is not registered in SiteKeep. Contact your System Administrator.",
+    "clientNotRegistered": "This application is not registered in CASK. Contact your System Administrator.",
     "clientDisabled": "The application \"{{name}}\" has been disabled by the System Administrator.",
     "redirectRepeated": "The redirect address was sent more than once.",
     "redirectMismatch": "redirect_uri and redirect_url point to different addresses.",
@@ -28,7 +28,7 @@
     "client": "OAuth application"
   },
   "errorPage": {
-    "title": "Authorisation Error · SiteKeep",
+    "title": "Authorisation Error · CASK",
     "heading": "The Application Could Not Connect"
   }
 }

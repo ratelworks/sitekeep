@@ -132,14 +132,14 @@
     "badgeHint": "Numara, ad ve revizyon taranmış sayfadan metin tanıma ile okundu (güven %{{percent}}). Kontrol edip gerekirse düzeltin.",
     "readBy": "Okunduğu Yer",
     "readByValues": {
-      "text": "PDF'in metni",
+      "text": "PDF veya çizimdeki metin",
       "ocr": "taranmış sayfa (OCR)",
       "none": "okunabilir bir şey yok (taranmış sayfa)"
     },
     "fromTemplate": "antet şablonuyla",
     "admin": {
       "title": "Taranmış Çizimler İçin Metin Tanıma (OCR)",
-      "description": "Taranmış paftaların anteti bu sunucuda OCR ile okunur ({{languages}}, {{dpi}} dpi). Dil verisi SiteKeep ile kurulur; hiçbir şey indirilmez ya da gönderilmez. Projeler pafta ayarlarından kapatabilir.",
+      "description": "Taranmış paftaların anteti bu sunucuda OCR ile okunur ({{languages}}, {{dpi}} dpi). Dil verisi CASK ile kurulur; hiçbir şey indirilmez ya da gönderilmez. Projeler pafta ayarlarından kapatabilir.",
       "enabled": "Bu Kurulumda OCR Açık",
       "disabledByEnv": "Sunucuda kapatıldı (SITEKEEP_SHEETS_OCR=off)."
     }

@@ -1,7 +1,7 @@
 {
   "list": {
     "title": "Projects",
-    "description": "The project workspaces you can access. Reach documents, models and processes from here.",
+    "description": "Each site keeps the drawings it received, revision by revision.",
     "actions": {
       "new": "New Project",
       "refresh": "Refresh List",
@@ -173,7 +173,7 @@
       "template": "A template brings folders, permissions, naming standards, workflows and the ISO 19650 settings. Parts that belong to an Enterprise module are skipped when the module is not installed.",
       "basics": "The project code is written into the document codes, so keep it short.",
       "parties": "Map each party of the template to a company. Folder permissions and approval steps go to these companies; every party with a task team gets its own work-in-progress area. Choose the lead appointed party.",
-      "people": "Add people who already have a SiteKeep account. They join the company of their party, its task team and the project roles you choose.",
+      "people": "Add people who already have a CASK account. They join the company of their party, its task team and the project roles you choose.",
       "folders": "The folder tree comes from the template. Add folders below the template's folders, or leave out folders that carry no ISO 19650 state.",
       "naming": "The document code standard gives every document a unique code from work in progress on. Adjust the codes of the list fields and check a sample name.",
       "codes": "Revision and suitability codes are kept per version. ISO 19650 uses P01 / C01 revisions; the legacy profile R00, R01 … as on many sites.",
@@ -206,7 +206,7 @@
       "part": "Part",
       "appliedBy": "Applied By",
       "include": "Include",
-      "core": "SiteKeep Community",
+      "core": "CASK",
       "byModule": "SiteKeep {{module}}",
       "requiresModule": "Requires SiteKeep {{module}}",
       "willSkip": "Skipped on this server; the rest of the template is set up.",
@@ -270,7 +270,7 @@
       "admin": "Administrator",
       "isAdmin": "Project Administrator",
       "ownCompany": "Their own company",
-      "noAccount": "No SiteKeep account with this address: not added (invitations are off).",
+      "noAccount": "No CASK account with this address: not added (invitations are off).",
       "groupAddress": "A shared mailbox: not added.",
       "invite": "Invite People Without an Account",
       "inviteLanguage": "Invitation language",
@@ -441,7 +441,7 @@
   "restore": {
     "action": "Restore Project",
     "title": "Restore a Project from an Export",
-    "hint": "Upload a SiteKeep project export (ZIP). It is restored as a new project: files with all versions and codes, folders with states and permissions, members (matched by e-mail; people without an account here are listed, not created), roles, task teams and issues. Every checksum is verified first: a changed or damaged package is refused.",
+    "hint": "Upload a CASK project export (ZIP). It is restored as a new project: files with all versions and codes, folders with states and permissions, members (matched by e-mail; people without an account here are listed, not created), roles, task teams and issues. Every checksum is verified first: a changed or damaged package is refused.",
     "file": "Export package (ZIP)",
     "code": "Project code of the new project",
     "name": "Project name (empty: the name in the package)",

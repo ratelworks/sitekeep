@@ -76,7 +76,7 @@
       "chartUsers": "virtual users",
       "modeQuick": "Quick Check",
       "modeLoad": "Full Load Test",
-      "pageTitle": "SiteKeep Capacity Report",
+      "pageTitle": "CASK Capacity Report",
       "heading": "Capacity Report · {{mode}}",
       "demoTitle": "Sample data.",
       "demoText": "This report was produced by the sample test engine; no load was put on the server and nothing was measured.",
@@ -121,13 +121,13 @@
     "adminOnly": "Only system administrators manage the licence.",
     "fileRequired": "Choose a licence file.",
     "problems": {
-      "format": "This is not a SiteKeep licence file.",
-      "unknown_key": "The licence was signed with a key this version does not know. Update SiteKeep or ask for a new licence.",
+      "format": "This is not a CASK licence file.",
+      "unknown_key": "The licence was signed with a key this version does not know. Update CASK or ask for a new licence.",
       "dev_key_in_production": "This is a development licence; it does not work on a production installation.",
       "signature": "The licence signature does not match: the file was changed or damaged.",
       "payload": "The licence content cannot be read.",
       "other_installation": "This licence belongs to another installation. Send this installation's id when you ask for a licence.",
-      "build_after_support": "This SiteKeep version was released after your support period ended. Go back to an earlier version or renew support."
+      "build_after_support": "This CASK version was released after your support period ended. Go back to an earlier version or renew support."
     },
     "online": {
       "keyRequired": "Enter the activation key.",
@@ -176,8 +176,8 @@
       }
     },
     "mail": {
-      "subject": "[SiteKeep] Security alert: {{title}}",
-      "body": "SiteKeep raised a security alert.\n\n{{title}}\n{{body}}\nTime (UTC): {{time}}\n\nThe details, the person concerned and the client IP address are in Administration → Security Log. This message contains no personal data.\n\nIf this may be a personal data breach: under the GDPR (Art. 33) the supervisory authority must be notified within 72 hours of becoming aware of it, and the KVKK (Art. 12) also requires prompt notification of the Board.\n"
+      "subject": "[CASK] Security alert: {{title}}",
+      "body": "CASK raised a security alert.\n\n{{title}}\n{{body}}\nTime (UTC): {{time}}\n\nThe details, the person concerned and the client IP address are in Administration → Security Log. This message contains no personal data.\n\nIf this may be a personal data breach: under the GDPR (Art. 33) the supervisory authority must be notified within 72 hours of becoming aware of it, and the KVKK (Art. 12) also requires prompt notification of the Board.\n"
     }
   },
   "updates": {
@@ -199,8 +199,8 @@
       "testRateLimited": "Too many test e-mails. Try again in {{seconds}} seconds."
     },
     "test": {
-      "subject": "SiteKeep test e-mail",
-      "body": "This is a test e-mail from SiteKeep, sent through {{host}}.\n\nIf you can read it, the e-mail settings work. No reply is needed."
+      "subject": "CASK test e-mail",
+      "body": "This is a test e-mail from CASK, sent through {{host}}.\n\nIf you can read it, the e-mail settings work. No reply is needed."
     }
   }
 }

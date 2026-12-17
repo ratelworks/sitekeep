@@ -34,6 +34,7 @@ import { documentsApi } from "./api";
 import { useLoad, useProject } from "../../app/context/project";
 import { Dialog } from "../../shared/ui/Dialog";
 import { FolderTree } from "./components/FolderTree";
+import { SiteReview } from "./components/SiteReview";
 import { UploadDialog } from "./components/UploadDialog";
 import { CodeChips } from "./components/cde/CodeChips";
 import { FileDrawer } from "./components/FileDrawer";
@@ -800,6 +801,8 @@ export function DocsPage() {
               </span>
             ))}
           </div>
+          {!search?.trash && <SiteReview key={project.id + folderId} pid={project.id} checked={checked}
+            files={search ? searchResult?.results ?? [] : contents?.files ?? []} />}
           {folder?.state && <span className="badge info">{folder.stateLabel ?? label("folderState", folder.state)}</span>}
           {gated && (
             <span
@@ -931,7 +934,7 @@ export function DocsPage() {
                 >
                   <Icon name="upload" size={16} />
                   {t("common:actions.upload")}
-                  {canPickFolder && <span aria-hidden="true"> ▾</span>}
+                  {canPickFolder && <Icon name="chevronDown" />}
                 </button>
                 {uploadMenu && (
                   <ul className="upload-menu-list card" role="menu" onMouseLeave={() => undefined}>
@@ -983,7 +986,7 @@ export function DocsPage() {
                 </button>
               )}
               <button className="ghost small" onClick={() => setHint(null)} aria-label={t("common:actions.close")}>
-                ✕
+                <Icon name="close" />
               </button>
             </div>
           )}

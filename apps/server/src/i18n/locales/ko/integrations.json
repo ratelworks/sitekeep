@@ -1,0 +1,41 @@
+{
+  "errors": {
+    "apiRequestFailed": "Autodesk API 요청을 완료하지 못했습니다.",
+    "connectionNotFound": "Autodesk 연결을 찾을 수 없습니다.",
+    "reauthorise": "Autodesk 연결을 다시 승인해야 합니다.",
+    "invalidTokenResponse": "Autodesk OAuth가 올바르지 않은 토큰 응답을 보냈습니다.",
+    "oauthRequestFailed": "OAuth 요청에 실패했습니다",
+    "noProjectMember": "Autodesk 동기화에 사용할 프로젝트 구성원이 없습니다.",
+    "notConfigured": "AUTODESK_CLIENT_ID와 AUTODESK_CALLBACK_URL이 설정되지 않았습니다.",
+    "oauthNotConfigured": "Autodesk OAuth가 설정되지 않았습니다.",
+    "callbackMissing": "Autodesk OAuth 콜백 정보가 없습니다.",
+    "oauthStateInvalid": "Autodesk OAuth 세션이 올바르지 않습니다.",
+    "oauthStateExpired": "Autodesk OAuth 세션이 만료되었습니다.",
+    "invalidJobPayload": "Autodesk 동기화 작업 정보가 올바르지 않습니다.",
+    "unavailableModules": "사용할 수 없는 모듈: {{modules}}",
+    "mcpDisabled": "MCP 연결을 시스템 관리자가 껐습니다.",
+    "mcpTokenRequired": "API 키가 필요합니다. Authorization: Bearer <token> (CDE → 내 계정 → API 키).",
+    "mcpPostOnly": "이 MCP 서버는 상태를 저장하지 않으며 POST만 지원합니다.",
+    "hubNotFound": "연결된 Autodesk 프로젝트의 허브를 찾을 수 없습니다. 승인한 계정이 프로젝트에 접근할 수 있는지 확인하세요.",
+    "noStoredContent": "이 Autodesk 판에는 내려받을 내용이 없습니다(예: 클라우드 작업 공유 모델).",
+    "noDownloadUrl": "Autodesk가 내려받기 주소를 보내지 않았습니다.",
+    "downloadFailed": "Autodesk에서 파일을 내려받지 못했습니다(HTTP {{status}})."
+  },
+  "entities": {
+    "connection": "Autodesk 연결"
+  },
+  "files": {
+    "alreadyQueued": "이 파일은 이미 가져오기 대기 중입니다.",
+    "requesterInactive": "가져오기를 시작한 사용자가 더 이상 활성 상태가 아닙니다.",
+    "versionMismatch": "Autodesk 판이 선택한 파일에 속하지 않습니다.",
+    "folderGone": "대상 폴더가 더 이상 없습니다.",
+    "versionComment": "Autodesk Docs: {{path}} (v{{version}})",
+    "browseFailed": "Autodesk Docs를 읽지 못했습니다(HTTP {{status}}): {{detail}}"
+  },
+  "catalog": {
+    "failed": "ACC 프로젝트 목록을 가져오지 못했습니다(HTTP {{status}})."
+  },
+  "records": {
+    "syncing": "기록 동기화가 진행 중입니다. 끝난 뒤 다시 시도하세요."
+  }
+}

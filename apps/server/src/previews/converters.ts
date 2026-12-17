@@ -11,12 +11,13 @@
  */
 import { spawn } from "node:child_process";
 import { existsSync, readdirSync, statSync } from "node:fs";
-import { copyFile, mkdir, mkdtemp, readdir, rm, stat } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { ConverterStatusDto, ConvertersDto } from "@sitekeep/shared";
 import { DEFAULT_LANGUAGE, tFor } from "../i18n/index.js";
+import { caskDxf, caskEngineUrl } from "../cask/engine.js";
 
 /** Converter texts are stored with the preview (its error) and shown later: the installation's language. */
 const t = tFor(DEFAULT_LANGUAGE);
@@ -386,7 +387,12 @@ export class Converters {
    * lines dwg2dxf wrote and, of those, the ones about drawing entities: many of those mean
    * entities it could not read (see cadCheck in service.ts).
    */
-  async dwgToDxf(inputPath: string, outPath: string): Promise<{ errors: number; entityErrors: number; converter: "libredwg" | "acadrust" }> {
+  async dwgToDxf(inputPath: string, outPath: string): Promise<{ errors: number; entityErrors: number; converter: "libredwg" | "acadrust" | "cask" }> {
+    // CASK: 엔진이 있으면 DWG 변환은 CASK(ACadSharp) 하나 — LibreDWG 로 넘어가지 않는다(CASK 규칙)
+    if (caskEngineUrl(this.env)) {
+      await writeFile(outPath, await this.serial(() => caskDxf(inputPath, "drawing.dwg", this.env)));
+      return { errors: 0, entityErrors: 0, converter: "cask" };
+    }
     const choice = this.dwgConverter();
     const ar = choice === "libredwg" ? null : this.acadrust();
     if (choice === "acadrust" && !ar) throw new ConverterUnavailableError(ACADRUST_HINT);

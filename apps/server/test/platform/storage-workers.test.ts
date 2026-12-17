@@ -1,7 +1,7 @@
 /**
  * The server on object storage, end to end (docs/onprem/object-storage.md): uploads, downloads with the
  * same permission checks, ranged media reads, and the workers that need a file on disk — IFC conversion
- * (viewer model), PDF text preview, CAD preview + 2D scene, document comparison — each through a local copy
+ * (viewer model), PDF text preview, CAD preview, document comparison — each through a local copy
  * that is cleaned up afterwards. Runs on an in-memory bucket always, on an S3 server and a GCS emulator when
  * they can be had (Docker or TEST_S3_ENDPOINT; skipped otherwise).
  */
@@ -159,7 +159,7 @@ function serverSuite(name: string, enabled: boolean, makeBackend: () => Promise<
       scratchEmpty();
     });
 
-    it("builds the PDF text preview and the CAD preview + 2D scene through local copies", async () => {
+    it("builds the PDF text preview and the CAD preview through local copies", async () => {
       const { vid: pdfVid } = await upload("Rapor.pdf", await pdf(["Zemin etudu raporu", "Yeralti suyu 4,5 m"]));
       const { vid: dxfVid } = await upload("Plan.dxf", drawing());
       await jobs.drain();
@@ -172,12 +172,6 @@ function serverSuite(name: string, enabled: boolean, makeBackend: () => Promise<
       const ds = (await get(admin, `/projects/${pid}/versions/${dxfVid}/preview`)).json();
       const dxfPrev = ds.previews.find((p: { kind: string }) => p.kind === "dxf");
       expect(dxfPrev, JSON.stringify(ds.previews)).toMatchObject({ status: "ready" });
-      const scene = ds.previews.find((p: { kind: string }) => p.kind === "scene");
-      if (scene) {
-        expect(scene).toMatchObject({ status: "ready" });
-        const s = await get(admin, `/projects/${pid}/versions/${dxfVid}/preview/scene`);
-        expect(s.statusCode).toBe(200);
-      }
       scratchEmpty();
     });
 

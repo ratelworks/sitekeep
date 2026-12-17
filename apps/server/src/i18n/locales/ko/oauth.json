@@ -1,0 +1,34 @@
+{
+  "errors": {
+    "sessionRequired": "이 작업은 브라우저 세션이 필요합니다.",
+    "adminRequired": "이 작업은 시스템 관리자 권한이 필요합니다.",
+    "redirectUriRequired": "리디렉션 주소를 하나 이상 입력해 주세요.",
+    "scopeRequired": "권한을 하나 이상 선택해 주세요.",
+    "invalidClientRequest": "애플리케이션의 요청이 올바르지 않습니다.",
+    "publicClientNoSecret": "공개 클라이언트에는 비밀 키가 없습니다.",
+    "clientIdMissing": "애플리케이션 ID(client_id)가 없습니다.",
+    "clientNotRegistered": "이 애플리케이션은 CASK에 등록되어 있지 않습니다. 시스템 관리자에게 문의해 주세요.",
+    "clientDisabled": "\"{{name}}\" 애플리케이션은 시스템 관리자가 사용 중지했습니다.",
+    "redirectRepeated": "리디렉션 주소가 여러 번 전달되었습니다.",
+    "redirectMismatch": "redirect_uri와 redirect_url이 서로 다른 주소를 가리킵니다.",
+    "redirectMissing": "리디렉션 주소(redirect_uri)가 없습니다.",
+    "redirectNotRegistered": "이 애플리케이션에 등록되지 않은 리디렉션 주소입니다. OAuth 애플리케이션 페이지에 등록한 주소와 정확히 같아야 합니다.",
+    "bearerRequired": "유효한 액세스 토큰(Bearer)이 필요합니다.",
+    "resourceNotFound": "이 OpenCDE 리소스 또는 버전이 없습니다.",
+    "redirectTooLong": "리디렉션 주소가 너무 깁니다.",
+    "redirectInvalid": "\"{{uri}}\"은(는) 올바른 주소가 아닙니다.",
+    "redirectFragment": "\"{{uri}}\": 리디렉션 주소에는 # 조각을 넣을 수 없습니다.",
+    "redirectUserInfo": "\"{{uri}}\": 주소에 사용자 이름이나 비밀번호를 넣을 수 없습니다.",
+    "redirectHttpLoopback": "\"{{uri}}\": http는 로컬 주소(127.0.0.1, localhost)에서만 쓸 수 있습니다. 그 밖의 주소는 https를 써야 합니다.",
+    "redirectScheme": "\"{{uri}}\": https, 로컬 http, 또는 역도메인 형식의 애플리케이션 주소(예: com.company.app:/callback)만 쓸 수 있습니다.",
+    "tooManyAttempts": "실패한 시도가 너무 많습니다. 나중에 다시 시도해 주세요."
+  },
+  "entities": {
+    "connectedApp": "연결된 애플리케이션",
+    "client": "OAuth 애플리케이션"
+  },
+  "errorPage": {
+    "title": "인증 오류 · CASK",
+    "heading": "애플리케이션을 연결하지 못했습니다"
+  }
+}

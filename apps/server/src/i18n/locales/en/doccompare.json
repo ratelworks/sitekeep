@@ -121,7 +121,7 @@
     "pageNotInNew": "Page {{page}} · not in the new version",
     "pageRegions_one": "Page {{page}} · {{count}} changed region",
     "pageRegions_other": "Page {{page}} · {{count}} changed regions",
-    "footer": "SiteKeep · Revision Comparison"
+    "footer": "CASK · Revision Comparison"
   },
   "modelReport": {
     "title": "Model comparison: {{file}} V{{from}} → V{{to}}",

@@ -84,7 +84,7 @@ export function verifyTotp(secret: string, code: string, lastStep: number | null
 }
 
 /** otpauth:// URI for authenticator apps (Google Authenticator, Microsoft Authenticator, 1Password…). */
-export function otpauthUrl(secret: string, account: string, issuer = "SiteKeep"): string {
+export function otpauthUrl(secret: string, account: string, issuer = "CASK"): string {
   const label = `${encodeURIComponent(issuer)}:${encodeURIComponent(account)}`;
   const q = new URLSearchParams({ secret, issuer, algorithm: "SHA1", digits: String(TOTP_DIGITS), period: String(TOTP_PERIOD) });
   return `otpauth://totp/${label}?${q.toString()}`;

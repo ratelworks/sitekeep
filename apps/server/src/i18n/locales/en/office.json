@@ -79,7 +79,7 @@
     "proofKeyMissing": "The discovery has no proof key; signatures cannot be verified.",
     "proofOff": "Signature verification is off.",
     "cdeAddressEmpty": "The CDE address as seen by the editor is empty: the address in the browser is used. Fill it in if the editor reaches the CDE under another name.",
-    "trialFileText": "SiteKeep connection test — office converter.",
+    "trialFileText": "CASK connection test — office converter.",
     "trialOk": "TXT → PDF {{bytes}} bytes, {{ms}} ms.",
     "trialTimeout": "The trial conversion timed out.",
     "allOff": "The editor and the converter are off."

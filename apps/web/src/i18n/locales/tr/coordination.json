@@ -8,7 +8,7 @@
       "storey": "Kat",
       "system": "Sistem"
     },
-    "title": "⚠ Çakışma",
+    "title": "Çakışma",
     "closeView": "Çakışma görünümünü kapat",
     "options": {
       "isolatePair": "Yalnız Bu İki Elemanı Göster"
@@ -40,11 +40,11 @@
   "paramFile": {
     "hint": "Bu modelin eleman bilgilerini değiştirme talepleri (yeni IFC versiyonu)",
     "actions": {
-      "open": "✎ Parametre Değişiklikleri"
+      "open": "Parametre Değişiklikleri"
     },
     "lostHint_one": "Bu versiyonda önceki parametre değişikliklerinin {{count}} değeri yok.",
     "lostHint_other": "Bu versiyonda önceki parametre değişikliklerinin {{count}} değeri yok.",
-    "lost": "⚠ Değerler Kayboldu: {{requests}}"
+    "lost": "Değerler Kayboldu: {{requests}}"
   },
   "setPanel": {
     "closeSet": "Model setini kapat",
@@ -233,7 +233,7 @@
     "viewpoint": "Görünüm",
     "viewpointN": "Görünüm {{n}}",
     "actions": {
-      "openInModel": "🧊 Modelde Görünümü Aç",
+      "openInModel": "Modelde Görünümü Aç",
       "delete": "Sorunu Sil"
     },
     "importedFrom": "BCF {{version}} dosyasından içe aktarıldı",
@@ -323,7 +323,7 @@
     "needSet": "Önce bir model seti oluşturun",
     "actions": {
       "new": "+ Yeni Çakışma Testi",
-      "run": "▶ Çalıştır"
+      "run": "Çalıştır"
     },
     "columns": {
       "test": "Test",
@@ -380,7 +380,7 @@
       "fail": "Kaldı",
       "skipped": "Atlandı"
     },
-    "back": "← Bilgi Gereksinimi Kontrolleri",
+    "back": "Bilgi Gereksinimi Kontrolleri",
     "specCount": "{{n}} spesifikasyon",
     "elementsChecked": "{{n}} nesne incelendi",
     "truncated": "Liste ilk {{n}} elemanla sınırlandı; sayılar tüm elemanları kapsar."
@@ -405,13 +405,13 @@
     "noModels": "Görüntülenebilir IFC dosyası yok. Dokümanlar'dan IFC yükleyin.",
     "issues": "Sorunlar",
     "actions": {
-      "models": "☰ Modeller",
-      "modelsCount": "☰ Modeller ({{n}})",
+      "models": "Modeller",
+      "modelsCount": "Modeller ({{n}})",
       "fit": "⤢ Sığdır",
-      "pinIssue": "📍 Noktadan Sorun",
+      "pinIssue": "Noktadan Sorun",
       "viewIssue": "+ Görünümden Sorun",
-      "fourD": "🗓 Takvim",
-      "ask": "✦ Modele Sor"
+      "fourD": "Takvim",
+      "ask": "Modele Sor"
     },
     "fourDHint": "İş programına göre renklendir (4D)",
     "askHint": "Modele soru sorun: liste, sayı, m², rapor",
@@ -456,7 +456,7 @@
     "rootCause": "Kök neden",
     "photos": "Fotoğraflar",
     "photo": "Fotoğraf",
-    "addPhoto": "📷 Fotoğraf ekle",
+    "addPhoto": "Fotoğraf ekle",
     "removePhoto": "Fotoğrafı kaldır",
     "photoFailed": "Fotoğraf okunamadı."
   },
@@ -540,9 +540,9 @@
   },
   "viewerSaved": {
     "panels": {
-      "tree": "🌳 Model Ağacı",
-      "search": "🔍 Ara",
-      "views": "★ Görünümler"
+      "tree": "Model Ağacı",
+      "search": "Ara",
+      "views": "Görünümler"
     },
     "openFailed": "Kayıtlı görünüm açılamadı: {{error}}",
     "share": {
@@ -565,7 +565,7 @@
     }
   },
   "split": {
-    "toggle": "◧ 2B/3B",
+    "toggle": "2B/3B",
     "label": "2B çizim",
     "pick": "Yan yana açılacak çizim",
     "choose": "Çizim seçin…",
@@ -576,7 +576,7 @@
     "frameTitle": "{{name}} çizimi"
   },
   "clashList": {
-    "toggle": "☰ Çakışma Listesi",
+    "toggle": "Çakışma Listesi",
     "title": "Çakışmalar",
     "close": "Çakışma listesini kapat",
     "showClosed": "Çözülenleri de Göster",

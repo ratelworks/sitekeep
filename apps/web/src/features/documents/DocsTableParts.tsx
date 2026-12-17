@@ -1,3 +1,4 @@
+import { FileTypeIcon } from "../../shared/ui/Icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SecurityClassBadge } from "./components/SecurityClass";
 import { useTranslation } from "react-i18next";
@@ -303,19 +304,7 @@ export function DerivativeBadge({ file, projectId, showOpen = true }: { file: Fi
   return <span className="badge warn">{t("derivative.status.processing")}</span>;
 }
 
-export function iconFor(ext: string): string {
-  // IFC and the formats a module converts to it (Connect: .rvt) open in the model viewer.
-  if (ext === "ifc" || viewerFor(`x.${ext}`).kind === "ifc") return "🧊";
-  if (ext === "pdf") return "📕";
-  if (["dwg", "dxf"].includes(ext)) return "📐";
-  if (["rvt", "nwd", "nwc"].includes(ext)) return "🏗";
-  if (["png", "jpg", "jpeg"].includes(ext)) return "🖼";
-  const kind = viewerFor(`x.${ext}`).kind;
-  if (kind === "sheet") return "📊";
-  if (kind === "document") return "📝";
-  if (kind === "slides") return "📽";
-  if (kind === "image") return "🖼";
-  if (kind === "video" || kind === "audio") return "🎞";
-  if (kind === "email") return "✉";
-  return "📄";
+/** CASK: 파일 종류는 그림 대신 확장자 꼬리표(가이드 U-31·U-32 — 이모지 금지). */
+export function iconFor(ext: string): ReactNode {
+  return <FileTypeIcon ext={ext} />;
 }

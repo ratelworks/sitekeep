@@ -44,7 +44,7 @@
     }
   },
   "readme": {
-    "title": "SiteKeep kapanış arşivi",
+    "title": "CASK kapanış arşivi",
     "project": "Proje: {{code}} {{name}}",
     "created": "Oluşturulma: {{at}} (UTC), {{user}}",
     "scope": "Yayınlanan ve Arşivlenen bilgiler",
@@ -66,7 +66,7 @@
     "chainBroken": "{{id}} numaralı kayıtta BOZUK ({{reason}})",
     "head": "Son denetim kaydı: {{id}}, {{at}}, özet {{hash}}",
     "noHead": "Denetim kaydında henüz zincirli kayıt yok.",
-    "recordHead": "Bu özet değerini SiteKeep dışında saklayın: bu kayda kadar herhangi bir denetim kaydının sonradan değiştirilmesi, silinmesi ya da araya eklenmesi zincir kontrolünü bozar.",
+    "recordHead": "Bu özet değerini CASK dışında saklayın: bu kayda kadar herhangi bir denetim kaydının sonradan değiştirilmesi, silinmesi ya da araya eklenmesi zincir kontrolünü bozar.",
     "check": "Paketi kontrol etmek için: sha256sum -c SHA256SUMS (Linux; macOS: shasum -a 256 -c SHA256SUMS). Manifestteki bütünlük sütunu, her dosyanın yüklendiğinde saklanan SHA-256 değeriyle eşleşip eşleşmediğini gösterir.",
     "problems_one": "{{count}} dosya saklandığı haliyle arşivlenemedi:",
     "problems_other": "{{count}} dosya saklandığı haliyle arşivlenemedi:",

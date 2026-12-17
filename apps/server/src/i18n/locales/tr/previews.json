@@ -19,7 +19,7 @@
     "dwg2dxfHint": "Sunucuda LibreDWG (dwg2dxf) bulunamadı. Yönetici: LibreDWG kurun ya da CDE_DWG2DXF_PATH ile yolu verin (docs/features/VIEWERS.md).",
     "timeout": "Dönüşüm zaman aşımına uğradı.",
     "libreofficeFailed": "LibreOffice PDF üretemedi (kod {{code}}). {{detail}}",
-    "acadrustHint": "Sunucuda sitekeep-dwg (acadrust) bulunamadı ama CDE_DWG_CONVERTER=acadrust onu istiyor. Yönetici: SiteKeep imajını kullanın (içinde var), CDE_ACADRUST_PATH ile yolu verin ya da CDE_DWG_CONVERTER=libredwg yapın (docs/features/VIEWERS.md).",
+    "acadrustHint": "Sunucuda sitekeep-dwg (acadrust) bulunamadı ama CDE_DWG_CONVERTER=acadrust onu istiyor. Yönetici: CASK imajını kullanın (içinde var), CDE_ACADRUST_PATH ile yolu verin ya da CDE_DWG_CONVERTER=libredwg yapın (docs/features/VIEWERS.md).",
     "dwgFailed": "DWG dönüştürülemedi (kod {{code}}). {{detail}}"
   },
   "jobs": {

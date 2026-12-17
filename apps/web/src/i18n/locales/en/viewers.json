@@ -212,209 +212,6 @@
       "fourD": "Calendar"
     }
   },
-  "cad": {
-    "messages": {
-      "loading": "Loading drawing…",
-      "missingGlyphs": "Some characters are missing from the font and may show as boxes."
-    },
-    "errors": {
-      "webgl": "WebGL could not be started: {{message}}",
-      "openFailed": "The drawing could not be opened: {{message}}",
-      "sceneUnknown": "Scene file not recognised.",
-      "sceneFormat": "Scene format not supported ({{version}}).",
-      "sceneDownload": "The scene could not be downloaded (HTTP {{status}})."
-    },
-    "phases": {
-      "font": "Font",
-      "fetch": "Downloading",
-      "parse": "Reading",
-      "prepare": "Preparing"
-    },
-    "progress": "{{phase}}…",
-    "progressPercent": "{{phase}} {{percent}}…",
-    "notices": {
-      "civil3dPartial": "Civil 3D objects (alignments, corridors, surfaces) cannot be shown; only AutoCAD objects are visible.",
-      "converterPartial_one": "The converter could not read some drawn objects in this drawing ({{count}} error); the drawing may look incomplete.",
-      "converterPartial_other": "The converter could not read some drawn objects in this drawing ({{count}} errors); the drawing may look incomplete."
-    },
-    "toolbar": {
-      "fitHint": "Show the main body of the drawing",
-      "fitAllHint": "The whole drawing, far-away objects included",
-      "snapHint": "Snap to endpoints, midpoints, centres and onto lines",
-      "backgroundHint": "Background",
-      "space": "View",
-      "model": "Model",
-      "spaceHint": "Model space or a sheet layout (title block, notes and tables; the model through its viewports)",
-      "modelOnlyHint": "Hide paper space (layout) objects",
-      "actions": {
-        "fitAll": "Show All",
-        "snap": "Snap",
-        "lightBackground": "Light Background",
-        "darkBackground": "Dark Background",
-        "modelSpaceOnly": "Model Space Only",
-        "layers": "Layers ({{count}})",
-        "markups": "Markups ({{count}})"
-      }
-    },
-    "layers": {
-      "placeholder": "Search layers",
-      "actions": {
-        "allOn": "Turn All On",
-        "allOff": "Turn All Off",
-        "showFrozen": "Show Frozen and Off Layers ({{count}})"
-      },
-      "empty": "No layers.",
-      "noMatch": "No matching layers.",
-      "frozenHint": "Layers frozen or turned off in the drawing are hidden when it opens, as in AutoCAD.",
-      "state": {
-        "frozen": "Frozen",
-        "off": "Off",
-        "locked": "Locked"
-      }
-    },
-    "tools": {
-      "length": "Length",
-      "chain": "Chain Length",
-      "area": "Area",
-      "angle": "Angle",
-      "coord": "Coordinate",
-      "info": "Info"
-    },
-    "hints": {
-      "lengthFirst": "Click the first point.",
-      "lengthSecond": "Click the second point.",
-      "chainStart": "Click the start point.",
-      "chainNext": "Click the next point.",
-      "chainNextOrFinish": "Click the next point; double-click or press Enter to finish.",
-      "areaCorners": "Click the corners of the area in turn.",
-      "areaNextOrClose": "Click the next corner; double-click or press Enter to close.",
-      "angleFirstArm": "Click the end of the first arm.",
-      "angleVertex": "Click the vertex.",
-      "angleSecondArm": "Click the end of the second arm.",
-      "coord": "Click the point.",
-      "info": "Click a line: its layer and type are shown."
-    },
-    "snapKinds": {
-      "end": "Endpoint",
-      "mid": "Midpoint",
-      "center": "Centre",
-      "near": "Nearest"
-    },
-    "shapes": {
-      "line": "Line",
-      "polyline": "Polyline",
-      "arc": "Arc",
-      "circle": "Circle",
-      "point": "Point"
-    },
-    "units": {
-      "unknown": "Unknown",
-      "unitShort": "unit",
-      "names": {
-        "unitless": "Unitless",
-        "inch": "Inch",
-        "foot": "Foot",
-        "mile": "Mile",
-        "millimetre": "Millimetre",
-        "centimetre": "Centimetre",
-        "metre": "Metre",
-        "kilometre": "Kilometre",
-        "microinch": "Microinch",
-        "mil": "Mil",
-        "yard": "Yard",
-        "angstrom": "Angstrom",
-        "nanometre": "Nanometre",
-        "micron": "Micron",
-        "decimetre": "Decimetre",
-        "decametre": "Decametre",
-        "hectometre": "Hectometre",
-        "gigametre": "Gigametre",
-        "astronomicalUnit": "Astronomical Unit",
-        "lightYear": "Light Year",
-        "parsec": "Parsec",
-        "usSurveyFoot": "US Survey Foot",
-        "usSurveyInch": "US Survey Inch",
-        "usSurveyYard": "US Survey Yard",
-        "usSurveyMile": "US Survey Mile"
-      }
-    },
-    "measure": {
-      "title": "Measurements",
-      "segments_one": "{{count}} Segment",
-      "segments_other": "{{count}} Segments",
-      "perimeter": "Perimeter {{length}}",
-      "unitManual": "{{unit}} (chosen by hand)",
-      "unitAssumed": "{{unit}} (m assumed)",
-      "clipboardHeading": "Measurements — {{file}} (Drawing Unit: {{unitNote}}; shown in: {{unit}})",
-      "unitSummary": "Drawing Unit: {{unit}}",
-      "infoHit": "Layer: <b>{{layer}}</b> · Type: {{shape}}",
-      "deleteLabel": "Delete measurement {{n}}",
-      "empty": "No measurements yet.",
-      "fields": {
-        "drawingUnit": "Drawing Unit",
-        "displayUnit": "Display Unit"
-      },
-      "options": {
-        "fromFile": "From File ({{unit}})"
-      },
-      "messages": {
-        "copied": "Copied to the clipboard.",
-        "preparingSnap": "Preparing snapping…",
-        "noLineNearby": "No line found nearby."
-      },
-      "errors": {
-        "copyFailed": "Could not copy; the browser did not allow it."
-      },
-      "actions": {
-        "finish": "Finish",
-        "undo": "Undo",
-        "copy": "Copy to Clipboard",
-        "clearAll": "Clear Measurements"
-      },
-      "takeoff": {
-        "add": "Add To Take-off",
-        "addLabel": "Add measurement {{n}} to the take-off",
-        "saved": "In take-off",
-        "open": "Open 2D Take-off"
-      }
-    },
-    "gate": {
-      "phases": {
-        "parse": "Reading the drawing",
-        "build": "Building the scene",
-        "compress": "Packing"
-      },
-      "civil3d": {
-        "title": "Civil 3D Drawing",
-        "description": "This drawing contains Civil 3D objects (alignments, corridors, surfaces). The open-source converter cannot read these objects. Save it in Civil 3D with 'Export to AutoCAD' (EXPORTTOAUTOCAD) and upload it again; for a 3D model, export it as IFC 4.3."
-      },
-      "empty": {
-        "title": "Drawing Could Not Be Read",
-        "description": "No objects to show were found in the drawing. The converter may not have been able to read this file. Save it in AutoCAD as DXF or a current DWG and upload it again."
-      },
-      "tooBig": "This drawing is too large to open on a phone ({{size}} DXF). The quick view (2D scene) opens here once it is ready; you can open it on a computer.",
-      "preparingLarge": "Large drawing ({{size}} DXF): the server is preparing the quick view (2D scene) once; it opens here when it is ready.",
-      "openRawDxfHint": "Read in the browser; takes long for large drawings",
-      "actions": {
-        "openRawDxf": "Open Raw DXF"
-      },
-      "errors": {
-        "sceneFailed": "The quick view could not be prepared.",
-        "sceneFailedWith": "The quick view could not be prepared: {{error}}",
-        "sceneUnavailable": "The quick view cannot be prepared on this server."
-      },
-      "messages": {
-        "preparing": "Preparing…",
-        "preparingQueued": "Preparing (queued)…",
-        "preparingPhase": "Preparing: {{phase}}…"
-      },
-      "fields": {
-        "objects": "Objects",
-        "civil3dClasses": "Civil 3D Classes",
-        "converterErrors": "Converter Errors"
-      }
-    }
-  },
   "pdf": {
     "thumbnails": "Pages",
     "page": "Page {{page}}",
@@ -429,5 +226,81 @@
       "next": "Next match",
       "close": "Close search"
     }
+  },
+  "cask": {
+    "sheetbar": "Sheets",
+    "prev": "Previous sheet",
+    "next": "Next sheet",
+    "pick": "Choose a sheet",
+    "position": "{{n}} of {{total}}",
+    "whole": "Fit drawing",
+    "parts": {
+      "view": "View · {{name}}",
+      "combination": "{{name}} + {{n}}",
+      "choose": "Visible information",
+      "hint": "Choose what to show together. Counts cover the file and exclude items inside blocks.",
+      "nested": "In blocks",
+      "needOne": "Choose at least one category.",
+      "apply": "Apply",
+      "close": "Close",
+      "original": "Full original",
+      "restore": "Restore selection",
+      "failed": "Could not open the selection. Open the full original to check the drawing.",
+      "texts": "Drawing text",
+      "current": "This sheet",
+      "outside": "Outside sheets",
+      "file": "Entire file",
+      "search": "Find text",
+      "all": "All categories",
+      "found": "{{n}} results · Select a text to locate it in the drawing.",
+      "empty": "No text to show.",
+      "more": "Show more",
+      "body": "Drawing body",
+      "presentation": "Presentation",
+      "dimensions": "Dimensions",
+      "identity": "Sheet identity",
+      "design": "Design information",
+      "instructions": "Site instructions",
+      "law": "Laws",
+      "management": "Management",
+      "unresolved": "Unclassified",
+      "openOriginal": "Show original",
+      "lawHint": "Legal references reproduce the drawing text. Check whether they still apply."
+    },
+    "loading": "Opening the drawing",
+    "failed": "The drawing could not be opened. Try again or download the file.",
+    "changes": "Changes",
+    "changesCount": "{{n}} since V{{base}}",
+    "changesHere": "{{n}} on this sheet",
+    "changesNone": "No changes on this sheet since V{{base}}",
+    "newSheet": "New sheet (not in V{{base}})",
+    "status": {
+      "added": "Added",
+      "removed": "Removed",
+      "changed": "Changed",
+      "moved": "Moved",
+      "other": "hatch/curve changed"
+    },
+    "changesNotComparable": "Drawing units differ from V{{base}}, so changes can't be compared",
+    "legend": "Color legend",
+    "prevChange": "Previous change",
+    "nextChange": "Next change",
+    "cloud": "Review group",
+    "clusterAt": "{{n}} of {{total}}",
+    "changedMark": "changed",
+    "renumbered": "Renumbered {{from}} → {{to}}",
+    "previousUnreadable": "V{{base}} could not be read (file truncated or damaged), so it was not compared",
+    "scaleDiffers": "This sheet's scale differs from V{{base}}, so it was not compared",
+    "redrawn": "Almost every line differs from V{{base}}, so this sheet is treated as redrawn and not marked line by line",
+    "changesSheets": "{{n}} sheets changed since V{{base}}",
+    "fileSummary": "Whole version: {{parts}}",
+    "sumNew": "{{n}} new",
+    "sumRemoved": "{{n}} removed",
+    "sumRedrawn": "{{n}} redrawn",
+    "sumRenumbered": "{{n}} renumbered",
+    "sumScale": "{{n}} scale differs",
+    "shapesSkipped": "Too many lines — only text and blocks were compared on this sheet (line changes not checked)",
+    "uncheckedCount": "{{n}} sheets not line-checked",
+    "unitsUnknown": "drawing units not set (check lengths and quantities)"
   }
 }

@@ -8,6 +8,8 @@ describe("version and source link (About page, AGPL-3.0 §13)", () => {
     expect(sourceInfo("1.0.0")).toEqual({ version: "1.0.0", sourceUrl: `${SOURCE_REPOSITORY_URL}/tree/v1.0.0` });
     expect(sourceInfo("v1.0.0-rc2")).toEqual({ version: "1.0.0-rc2", sourceUrl: `${SOURCE_REPOSITORY_URL}/tree/v1.0.0-rc2` });
     expect(sourceInfo(undefined)).toEqual({ version: null, sourceUrl: SOURCE_REPOSITORY_URL });
+    expect(sourceInfo(undefined, "https://example.test/fork/tree/abc1234")).toEqual({ version: null, sourceUrl: "https://example.test/fork/tree/abc1234" });
+    expect(sourceInfo("1.0.0", "not a url")).toEqual({ version: "1.0.0", sourceUrl: `${SOURCE_REPOSITORY_URL}/tree/v1.0.0` });
     expect(sourceInfo("  ")).toEqual({ version: null, sourceUrl: SOURCE_REPOSITORY_URL });
     // Development builds (git describe, a commit, a date) keep their label but link to the main page.
     expect(sourceInfo("v1.0.0-3-gabc1234-dirty")).toEqual({ version: "1.0.0-3-gabc1234-dirty", sourceUrl: SOURCE_REPOSITORY_URL });

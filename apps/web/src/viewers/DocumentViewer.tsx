@@ -36,7 +36,7 @@ export default function DocumentViewer(props: ViewerProps) {
         download={
           info.canDownload && (
             <a className="btn" href={documentsApi.downloadUrl(projectId, info.versionId)}>
-              ⬇ {t("actions.download")}
+              {t("actions.download")}
             </a>
           )
         }
@@ -243,7 +243,7 @@ function DocError({ message, info, projectId }: { message: string; info: ViewerP
         <p className="muted small">{t("document.failed.description")}</p>
         {info.canDownload && (
           <a className="btn" href={documentsApi.downloadUrl(projectId, info.versionId)}>
-            ⬇ {t("common:actions.download")}
+            {t("common:actions.download")}
           </a>
         )}
       </div>

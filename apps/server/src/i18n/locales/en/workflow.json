@@ -167,8 +167,8 @@
     "subject": "[{{code}}] {{title}}",
     "project": "Project: {{code}}",
     "due": "Due date: {{date}}",
-    "open": "Open it in SiteKeep: {{url}}",
-    "footer": "You get this e-mail because of your SiteKeep notification settings. You can turn it off per type under Account > E-mail notifications."
+    "open": "Open it in CASK: {{url}}",
+    "footer": "You get this e-mail because of your CASK notification settings. You can turn it off per type under Account > E-mail notifications."
   },
   "delegation": {
     "notificationTitle": "As delegate (on behalf of {{name}}): {{title}}",

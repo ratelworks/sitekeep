@@ -65,7 +65,7 @@ export function QuickAccess({ projectId, onOpen }: { projectId: string; onOpen(f
               }
             }}
           >
-            <span className="tree-toggle">{open === l.id ? "▾" : "▸"}</span>
+            <span className="tree-toggle"><Icon name={open === l.id ? "chevronDown" : "chevronRight"} /></span>
             <span className="row-icon">
               <Icon name={l.icon} />
             </span>

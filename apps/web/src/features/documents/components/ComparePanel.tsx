@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { modelFieldLabel, type CompareGroupDto, type CompareSummaryDto, type VersionCompareDto } from "@sitekeep/shared";
@@ -44,7 +45,7 @@ export function ComparePanel({
         <h3 style={{ margin: 0 }}>{t("modelCompare.heading")}</h3>
         <div className="spacer" />
         <button className="ghost small" onClick={onClose} title={t("modelCompare.close")}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       {result && (
@@ -114,7 +115,7 @@ export function ComparePanel({
             <div key={k} style={{ marginTop: 8 }}>
               <button className="ghost small" style={{ paddingLeft: 0 }} onClick={() => setOpen(open === k ? null : k)}>
                 <span className="cmp-legend" style={{ background: COMPARE_COLORS[k] }} />
-                {open === k ? "▾" : "▸"} {t(`modelCompare.kinds.${k}`)} ({result[k].length})
+                <Icon name={open === k ? "chevronDown" : "chevronRight"} /> {t(`modelCompare.kinds.${k}`)} ({result[k].length})
               </button>
               {open === k && (
                 <div className="cmp-list">

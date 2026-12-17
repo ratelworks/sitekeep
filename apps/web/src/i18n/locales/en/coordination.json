@@ -8,7 +8,7 @@
       "storey": "Storey",
       "system": "System"
     },
-    "title": "⚠ Clash",
+    "title": "Clash",
     "closeView": "Close clash view",
     "options": {
       "isolatePair": "Show Only These Two Elements"
@@ -40,11 +40,11 @@
   "paramFile": {
     "hint": "Requests to change this model's element data (new IFC version)",
     "actions": {
-      "open": "✎ Parameter Changes"
+      "open": "Parameter Changes"
     },
     "lostHint_one": "This version lacks {{count}} value from earlier parameter changes.",
     "lostHint_other": "This version lacks {{count}} values from earlier parameter changes.",
-    "lost": "⚠ Values Lost: {{requests}}"
+    "lost": "Values Lost: {{requests}}"
   },
   "setPanel": {
     "closeSet": "Close model set",
@@ -233,7 +233,7 @@
     "viewpoint": "Viewpoint",
     "viewpointN": "Viewpoint {{n}}",
     "actions": {
-      "openInModel": "🧊 Open Viewpoint in Model",
+      "openInModel": "Open Viewpoint in Model",
       "delete": "Delete Issue"
     },
     "importedFrom": "Imported from a BCF {{version}} file",
@@ -323,7 +323,7 @@
     "needSet": "Create a model set first",
     "actions": {
       "new": "+ New Clash Test",
-      "run": "▶ Run"
+      "run": "Run"
     },
     "columns": {
       "test": "Test",
@@ -380,7 +380,7 @@
       "fail": "Failed",
       "skipped": "Skipped"
     },
-    "back": "← Information Requirement Checks",
+    "back": "Information Requirement Checks",
     "specCount": "{{n}} specifications",
     "elementsChecked": "{{n}} objects checked",
     "truncated": "The list is limited to the first {{n}} elements; the counts cover all elements."
@@ -405,13 +405,13 @@
     "noModels": "No viewable IFC files. Upload IFC files in Documents.",
     "issues": "Issues",
     "actions": {
-      "models": "☰ Models",
-      "modelsCount": "☰ Models ({{n}})",
+      "models": "Models",
+      "modelsCount": "Models ({{n}})",
       "fit": "⤢ Fit",
-      "pinIssue": "📍 Issue from Pin",
+      "pinIssue": "Issue from Pin",
       "viewIssue": "+ Issue from Viewpoint",
-      "fourD": "🗓 Schedule",
-      "ask": "✦ Ask the Model"
+      "fourD": "Schedule",
+      "ask": "Ask the Model"
     },
     "fourDHint": "Colour by schedule (4D)",
     "askHint": "Ask the model: lists, counts, m², reports",
@@ -456,7 +456,7 @@
     "rootCause": "Root cause",
     "photos": "Photos",
     "photo": "Photo",
-    "addPhoto": "📷 Add photo",
+    "addPhoto": "Add photo",
     "removePhoto": "Remove photo",
     "photoFailed": "The photo could not be read."
   },
@@ -540,9 +540,9 @@
   },
   "viewerSaved": {
     "panels": {
-      "tree": "🌳 Model Tree",
-      "search": "🔍 Search",
-      "views": "★ Views"
+      "tree": "Model Tree",
+      "search": "Search",
+      "views": "Views"
     },
     "openFailed": "The saved view could not be opened: {{error}}",
     "share": {
@@ -565,7 +565,7 @@
     }
   },
   "split": {
-    "toggle": "◧ 2D/3D",
+    "toggle": "2D/3D",
     "label": "2D drawing",
     "pick": "Drawing to open side by side",
     "choose": "Choose a drawing…",
@@ -576,7 +576,7 @@
     "frameTitle": "Drawing {{name}}"
   },
   "clashList": {
-    "toggle": "☰ Clash List",
+    "toggle": "Clash List",
     "title": "Clashes",
     "close": "Close the clash list",
     "showClosed": "Show Resolved Too",

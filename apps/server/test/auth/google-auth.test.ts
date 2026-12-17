@@ -53,6 +53,25 @@ describe("Google OAuth login", () => {
     rmSync(dataDir, { recursive: true, force: true });
   });
 
+  it("closes e-mail and password sign-in when CDE_PASSWORD_LOGIN=off (Google-only deployment)", async () => {
+    vi.stubEnv("CDE_PASSWORD_LOGIN", "off");
+    try {
+      const methods = await app.inject({ method: "GET", url: "/api/v1/auth/methods" });
+      expect(methods.json()).toMatchObject({ password: false, google: true });
+      const login = await app.inject({
+        method: "POST",
+        url: "/api/v1/auth/login",
+        payload: { email: "admin@7d.test", password: "Sifre-1234567" },
+      });
+      expect(login.statusCode).toBe(403);
+      expect(login.cookies.find((c) => c.name === "cde_session")).toBeUndefined();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    const open = await app.inject({ method: "POST", url: "/api/v1/auth/login", payload: { email: "admin@7d.test", password: "Sifre-1234567" } });
+    expect(open.statusCode).toBe(200);
+  });
+
   it("rejects a callback whose state does not match the signed-in browser", async () => {
     const start = await app.inject({ method: "GET", url: "/api/v1/auth/google" });
     const stateCookie = start.cookies.find((cookie) => cookie.name === "cde_google_state");

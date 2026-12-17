@@ -1,4 +1,15 @@
 {
+  "bim": {
+    "title": "3B BIM oluştur",
+    "close": "Kapat",
+    "choose": "Aynı şantiyenin mimari ve statik çizimlerini seçin. Son sürümler kullanılır.",
+    "empty": "DWG veya DXF dosyaları olan bir klasör açın veya çizim yükleyin.",
+    "start": "Oluştur ({{count}})",
+    "pending": "Çizimler karşılaştırılıyor ve model oluşturuluyor. Pencereyi açık tutun.",
+    "busy": "Başka bir model hazırlanıyor. Biraz sonra tekrar deneyin.",
+    "denied": "Seçili çizimleri görüntüleme ve indirme izni gerekiyor.",
+    "failed": "Aynı şantiyeden en fazla 100 dosya ve toplam 200 MB seçin."
+  },
   "newFolder": {
     "title": "Yeni Klasör",
     "fields": {
@@ -28,7 +39,7 @@
       "goToPage": "Sayfaya git",
       "pageShort": "s.{{page}}",
       "createIssue": "Bu maddeden sorun oluştur",
-      "heading": "✨ Değişiklik Özeti",
+      "heading": "Değişiklik Özeti",
       "rewriteHint": "Özeti yapay zekâ ile yeniden yazar",
       "actions": {
         "rewrite": "Yeniden Yaz"
@@ -114,7 +125,7 @@
       "zoomIn": "Yakınlaştır",
       "actions": {
         "fit": "⤢ Sığdır",
-        "regions": "▢ Bölgeler"
+        "regions": "Bölgeler"
       },
       "regionsHint": "Değişen bölge çerçeveleri",
       "alignHint": "Eski sayfayı kaydırarak hizala (1 pt)",
@@ -134,16 +145,16 @@
   },
   "drawer": {
     "actions": {
-      "download": "⬇ İndir (V{{version}})",
-      "open": "👁 Aç",
-      "compareRevision": "⇄ Önceki Revizyonla Karşılaştır",
-      "openInModel": "🧊 Modelde Aç",
-      "compareVersion": "⇄ Önceki Versiyonla Karşılaştır",
-      "access": "↗ Paylaşım ve Erişim",
-      "move": "↪ Taşı",
-      "rename": "✎ Yeniden Adlandır",
-      "delete": "🗑 Sil",
-      "copy": "▣ Kopyala",
+      "download": "İndir (V{{version}})",
+      "open": "Aç",
+      "compareRevision": "Önceki Revizyonla Karşılaştır",
+      "openInModel": "Modelde Aç",
+      "compareVersion": "Önceki Versiyonla Karşılaştır",
+      "access": "Paylaşım ve Erişim",
+      "move": "Taşı",
+      "rename": "Yeniden Adlandır",
+      "delete": "Sil",
+      "copy": "Kopyala",
       "saveAttributes": "Öznitelikleri Kaydet"
     },
     "compareRevisionHint": "Güncel versiyonu bir öncekiyle karşılaştırır: görsel fark, metin farkı, yapay zekâ özeti",
@@ -159,12 +170,12 @@
       "approximated_other": "{{count}} eleman yaklaşık şekille",
       "experimental": "bu sürüm için dönüşüm deneysel",
       "incomplete": "dosyanın bir kısmı çok büyük olduğu için okunamadı, model eksik olabilir",
-      "download": "⬇ IFC İndir",
+      "download": "IFC İndir",
       "downloadHint": "Bu sürümün dönüştürüldüğü IFC",
-      "convertAgain": "↻ Yeniden Dönüştür",
+      "convertAgain": "Yeniden Dönüştür",
       "convertAgainHint": "Bu sürümü kurulu dönüştürücüyle yeniden dönüştürür; bu sırada mevcut model açık kalır",
       "convertAgainQueued": "Dönüştürme sıraya alındı.",
-      "retryFailed": "↻ Dönüşmeyen Tüm Modelleri Yeniden Dene",
+      "retryFailed": "Dönüşmeyen Tüm Modelleri Yeniden Dene",
       "retryFailedConfirm": "Bu projede dönüştürülemeyen tüm modeller yeniden dönüştürülsün mü?",
       "retryFailedQueued_one": "{{count}} sürüm sıraya alındı.",
       "retryFailedQueued_other": "{{count}} sürüm sıraya alındı."
@@ -398,7 +409,7 @@
     "actions": {
       "openInViewer": "Görüntüleyicide Aç",
       "openReview": "İncelemeyi Aç",
-      "saveMarkups": "☁ İşaretleme Olarak Kaydet",
+      "saveMarkups": "İşaretleme Olarak Kaydet",
       "addToReview": "Özeti İncelemeye Ekle"
     },
     "issueTitle": "Revizyon farkı: sayfa {{page}}, {{kind}} bölge",
@@ -440,16 +451,16 @@
     "deleteConfirm": "İşaretleme silinsin mi?",
     "details": "Ayrıntılar",
     "actions": {
-      "download": "⬇ İndir",
+      "download": "İndir",
       "publish": "Yayınla",
-      "createIssue": "⚑ Sorun Oluştur",
+      "createIssue": "Sorun Oluştur",
       "publishDrafts": "Taslakları Yayınla ({{count}})",
       "issueOnVersion": "+ Versiyona Sorun",
-      "details": "☰ Ayrıntılar",
+      "details": "Ayrıntılar",
       "fitWidth": "⤢ Genişliğe Sığdır",
       "takeoff": "2B Metraj",
       "askRfi": "Bilgi talebi aç",
-      "finish": "✓ Bitir"
+      "finish": "Bitir"
     },
     "compareHint": "Bir önceki versiyonla karşılaştırır: görsel fark, metin farkı, yapay zekâ özeti",
     "oldVersion": "Bu eski bir versiyon (V{{version}}). Güncel versiyon V{{current}}.",
@@ -537,7 +548,7 @@
       "aiThinking": "Yapay Zekâ Düşünüyor…"
     },
     "actions": {
-      "refineWithAi": "✨ Yapay Zekâ ile Netleştir ({{count}})",
+      "refineWithAi": "Yapay Zekâ ile Netleştir ({{count}})",
       "applyAll": "Tümüne Uygula",
       "upload_one": "{{count}} Dosyayı Yükle",
       "upload_other": "{{count}} Dosyayı Yükle"
@@ -919,10 +930,10 @@
       "reread": "Yeniden Oku",
       "revisionTable": "Revizyon Tablosu ({{count}})",
       "rename": "Adı Öneriye Göre Değiştir",
-      "refineWithAi": "✨ Yapay Zekâ ile Netleştir",
+      "refineWithAi": "Yapay Zekâ ile Netleştir",
       "fillAttributes": "Öznitelikleri Doldur",
-      "specAnalysis": "📋 Şartname Analizi",
-      "buildRegister": "📋 Şartnameden Teknik Onay Listesi Çıkar",
+      "specAnalysis": "Şartname Analizi",
+      "buildRegister": "Şartnameden Teknik Onay Listesi Çıkar",
       "analyseSpec": "Şartname Olarak Analiz Et"
     },
     "reading": "Antet okunuyor…",
@@ -946,7 +957,7 @@
     }
   },
   "modelCompare": {
-    "heading": "⇄ Karşılaştırma",
+    "heading": "Karşılaştırma",
     "close": "Karşılaştırmayı kapat",
     "kinds": {
       "added": "Eklenen",
@@ -1091,8 +1102,8 @@
       "clear": "Filtreleri Temizle"
     },
     "export": {
-      "xlsx": "⬇ Excel",
-      "csv": "⬇ CSV"
+      "xlsx": "Excel",
+      "csv": "CSV"
     },
     "cad": {
       "open": "Yeni Versiyonu Aç",
@@ -1269,7 +1280,7 @@
       "recipients": "Alıcılara"
     },
     "disabledNotice": "Dış bağlantılar yönetici tarafından kapatıldı. Proje üyeleri için bağlantı kopyalamaya devam edebilirsiniz.",
-    "membersHint": "Proje üyeleri bu bağlantıyı SiteKeep'te açar. Dosyayı yalnız klasör yetkileri izin veriyorsa görürler.",
+    "membersHint": "Proje üyeleri bu bağlantıyı CASK'te açar. Dosyayı yalnız klasör yetkileri izin veriyorsa görürler.",
     "copied": "Kopyalandı",
     "copyAll": "Tüm bağlantıları kopyala",
     "externalHint": "Bağlantıya sahip herkes süresi dolana kadar bu dosyaları indirebilir. Parola ekleyin ve ayrı gönderin.",
@@ -1297,7 +1308,7 @@
     "passwordSeparately": "Parolayı bağlantıyla aynı mesajda değil, ayrıca gönderin.",
     "anyoneWithLink": "Bağlantıya sahip herkes",
     "mailed": "E-postayla gönderildi",
-    "onceNote": "Bağlantı yalnız şimdi gösterilir: SiteKeep yalnız parmak izini saklar. Pencereyi kapatmadan önce kopyalayın.",
+    "onceNote": "Bağlantı yalnız şimdi gösterilir: CASK yalnız parmak izini saklar. Pencereyi kapatmadan önce kopyalayın.",
     "another": "Bir tane daha oluştur",
     "existing": "Bu dosyaların bağlantıları",
     "columns": {

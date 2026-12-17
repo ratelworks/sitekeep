@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useTranslation } from "react-i18next";
 import { SEARCH_EMPTY_VALUE, type DocSearchParams, type FolderState, type SearchReviewFilter } from "@sitekeep/shared";
 import { useLabel } from "../../../i18n";
@@ -79,7 +80,7 @@ export function FilterChips({
     <div className="search-filter-chips" data-testid="search-filter-chips">
       {chips.map((c) => (
         <button key={c.key} type="button" className="badge info" onClick={() => onChange(c.next)} aria-label={t("searchPanel.filters.removeValue", { value: c.text })}>
-          {c.text} ✕
+          {c.text} <Icon name="close" />
         </button>
       ))}
       <button type="button" className="ghost small" onClick={() => onChange(clearFilters(p))} data-testid="search-clear-filters">

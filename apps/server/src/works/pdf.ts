@@ -40,7 +40,7 @@ export async function transmittalCoverPdf(c: TransmittalCover): Promise<Uint8Arr
   const doc = await PDFDocument.create();
   doc.setTitle(c.number);
   doc.setSubject(t("works:coverPdf.subject", { title: c.title }));
-  doc.setProducer("SiteKeep");
+  doc.setProducer("CASK");
   doc.setCreationDate(c.date);
   const bytes = fontBytes();
   let regular: PDFFont, bold: PDFFont;

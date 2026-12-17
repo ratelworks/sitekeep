@@ -125,7 +125,6 @@ export function SheetThumb({ pid, sheet, width = 220 }: { pid: string; sheet: Dr
           className={`sheet-thumb-placeholder${pdf && !failed ? " loading skeleton" : ""}`}
           title={failed ? t("thumb.unavailable") : undefined}
         >
-          <span aria-hidden="true">{pdf ? "📕" : "📐"}</span>
           <span className="sheet-thumb-format">{sheet.format.toUpperCase()}</span>
         </span>
       )}

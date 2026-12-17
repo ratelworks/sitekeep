@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import {
@@ -587,7 +588,7 @@ function StepEditor({
                 aria-label={t("workflows.step.actions.removeOutcome")}
                 onClick={() => setOptions(s.outcomeOptions!.filter((_, j) => j !== k))}
               >
-                ✕
+                <Icon name="close" />
               </button>
             </div>
           ))}
@@ -677,7 +678,7 @@ function RuleEditor({
             <AssigneePicker value={list} onChange={(v) => setMap(value, v)} members={members} companies={companies} roles={roles} />
           </div>
           <button className="small danger" aria-label={t("workflows.rule.actions.removeValue")} onClick={() => setMap(value, null)}>
-            ✕
+            <Icon name="close" />
           </button>
         </div>
       ))}

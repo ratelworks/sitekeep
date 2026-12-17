@@ -1,0 +1,86 @@
+{
+  "framed": "보안을 위해 이 페이지는 다른 페이지 안에서 열 수 없습니다.",
+  "consent": {
+    "failed": {
+      "title": "애플리케이션을 연결하지 못했습니다"
+    },
+    "request": "<b>{{name}}</b>이(가) 내 계정에 접근하려고 합니다",
+    "intro": "승인하면 이 애플리케이션이 <b>{{name}}</b>({{email}})의 권한으로 다음 작업을 할 수 있습니다.",
+    "after": "승인 후 브라우저가 <b>{{target}}</b>(으)로 돌아갑니다. 내 계정 → 연결된 애플리케이션에서 언제든 접근을 해제할 수 있습니다.",
+    "actions": {
+      "deny": "거부",
+      "approve": "승인",
+      "switchAccount": "다른 계정으로 로그인"
+    },
+    "notYou": "본인이 아닌가요?",
+    "redirecting": "이동 중…"
+  },
+  "opencde": {
+    "errors": {
+      "missingKey": "링크가 불완전합니다. 애플리케이션에서 작업을 다시 시작해 주세요."
+    },
+    "returning": {
+      "title": "애플리케이션으로 돌아가는 중",
+      "description": "{{client}}에서 작업을 이어서 진행합니다. 이 탭은 닫아도 됩니다."
+    },
+    "failed": {
+      "title": "페이지를 열 수 없습니다"
+    },
+    "done": {
+      "title": "이 작업이 끝났습니다",
+      "description": "다시 올리거나 선택하려면 애플리케이션에서 작업을 다시 시작해 주세요."
+    },
+    "options": {
+      "selectFolder": "폴더 선택…",
+      "selectProject": "프로젝트 선택…",
+      "notSelected": "선택 안 함"
+    },
+    "actions": {
+      "cancel": "취소",
+      "startUpload": "올리기 시작",
+      "sendSelection": "선택 항목 보내기",
+      "sendSelectionCount": "선택 항목 보내기 ({{n}})"
+    },
+    "upload": {
+      "frameTitle": "외부 애플리케이션에서 올리기",
+      "request_one": "<b>{{client}}</b>이(가) 파일 {{count}}개를 CDE에 올리려고 합니다",
+      "request_other": "<b>{{client}}</b>이(가) 파일 {{count}}개를 CDE에 올리려고 합니다",
+      "intro": "{{name}}의 폴더 권한으로 올립니다. 완료되면 브라우저가 <b>{{target}}</b>(으)로 돌아갑니다.",
+      "fields": {
+        "targetFolder": "대상 폴더",
+        "revision": "개정",
+        "suitability": "상태 / 용도"
+      },
+      "noWritable": "이 프로젝트에 올릴 수 있는 폴더가 없습니다.",
+      "standard": "명명 표준: {{name}}",
+      "noStandard": "이 폴더에는 명명 표준이 없습니다.",
+      "columns": {
+        "incoming": "받은 파일",
+        "cdeName": "CDE에서의 이름"
+      },
+      "newVersion": "새 판 (V{{version}})",
+      "matches": "표준에 맞음",
+      "placeholder": {
+        "revision": "예: C01",
+        "comment": "이 판에서 무엇이 바뀌었나요?"
+      },
+      "errors": {
+        "emptyName": "이름은 비워 둘 수 없습니다.",
+        "keepExtension": "확장자는 .{{ext}}여야 합니다."
+      },
+      "footnote": "파일은 애플리케이션에서 이 서버로 바로 전송되며 외부로 나가지 않습니다. 올리기는 일반 올리기와 같은 규칙(이름, 속성, IFC 모델 준비, 알림, 감사 기록)을 따릅니다."
+    },
+    "select": {
+      "frameTitle": "외부 애플리케이션에 보낼 문서 선택",
+      "request": "<b>{{client}}</b>이(가) CDE에서 문서를 선택하라고 요청합니다",
+      "description": "선택한 문서의 상세 정보와 내려받기 링크가 애플리케이션에 전달됩니다. 권한이 없는 파일은 표시되지 않습니다.",
+      "placeholder": "파일 이름에서 검색",
+      "options": {
+        "onlyExts": "{{exts}} 파일만"
+      },
+      "empty": "문서가 없습니다.",
+      "pickFolder": "폴더를 선택하거나 검색해 주세요.",
+      "noDownload": "내려받을 수 없는 문서입니다. 상세 정보만 전달됩니다."
+    }
+  }
+}

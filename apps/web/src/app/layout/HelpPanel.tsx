@@ -3,6 +3,7 @@
  * page tour, the keyboard shortcuts and the glossary (İş, Kayıt, Görev…). Opened from the "?" button
  * beside the breadcrumbs or from the account menu; Esc or the close button shuts it.
  */
+import { Icon } from "../../shared/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -105,7 +106,7 @@ function HelpPanel({ onClose }: { onClose(): void }) {
         <h2 style={{ margin: 0 }}>{k("title")}</h2>
         <div className="spacer" />
         <button type="button" className="ghost" aria-label={t("help.close")} onClick={onClose}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       <p>{k("body")}</p>

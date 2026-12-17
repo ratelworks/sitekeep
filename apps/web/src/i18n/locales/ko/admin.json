@@ -1,0 +1,1512 @@
+{
+  "title": "관리",
+  "adminOnly": "이 화면은 시스템 관리자용입니다.",
+  "messages": {
+    "saved": "저장했습니다."
+  },
+  "shared": {
+    "actions": {
+      "testConnection": "연결 시험",
+      "removeKey": "저장된 키 삭제"
+    },
+    "placeholder": {
+      "keyStored": "키가 저장되어 있습니다. 바꾸려면 입력하세요"
+    }
+  },
+  "tabs": {
+    "users": "사용자 및 회사",
+    "ai": "AI 및 MCP",
+    "office": "오피스 연동",
+    "oauth": "OAuth 애플리케이션",
+    "privacy": "개인정보 센터",
+    "status": "시스템 상태",
+    "forma": "Forma 동기화",
+    "license": "라이선스",
+    "security": "로그인 보안",
+    "securityLog": "보안 기록",
+    "projects": "프로젝트",
+    "smtp": "이메일(SMTP)",
+    "feedback": "의견 보내기"
+  },
+  "users": {
+    "companyOf": "{{name}}의 회사",
+    "pendingHint": "초대를 아직 수락하지 않았습니다. 수락한 뒤에 쓸 수 있습니다.",
+    "companyChange": {
+      "title": "회사 변경",
+      "message": "{{name}}의 회사를 \"{{company}}\"(으)로 바꿉니다. 프로젝트에서 보이는 내용이 달라집니다. 계속할까요?"
+    },
+    "title": "사용자",
+    "actions": {
+      "add": "+ 사용자",
+      "setPassword": "비밀번호 설정",
+      "revokeAdmin": "관리자 권한 해제",
+      "makeAdmin": "관리자로 지정",
+      "endSessions": "모든 기기에서 로그아웃",
+      "resetTwoFactor": "2단계 인증 초기화",
+      "makeAuditor": "감사자로 지정",
+      "revokeAuditor": "감사자 권한 해제",
+      "exportCsv": "CSV 내보내기",
+      "importCsv": "CSV 가져오기"
+    },
+    "columns": {
+      "systemAdmin": "시스템 관리자",
+      "lastLogin": "마지막 로그인"
+    },
+    "passwordPrompt": "{{name}}의 새 비밀번호(10자 이상).",
+    "pending": "초대함",
+    "anonymised": "삭제 및 가명 처리됨",
+    "personal": {
+      "open": "개인정보",
+      "title": "개인정보: {{name}}",
+      "emailTitle": "이메일 주소",
+      "changeEmail": "이메일 변경",
+      "changeEmailPrompt": "{{name}}의 새 이메일 주소입니다. 다른 계정이 쓰는 주소는 사용할 수 없습니다.",
+      "emailChanged": "이메일 주소를 바꿨습니다. 이 사용자의 로그인 상태가 종료되었습니다.",
+      "emailHelp": "주소를 바로잡으면 이 사용자의 로그인 상태가 종료되며, 새 주소로 다시 로그인해야 합니다. Google로 로그인하는 계정은 주소로 연결되므로, 이후에는 새 주소의 Google 계정으로 로그인합니다.",
+      "exportTitle": "개인정보 내보내기",
+      "exportHelp": "이 사용자의 프로필, 회사, 프로젝트 구성원 정보와 역할, 이슈와 의견, 업무와 서신, 검토 단계, 감사 기록 행, 외부 연결 기록 행, 접근 키(값 제외), 올린 파일을 JSON과 CSV로 담은 ZIP입니다. 백그라운드에서 준비하며 7일 동안 보관합니다.",
+      "includeFiles": "올린 파일의 내용 포함",
+      "export": "내보내기 준비",
+      "download": "내려받기",
+      "columns": {
+        "requested": "요청 시각",
+        "status": "상태",
+        "size": "크기"
+      },
+      "status": {
+        "queued": "대기 중",
+        "running": "준비 중",
+        "done": "준비됨",
+        "failed": "실패"
+      },
+      "anonymise": "사용자 삭제 및 가명 처리",
+      "anonymiseHelp": "GDPR 제17조 / KVKK 제7조를 지원합니다. 식별 정보를 삭제하고 이력은 가명 처리합니다. 되돌릴 수 없습니다. 이름은 \"삭제된 사용자 #…\"가 되고 이메일 주소는 유효하지 않은 값이 되며, 비밀번호, 로그인 상태, 접근 키, 환경설정, 열려 있는 초대, 감사 기록과 외부 연결 기록의 개인정보 부분이 지워집니다. 이 사용자가 만든 기록은 가명으로 남고 파일은 바뀌지 않습니다. 자유 서술(의견, 서신) 안의 개인정보와 파일 내용은 자동으로 지워지지 않습니다. 가명 처리된 기록도 개인정보이므로 제17조 제3항 예외 / KVKK 제5조 제2항 조건에 해당할 때만 보관하며, 보존 기간이 끝나면 삭제합니다.",
+      "anonymiseWarning": "{{name}}의 식별 정보가 삭제되고 이력은 가명 처리됩니다. 되돌릴 수 없으며 이 계정으로는 더 이상 로그인할 수 없습니다.",
+      "anonymiseContinue": "계속",
+      "anonymiseType": "확인하려면 계정의 이메일 주소를 입력하세요: {{email}}",
+      "anonymiseConfirm": "삭제 및 가명 처리",
+      "anonymised": "이 계정은 이제 \"{{name}}\"입니다."
+    },
+    "twoFactorBadge": "2단계",
+    "twoFactorOn": "2단계 인증을 사용 중입니다",
+    "endSessionsConfirm": "{{name}}의 모든 브라우저 로그인이 종료됩니다. API 접근 토큰은 계속 작동합니다.",
+    "resetTwoFactorConfirm": "{{name}}의 2단계 인증을 해제하고 로그인 상태를 종료합니다. 인증이 필수인 경우 다음 로그인 때 다시 설정합니다. 이 작업은 감사 기록에 남습니다.",
+    "auditorBadge": "감사자",
+    "auditorHelp": "읽기 전용 감사자: 보안 기록, 개인정보 센터, 모든 프로젝트의 감사 기록을 볼 수 있으며 변경과 파일 열람은 할 수 없습니다.",
+    "search": "이름 또는 이메일 검색",
+    "neverSignedIn": "없음",
+    "filter": {
+      "label": "거르기",
+      "company": "모든 회사",
+      "all": "전체",
+      "admin": "관리자",
+      "auditor": "감사자",
+      "pending": "초대함",
+      "twoFactor": "2단계 인증 사용",
+      "neverSignedIn": "로그인 기록 없음"
+    },
+    "csv": {
+      "title": "CSV로 사용자 만들기",
+      "hint": "열: 이메일, 이름, 회사, 비밀번호. 비밀번호는 임시이며 처음 로그인할 때 바꿔야 합니다. 버튼을 누르기 전에는 아무것도 만들어지지 않습니다.",
+      "action_one": "사용자 {{count}}명 만들기",
+      "action_other": "사용자 {{count}}명 만들기"
+    }
+  },
+  "companies": {
+    "title": "회사",
+    "help": "약칭(영문자·숫자 2~8자)은 업무 번호에서 발신·수신 코드로 쓰이고, 새 프로젝트 마법사에서는 회사 코드로 쓰입니다. 비어 있으면 번호의 코드는 회사 이름에서 만들어집니다. 주소와 이메일은 공식 서신의 수신자 정보로 제안됩니다.",
+    "columns": {
+      "shortCode": "약칭",
+      "address": "주소",
+      "people": "인원",
+      "projects": "프로젝트",
+      "actions": "작업"
+    },
+    "placeholder": {
+      "name": "회사 이름",
+      "code": "코드(예: PAS)"
+    },
+    "projectFilter": {
+      "label": "프로젝트",
+      "all": "모든 회사",
+      "none": "프로젝트 없음"
+    },
+    "edit": {
+      "title": "회사 편집: {{name}}",
+      "label": "{{name}} 편집",
+      "name": "회사 이름",
+      "codeHelp": "영문 대문자 또는 숫자 2~8자. 번호({Gönderen}, {Alıcı})에 쓰입니다. 비워 두면 이름에서 코드를 만듭니다."
+    },
+    "gaps": {
+      "noCodeBadge": "코드 없음",
+      "withoutCode_one": "약칭이 없는 회사가 {{count}}곳 있습니다({{names}}). 번호에는 이름에서 만든 코드가 쓰입니다. 편집에서 코드를 지정하세요.",
+      "withoutCode_other": "약칭이 없는 회사가 {{count}}곳 있습니다({{names}}). 번호에는 이름에서 만든 코드가 쓰입니다. 편집에서 코드를 지정하세요.",
+      "peopleWithoutCompany_one": "회사가 없는 활성 사용자 {{count}}명은 이슈, 질의(RFI), 서신의 수신자를 회사별로 고를 때 선택할 수 없습니다.",
+      "peopleWithoutCompany_other": "회사가 없는 활성 사용자 {{count}}명은 이슈, 질의(RFI), 서신의 수신자를 회사별로 고를 때 선택할 수 없습니다."
+    }
+  },
+  "googleDomain": {
+    "title": "허용 도메인",
+    "description": "켜 두면 Google로 로그인하는 사람 중 도메인이 목록에 있고 아직 CDE 계정이 없는 경우 일반 사용자 계정이 만들어집니다. 관리자는 되지 않습니다. 비활성화된 계정은 여전히 로그인할 수 없습니다.",
+    "options": {
+      "autoCreate": "새 사용자 자동 만들기"
+    },
+    "empty": "아직 도메인이 없습니다. 예: 7dimensions.eu",
+    "placeholder": "예: 7dimensions.eu",
+    "inputLabel": "허용 도메인",
+    "actions": {
+      "addDomain": "도메인 추가"
+    }
+  },
+  "newUser": {
+    "title": "새 사용자",
+    "capacityWarning": "이번 추가로: {{finding}}. {{action}} 자세한 내용: 시스템 상태 → 수용 능력.",
+    "fields": {
+      "fullName": "이름",
+      "initialPassword": "초기 비밀번호(10자 이상 — 사용자가 내 계정에서 바꿉니다)",
+      "systemAdmin": "시스템 관리자",
+      "auditor": "감사자(읽기 전용: 보안 기록, 개인정보 센터, 감사 기록)"
+    }
+  },
+  "capacity": {
+    "title": "수용 능력",
+    "badges": {
+      "ok": "적합",
+      "warn": "주의",
+      "danger": "부족",
+      "sampleData": "예시 데이터",
+      "estimatedTable": "추정 표",
+      "thisServer": "이 서버",
+      "needed": "필요",
+      "sample": "예시"
+    },
+    "findingNames": {
+      "users": "사용자",
+      "memory": "메모리",
+      "cpu": "프로세서",
+      "disk": "데이터 디스크",
+      "test": "수용 능력 시험",
+      "measured": "측정된 수용 능력"
+    },
+    "findingAction": "조치 방법",
+    "modes": {
+      "quick": "빠른 점검",
+      "load": "전체 부하 시험"
+    },
+    "status": {
+      "running": "실행 중",
+      "passed": "완료",
+      "limited": "한계 도달",
+      "cancelled": "중지됨",
+      "failed": "오류",
+      "stepPassed": "통과",
+      "stepLimit": "한계"
+    },
+    "tierWithMax": "{{tier}} (≤ {{max}})",
+    "tierUnbounded": "{{tier}} (500+)",
+    "tierBelow": "가장 작은 등급 미만",
+    "summary": "서버: {{tier}} · 현재 활성 계정 {{registered}}개, 최근 30일 동안 로그인한 사람 {{active}}명.",
+    "lastTest": "마지막 시험 {{date}} · {{mode}}.",
+    "lastTestWithResult": "마지막 시험 {{date}} · {{mode}} · 이 서버는 동시 접속 약 {{concurrent}}명 / 등록 사용자 약 {{registered}}명을 감당합니다.",
+    "noTest": "아직 수용 능력 시험을 하지 않았습니다.",
+    "actions": {
+      "watchTest": "시험 보기",
+      "runTest": "실제 시험 실행",
+      "guide": "수용 능력 안내",
+      "reports": "보고서",
+      "startTest": "시험 시작",
+      "stop": "중지",
+      "downloadReport": "보고서 내려받기",
+      "downloadPackage": "7D 패키지 내려받기",
+      "newTest": "새 시험",
+      "report": "보고서"
+    },
+    "test": {
+      "title": "실제 시험 실행",
+      "description": "서버가 스스로 측정합니다. 결과에서 몇 명을 감당할 수 있는지와 부족한 점을 알 수 있습니다. 프로젝트 파일은 건드리지 않습니다.",
+      "demoNotice": "예시 데이터: 시험 엔진은 아직 예시입니다. 서버에 부하를 주지 않으며, 그래프는 예시 실행을 다시 보여 줍니다.",
+      "quickMeta": "1~2분 · 항상 안전",
+      "quickText": "하드웨어, 프로세서, 디스크와 데이터베이스 속도, IFC 변환 예시, 메모리 여유를 확인합니다.",
+      "loadMeta": "10~20분 · 근무 시간 외",
+      "loadText": "가상 사용자를 단계적으로 늘리며, p95 응답 시간이 {{p95}} ms를 넘거나 오류가 {{errorRate}}를 넘거나 프로세서가 {{cpu}}를 넘으면 시험을 멈춥니다.",
+      "loadWarning": "시험 중에 일하는 사용자는 느려짐을 느낄 수 있습니다. 실제 사용자 접속이 시작되면 시험이 스스로 멈춥니다.",
+      "options": {
+        "afterHours": "지금은 근무 시간 외입니다"
+      },
+      "disabledHere": "이 설치에서는 사용할 수 없습니다"
+    },
+    "run": {
+      "progressLabel": "시험 진행률",
+      "result": "수용 능력: 동시 접속 약 {{concurrent}}명 · 등록 사용자 약 {{registered}}명",
+      "stopReason": "중지 사유: {{reason}}.",
+      "noLimit": "최상위 단계까지 한계를 넘지 않았습니다.",
+      "firstStepOver": "첫 단계부터 한계를 넘었습니다: {{reason}}.",
+      "findings": {
+        "title": "부족한 점과 권장 사항"
+      },
+      "waiting": "대기 중…"
+    },
+    "charts": {
+      "responseTime": "응답 시간(p95)",
+      "virtualUsers": "가상 사용자",
+      "requestsPerSecond": "초당 요청 수",
+      "cpu": "프로세서",
+      "chartLabel": "{{title}} 그래프",
+      "limitCaption": "점선: 한계 {{limit}}",
+      "columns": {
+        "users": "사용자",
+        "p95": "p95",
+        "rps": "요청/초",
+        "errors": "오류",
+        "cpu": "프로세서"
+      }
+    },
+    "guide": {
+      "title": "수용 능력 안내",
+      "intro": "사용자 수에 따라 어떤 서버가 필요한지 안내합니다.",
+      "measuredOn": "이 수치는 {{date}}에 측정했습니다.",
+      "estimated": "이 수치는 추정치이며 기준 측정 후 갱신됩니다.",
+      "concurrency": "가장 붐빌 때 등록 사용자의 {{percent}}가 동시에 일한다고 가정합니다.",
+      "tiers": {
+        "title": "등급"
+      },
+      "columns": {
+        "tier": "등급",
+        "registered": "등록 사용자",
+        "concurrent": "동시 접속",
+        "vcpu": "vCPU",
+        "ram": "RAM",
+        "disk": "데이터 디스크(SSD)",
+        "database": "데이터베이스"
+      },
+      "perProject": "프로젝트에 따라 다름",
+      "serverSummary": "이 서버: vCPU {{cpu}}개 · RAM {{ram}} GB · {{os}}.",
+      "serverSummaryDisk": "이 서버: vCPU {{cpu}}개 · RAM {{ram}} GB · 데이터 디스크 {{total}}(여유 {{free}}) · {{os}}.",
+      "everyTier": {
+        "title": "모든 등급 공통"
+      },
+      "disk": {
+        "title": "디스크 계산 방법",
+        "description": "디스크는 사용자 수가 아니라 모델 용량에 따라 늘어납니다. 올린 파일 × 1.6(Fragments와 미리보기) + 데이터베이스 + 여유 공간 30%로 계산합니다. 백업은 별도 위치에 보관합니다."
+      },
+      "operations": {
+        "title": "운영 방법",
+        "whenToTest": "처음 설치할 때, 하드웨어가 바뀔 때, 주요 버전을 올린 뒤에 수용 능력 시험을 실행하세요.",
+        "oldTest": "{{days}}일이 지난 시험은 노란색으로 표시됩니다.",
+        "plan": "사용자 수가 등급 한계의 90%에 이르면 하드웨어를 계획하세요. 한계를 넘으면 경고가 빨간색으로 바뀝니다.",
+        "afterHours": "전체 부하 시험은 근무 시간 외에 실행하세요. 빠른 점검은 언제든 안전합니다.",
+        "disk": "디스크가 80%를 넘기 전에 늘리세요.",
+        "office": "큰 IFC 변환과 오피스 서버에는 추가 메모리가 필요하며, 오피스 서버는 별도 장비를 권장합니다."
+      },
+      "meaning": {
+        "title": "경고의 의미",
+        "ok": "서버가 이 사용자 수를 감당할 수 있습니다.",
+        "warn": "한계에 가깝거나, 시험이 오래되었거나, 디스크가 차 가고 있습니다. 미리 계획하세요.",
+        "danger": "서버가 이 사용자 수를 감당하지 못합니다. 화면에 표시된 조치(RAM, 프로세서, 디스크)를 하세요."
+      }
+    },
+    "runs": {
+      "title": "수용 능력 보고서",
+      "empty": "아직 시험이 없습니다. 실제 시험 실행으로 시작하세요.",
+      "columns": {
+        "test": "시험"
+      },
+      "result": "수용 능력: 동시 접속 약 {{concurrent}}명 / 등록 사용자 약 {{registered}}명",
+      "footnote": "시험 기록은 서버를 다시 시작하면 삭제됩니다. 영구 보고서 이력은 이후 단계에서 제공합니다."
+    }
+  },
+  "systemStatus": {
+    "title": "시스템 상태",
+    "badges": {
+      "ok": "정상",
+      "warn": "주의",
+      "danger": "위험",
+      "up": "작동 중",
+      "down": "중단",
+      "valid": "유효",
+      "latest": "최신",
+      "allExternalOff": "모든 외부 연결 꺼짐",
+      "externalOn": "외부 연결 켜짐",
+      "queued": "대기 {{n}}",
+      "running": "실행 중 {{n}}",
+      "failed": "실패 {{n}}",
+      "done": "완료 {{n}}"
+    },
+    "time": {
+      "ago": "{{time}} 전",
+      "in": "{{time}} 후",
+      "seconds": "{{n}}초",
+      "minutes": "{{n}}분",
+      "hours": "{{n}}시간",
+      "hoursMinutes": "{{h}}시간 {{m}}분"
+    },
+    "checked": "마지막 확인 {{time}}. Grafana나 SSH가 필요 없습니다.",
+    "health": {
+      "title": "상태",
+      "app": "애플리케이션",
+      "appDetail": "{{version}} · {{node}} · 가동 {{uptime}}",
+      "database": "데이터베이스",
+      "databaseDown": "연결할 수 없음",
+      "licence": "라이선스",
+      "daysLeft_one": "{{count}}일 남음",
+      "daysLeft_other": "{{count}}일 남음",
+      "licenceLoading": "불러오는 중…"
+    },
+    "resources": {
+      "title": "자원",
+      "cpu": "프로세서",
+      "cpuUsage": "{{percent}} 사용 중",
+      "memory": "메모리",
+      "disk": "디스크",
+      "usage": "{{percent}} 사용 · 여유 {{free}} / 전체 {{total}}",
+      "process": "프로세스 {{size}}",
+      "unreadable": "읽을 수 없음",
+      "last24": "최근 24시간. 프로젝트 내용이 아니라 장비의 상태입니다.",
+      "storage": "파일 저장소"
+    },
+    "queue": {
+      "title": "작업 대기열",
+      "description": "변환, 미리보기, 야간 백업이 이 대기열에서 실행됩니다.",
+      "actions": {
+        "view": "작업 보기"
+      },
+      "spark": "최근 24시간의 대기 건수 — 대기열이 줄어드는 중입니다",
+      "dialogDescription": "변환, 미리보기, 간섭 검사, 백업. 실패한 작업은 다시 대기열에 넣을 수 있습니다.",
+      "columns": {
+        "job": "작업",
+        "target": "대상"
+      },
+      "status": {
+        "queued": "대기 중",
+        "running": "실행 중",
+        "done": "완료",
+        "failed": "실패"
+      }
+    },
+    "demo": {
+      "kinds": {
+        "preview": "미리보기",
+        "clash": "간섭",
+        "backup": "야간 백업"
+      },
+      "targets": {
+        "estimate": "견적서.pdf",
+        "facade": "입면도.dwg",
+        "clash": "건축 ∩ 기계",
+        "localDisk": "로컬 디스크",
+        "meetingNote": "회의록.pdf",
+        "now": "지금"
+      },
+      "sources": {
+        "queue": "대기열",
+        "backup": "백업",
+        "preview": "미리보기"
+      },
+      "logs": {
+        "ifcStarted": "IFC → Fragments 변환 시작: {{file}}",
+        "backupDone": "야간 백업 완료 · {{size}} · {{minutes}}분",
+        "ifcTimeout": "IFC → Fragments 변환 시간 초과: {{file}}",
+        "noDwg": "DWG 변환기가 없어 {{file}}이(가) 대기열에서 기다리는 중입니다"
+      }
+    },
+    "backup": {
+      "title": "자동 백업",
+      "nightly": "매일 밤 02:00.",
+      "nightlyAt": "매일 밤 {{time}}.",
+      "stale": "마지막으로 성공한 백업이 26시간보다 오래되었습니다. 서버의 야간 백업을 확인하세요.",
+      "hostNote": "서버의 야간 작업이 백업을 하며, 사본은 서버와 백업 저장소에 보관됩니다.",
+      "lastSuccess": "마지막 성공 백업 {{time}}.",
+      "next": "다음 {{time}}.",
+      "copies_one": "사본 {{count}}개 보관 중.",
+      "copies_other": "사본 {{count}}개 보관 중.",
+      "notScheduled": "일정이 아직 켜져 있지 않습니다. 대상과 야간 시각을 정하면 백업 작업이 대기열에 들어갑니다.",
+      "queued": "백업을 대기열에 넣었습니다. 몇 분 안에 끝납니다.",
+      "actions": {
+        "viewCopies": "사본 보기",
+        "backupNow": "지금 백업",
+        "delete": "백업 삭제"
+      },
+      "copiesTitle": "백업 사본",
+      "copiesDescription": "각 사본에는 데이터베이스, 파일, 복구 패키지가 들어 있습니다. 가장 최근 사본은 삭제할 수 없습니다. 오래된 사본은 시스템 관리자만 삭제할 수 있습니다.",
+      "columns": {
+        "taken": "백업 시각"
+      },
+      "minutes": "{{n}}분",
+      "deleteConfirm": "{{date}}의 백업을 삭제할까요? 되돌릴 수 없습니다.",
+      "summaryOn": "자동 백업이 예약되어 있습니다.",
+      "summaryOff": "자동 백업이 예약되어 있지 않습니다."
+    },
+    "maintenance": {
+      "title": "유지 관리",
+      "cleaned": "파생 파일을 삭제했습니다. 원본 파일은 그대로입니다. 미리보기와 Fragments는 처음 열 때 다시 만들어집니다.",
+      "description": "미리보기와 Fragments는 다시 만들 수 있습니다. 여기서는 프로젝트 파일과 데이터베이스를 삭제하지 않습니다.",
+      "actions": {
+        "clean": "파생 파일 정리"
+      },
+      "confirm": "미리보기와 Fragments를 삭제합니다(약 {{size}}). 올린 파일과 데이터베이스는 그대로 둡니다."
+    },
+    "recentErrors": {
+      "title": "최근 오류",
+      "description": "비밀 값은 가려집니다. 서버 로그 원본이 아니라 대기열과 백업 줄입니다.",
+      "actions": {
+        "view": "오류 보기"
+      },
+      "dialogDescription": "키, 로그인 상태, 접근 토큰은 줄에 나타나지 않습니다. 프로젝트 파일은 열지 않습니다.",
+      "columns": {
+        "level": "수준",
+        "source": "출처",
+        "message": "메시지"
+      },
+      "levels": {
+        "info": "정보",
+        "warn": "경고",
+        "error": "오류"
+      }
+    },
+    "external": {
+      "title": "외부 연결"
+    },
+    "failedJobs": {
+      "title": "실패한 백그라운드 작업",
+      "description": "끝나지 못한 변환과 동기화를 작업과 오류별로 묶어 보여 줍니다. 짧은 네트워크 실패는 자동으로 다시 시도하며(최대 3회), 여기에 나온 작업은 끝내 실패한 것입니다.",
+      "none": "실패한 작업이 없습니다.",
+      "summary": "실패한 작업 {{count}}건, {{groups}}개 묶음.",
+      "columns": {
+        "kind": "작업",
+        "error": "오류",
+        "count": "건수",
+        "last": "마지막 실패",
+        "project": "프로젝트",
+        "file": "파일",
+        "created": "만든 시각",
+        "finished": "끝난 시각",
+        "attempts": "시도 횟수"
+      },
+      "details": "작업 보기",
+      "hide": "작업 숨기기",
+      "retry": "다시 시도",
+      "retryGroup": "모두 다시 시도",
+      "clear": "지우기",
+      "clearGroup": "모두 지우기",
+      "notRetryable": "이 종류의 작업은 안전하게 반복할 수 없습니다.",
+      "retried": "{{queued}}건을 다시 대기열에 넣었고 {{skipped}}건은 건너뛰었습니다(이미 변환됨, 파일 없음, 반복 불가).",
+      "cleared": "실패한 작업 기록 {{count}}건을 지웠습니다.",
+      "clearTitle": "실패한 작업 지우기",
+      "clearConfirm": "실패한 작업 기록 {{count}}건을 삭제합니다. 파일은 그대로 둡니다. 이 작업은 감사 기록에 남습니다.",
+      "previous": "이전",
+      "page": "{{pages}}쪽 중 {{page}}쪽(작업 {{total}}건)",
+      "lastFailure": "마지막 실패 {{time}}",
+      "kinds": {
+        "ifc_to_frag": "IFC 모델 변환",
+        "ifc_index": "모델 색인",
+        "ifc_locations": "IFC 위치",
+        "autodesk_sync": "Autodesk 동기화",
+        "autodesk_file_import": "Autodesk 파일 가져오기",
+        "version_preview": "미리보기",
+        "version_compare": "판 비교",
+        "docintel_extract": "텍스트 추출",
+        "sheets_extract": "도면 추출",
+        "ids_check": "정보 요구사항 검사",
+        "closeout_archive": "준공 보관본",
+        "project_export": "프로젝트 내보내기",
+        "project_import": "프로젝트 가져오기",
+        "personal_data_export": "개인정보 내보내기"
+      }
+    },
+    "storage": {
+      "driver": {
+        "local": "로컬 디스크",
+        "s3": "S3 오브젝트 저장소",
+        "gcs": "Google Cloud Storage"
+      },
+      "reachable": "연결됨({{ms}} ms)",
+      "unreachable": "연결할 수 없음: {{error}}",
+      "cache": "읽기 캐시: {{max}} 중 {{used}} 사용, 파일 {{entries}}개(적중 {{hits}}, 미적중 {{misses}})"
+    }
+  },
+  "privacy": {
+    "tabs": {
+      "summary": "요약",
+      "connections": "외부 연결",
+      "log": "외부 연결 기록",
+      "retention": "보존",
+      "notice": "개인정보 처리방침"
+    },
+    "kill": {
+      "title": "모든 외부 연결 끄기",
+      "reopenTitle": "외부 연결 다시 열기",
+      "actions": {
+        "turnOffAll": "모든 외부 연결 끄기",
+        "reopenAll": "외부 연결 다시 열기",
+        "turnOff": "끄기",
+        "reopen": "다시 열기"
+      },
+      "confirmOff": "서버가 네트워크 밖의 모든 주소로 연결하는 것을 끊습니다. 클라우드 AI(로컬 서버 뒤의 클라우드 모델 포함), 외부 이메일, 오피스 서버가 해당합니다. AI는 완전 로컬 모드로 바뀌고, 외부 클라이언트 대기열이 멈추며, 접근 키와 연결된 애플리케이션(MCP 클라이언트, 스크립트, OAuth)은 스위치를 끌 때까지 중지됩니다. 삭제되는 것은 없습니다. 브라우저 로그인은 계속 작동합니다.",
+      "confirmOn": "외부 연결을 다시 엽니다. 각 연결은 자체 설정으로 돌아갑니다.",
+      "on": "켜짐. 서버는 로컬 네트워크의 주소로만 연결하고, AI는 완전히 로컬에서 실행되며(로컬 서버 뒤의 클라우드 모델도 멈춤), 외부 클라이언트 대기열이 멈췄고, 접근 키와 연결된 애플리케이션(MCP, OAuth)은 중지되었습니다. 브라우저 로그인은 작동합니다.",
+      "onSince": "켜짐({{date}}). 서버는 로컬 네트워크의 주소로만 연결하고, AI는 완전히 로컬에서 실행되며(로컬 서버 뒤의 클라우드 모델도 멈춤), 외부 클라이언트 대기열이 멈췄고, 접근 키와 연결된 애플리케이션(MCP, OAuth)은 중지되었습니다. 브라우저 로그인은 작동합니다.",
+      "onSinceBy": "켜짐({{date}}, {{name}}). 서버는 로컬 네트워크의 주소로만 연결하고, AI는 완전히 로컬에서 실행되며(로컬 서버 뒤의 클라우드 모델도 멈춤), 외부 클라이언트 대기열이 멈췄고, 접근 키와 연결된 애플리케이션(MCP, OAuth)은 중지되었습니다. 브라우저 로그인은 작동합니다.",
+      "off": "꺼짐. 켜면 서버가 네트워크 밖의 어떤 주소에도 연결하지 않고 접근 키와 연결된 애플리케이션(MCP, OAuth)이 중지됩니다. 로컬 네트워크, 내부 네트워크 목록, 브라우저 로그인은 계속 작동합니다."
+    },
+    "summary": {
+      "fields": {
+        "aiMode": "AI 모드",
+        "externalProjects": "외부 AI를 허용하는 프로젝트",
+        "database": "데이터베이스",
+        "files": "파일"
+      },
+      "selectedMode": "선택한 모드: {{mode}}. 외부 연결이 꺼져 있어 완전히 로컬로 실행 중입니다.",
+      "noExternal": "외부 AI를 허용하는 프로젝트가 없습니다.",
+      "permissionsInvalid": "지금은 권한이 적용되지 않습니다. 시스템 모드가 외부 제공자를 허용하지 않습니다."
+    },
+    "aiModes": {
+      "off": "꺼짐",
+      "localOnly": "완전 로컬",
+      "allowExternal": "외부 제공자 허용"
+    },
+    "settings": {
+      "title": "설정",
+      "options": {
+        "redactLocal": "로컬 모델에도 가리기 적용",
+        "redactNames": "프로젝트 구성원 이름 가리기",
+        "usageMetrics": "사용 통계"
+      },
+      "redactLocalHint": "(개인정보를 로컬 모델에도 자리표시자로 바꿔 보냅니다)",
+      "redactNamesHint": "(이름 대신 역할과 회사를 보냅니다. 예: \"프로젝트 관리자(Poyraz)\")",
+      "always": "네트워크 밖의 AI로 보내는 모든 프롬프트에서 이메일 주소, 전화번호, 터키 주민번호, IBAN은 항상 자리표시자로 바뀝니다. 답변을 보여 줄 때 원래 값으로 되돌리며, 대응 정보는 해당 호출 동안만 메모리에 보관합니다.",
+      "fields": {
+        "retention": "기록 보존 기간(일)",
+        "lanHosts": "내부 네트워크 서버",
+        "auditRetention": "감사 기록 개인정보 보존 기간(개월)"
+      },
+      "lanPlaceholder": "ai.company.com\n*.company.local\n100.64.0.0/10",
+      "lanHelp": "이름이 공개 주소처럼 보이지만 실제로는 내 네트워크 안에 있는 서버입니다(한 줄에 이름 하나, \"*.도메인\" 또는 IPv4 범위). 사설 IP 범위와 단일 레이블 이름은 이미 로컬로 취급합니다. 이 목록의 항목은 로컬로 보아 모든 외부 연결이 꺼져 있어도 계속 작동하며, 이들에게 보내는 AI 프롬프트는 가리지 않습니다.",
+      "auditRetentionHelp": "감사 기록의 IP 주소, 브라우저 정보, 이메일 주소는 이 기간({{min}}~{{max}}개월)이 지나면 삭제됩니다. 항목 자체는 남고 연결 무결성 검사도 계속 통과합니다.",
+      "usageMetricsHint": "어떤 화면을 여는지, 어느 화면에서 앱을 떠나는지를 일별 합계로 셉니다. 사람, 프로젝트, 기록 이름, 시각은 저장하지 않으며 집계는 이 서버에만 남습니다. 기본값은 꺼짐입니다."
+    },
+    "location": {
+      "local": "로컬 네트워크",
+      "external": "외부",
+      "inbound": "들어오는 연결",
+      "cloud": "클라우드",
+      "localShort": "로컬",
+      "localHint": "내 네트워크 안(사설 IP 범위 또는 내부 네트워크 목록)",
+      "externalHint": "내 네트워크 밖(클라우드)",
+      "inboundHint": "외부 클라이언트가 CDE에 연결하며, 서버가 밖으로 연결하지 않습니다"
+    },
+    "connections": {
+      "columns": {
+        "connection": "연결",
+        "server": "서버",
+        "lastUsed": "마지막 사용"
+      },
+      "options": {
+        "on": "켜짐"
+      },
+      "badges": {
+        "on": "켜짐",
+        "off": "꺼짐"
+      },
+      "stoppedHint": "외부 연결이 꺼져 있는 동안은 작동하지 않습니다."
+    },
+    "log": {
+      "chars_one": "{{formatted}}자",
+      "chars_other": "{{formatted}}자",
+      "redacted": "가림: {{list}}",
+      "redactions": {
+        "eposta": "이메일",
+        "telefon": "전화번호",
+        "tckn": "터키 주민번호",
+        "iban": "IBAN",
+        "kisi": "사람 이름"
+      },
+      "fields": {
+        "purpose": "목적",
+        "server": "서버"
+      },
+      "options": {
+        "aiAll": "AI(전체)",
+        "onlyBlocked": "차단된 것만"
+      },
+      "actions": {
+        "downloadCsv": "CSV 내려받기"
+      },
+      "description": "외부 호출마다 시각, 목적, 서버, 크기, 결과를 기록하며 내용은 절대 기록하지 않습니다. 보존 기간이 지난 항목은 매일 삭제됩니다.",
+      "columns": {
+        "purpose": "목적",
+        "server": "서버",
+        "outIn": "보냄 / 받음",
+        "user": "사용자",
+        "details": "세부 내용"
+      },
+      "badges": {
+        "local": "로컬",
+        "external": "외부",
+        "blocked": "차단됨",
+        "ok": "정상"
+      },
+      "empty": "항목이 없습니다. 이 조건에 맞는 외부 연결을 서버가 하지 않았습니다.",
+      "count": "{{shown}} / {{total}}건"
+    },
+    "retention": {
+      "title": "보존 기간",
+      "intro": "매일 실행되는 작업이 이 기간보다 오래된 것을 삭제하고, 건수를 감사 기록과 폐기 기록에 남깁니다.",
+      "fields": {
+        "trash": "휴지통: 이 기간이 지나면 완전 삭제",
+        "auditLog": "감사 기록: 보관 기간"
+      },
+      "off": "삭제 안 함(끔)",
+      "unlimited": "무제한",
+      "days_one": "{{count}}일",
+      "days_other": "{{count}}일",
+      "years_one": "{{count}}년",
+      "years_other": "{{count}}년",
+      "trashHelp": "이 기간보다 오래전에 삭제된 파일과 폴더는 판과 저장된 내용까지 완전히 삭제됩니다. 다른 곳(예: 검토)에서 아직 쓰이는 항목은 남습니다.",
+      "auditLogHelp": "최소 {{min}}년(ISO 19650과 계약은 대개 프로젝트 전체 기간을 요구합니다). 더 오래된 행은 검사점과 함께 삭제되므로 연결 무결성 검사는 계속 통과합니다.",
+      "alwaysTitle": "항상 정리하는 것",
+      "always": {
+        "outbound": "외부 연결 기록 행: {{days}}일 후(요약 → 설정)",
+        "auditPersonal": "감사 기록의 IP 주소, 사용자 에이전트, 이메일: {{months}}개월 후(요약 → 설정)",
+        "credentials": "만료된 로그인 상태, API 키, OAuth 토큰과 코드",
+        "invitations": "수락하지 않은 초대: 만료되거나 취소된 지 30일 후",
+        "exports": "개인정보 내보내기: 준비된 지 7일 후"
+      },
+      "disposalTitle": "폐기 기록",
+      "disposalHelp": "매일 실행되는 작업이 삭제한 것을 분류별로 건수와 삭제된 기록의 기간으로 보여 줍니다(기록 자체는 보여 주지 않습니다). 정기 파기 보고서(KVKK)의 근거입니다.",
+      "disposalCsv": "CSV 내려받기"
+    },
+    "notice": {
+      "title": "개인정보 처리방침",
+      "intro": "로그인 화면과 초대 화면에 보여 줄 글입니다. 예를 들어 조직이 개인정보 처리자로서 제공하는 개인정보 처리방침입니다(GDPR 제13조, KVKK 제10조). 영어와 터키어로 쓰세요. 각 화면은 사용자가 고른 언어로 보여 주며, 그 언어가 비어 있으면 다른 언어를 보여 줍니다.",
+      "fields": {
+        "enabled": "로그인 및 초대 화면에 표시",
+        "requireAck": "로그인 전에 \"개인정보 처리방침을 읽었습니다\" 확인 요구",
+        "reask": "글이 바뀌면 다시 확인",
+        "text_en": "글(영어)",
+        "text_tr": "글(터키어)"
+      },
+      "actions": {
+        "preview": "미리보기",
+        "hidePreview": "미리보기 숨기기"
+      },
+      "markupHelp": "간단한 서식: 문단 사이 빈 줄, # 제목, - 목록 항목, **굵게**, *기울임*, [링크](https://…). HTML은 글자 그대로 표시됩니다.",
+      "version": "{{version}}판, {{date}}에 {{name}}이(가) 저장. {{count}}명이 동의했습니다.",
+      "noVersion": "저장된 글이 아직 없습니다.",
+      "newVersion": "바꾼 글을 저장하면 새 판이 만들어집니다. 그 글은 감사 기록에 남습니다.",
+      "newVersionReask": "바꾼 글을 저장하면 새 판이 만들어지며, 모든 사용자가 다음 로그인 때 다시 동의해야 합니다. 그 글은 감사 기록에 남습니다."
+    },
+    "offline": {
+      "title": "오프라인 모드",
+      "description": "휴대폰과 태블릿에 CASK를 앱으로 설치할 수 있습니다. 연결이 없어도 이미 열어 본 화면은 계속 볼 수 있고, 새 이슈, 이슈 변경, 양식 입력은 기기에 저장되었다가 연결이 돌아오면 전송됩니다. 저장된 내용은 로그인한 사용자 본인 것이며 로그아웃하면 삭제됩니다. 끄면 브라우저가 앱 파일, 저장된 화면, 대기 중인 내용을 지웁니다.",
+      "enabled": "오프라인 사용 허용"
+    }
+  },
+  "ai": {
+    "mode": {
+      "title": "AI 모드",
+      "killSwitch": "모든 외부 연결이 꺼져 있습니다(개인정보 센터). AI는 완전히 로컬로 실행되고 외부 클라이언트 대기열이 멈춰 있습니다. 선택한 모드는 연결을 다시 열면 적용됩니다.",
+      "projectsLimit": "프로젝트는 이 한도를 넘을 수 없습니다. 프로젝트 관리자는 프로젝트 설정 → AI에서 AI를 끄거나 시스템 모드가 허용하는 제공자만 고를 수 있습니다. 외부 모델은 이를 허용하는 프로젝트에서만 작동합니다.",
+      "current": "현재 사용: {{option}}",
+      "order": "순서: 로컬 모델 → 클라우드 모델 → \"내 AI로 실행\"(예비). 옵션은 함께 쓸 수 있습니다."
+    },
+    "queue": {
+      "options": {
+        "allowWrite": "읽기 + 쓰기 접근 토큰 허용(작업 대기열과 저장 도구에 필요)",
+        "everyone": "모든 사용자",
+        "projectAdmins": "프로젝트 관리자와 시스템 관리자",
+        "admins": "시스템 관리자만",
+        "unlimited": "무제한"
+      },
+      "fields": {
+        "tokenCreators": "접근 토큰을 만들 수 있는 사람",
+        "maxTokenDays": "접근 토큰 최대 유효 기간"
+      },
+      "days_one": "{{count}}일",
+      "days_other": "{{count}}일"
+    },
+    "provider": {
+      "embedding": "검색 모델: {{model}}",
+      "actions": {
+        "makeDefault": "기본으로 지정"
+      }
+    }
+  },
+  "office": {
+    "editorNames": {
+      "none": "꺼짐",
+      "onlyoffice": "ONLYOFFICE Docs",
+      "collabora": "Collabora Online"
+    },
+    "editorTexts": {
+      "none": "오피스 파일은 브라우저 보기에서만 열립니다. 편집하려면 내려받았다가 다시 올려야 합니다.",
+      "onlyoffice": "AGPL-3.0. Microsoft 형식(docx/xlsx/pptx)에 가장 충실한 편집기입니다. 무료판은 동시 접속이 최대 20개입니다. WOPI_ENABLED=true와 JWT가 필요합니다.",
+      "collabora": "MPL-2.0, LibreOffice 기반. ODF와 오래된 형식(doc/xls/ppt)에 강합니다. CODE판은 접속 제한이 없지만 부하가 늘면 경고가 표시됩니다."
+    },
+    "converterNames": {
+      "auto": "자동",
+      "none": "꺼짐",
+      "onlyoffice": "ONLYOFFICE(ConvertService)",
+      "collabora": "Collabora(convert-to)",
+      "gotenberg": "Gotenberg",
+      "local": "서버의 LibreOffice(soffice)"
+    },
+    "converterTexts": {
+      "auto": "편집기가 설치되어 있으면 그 서버를 쓰고, 없으면 이 서버의 LibreOffice를 쓰며, 그것도 없으면 PDF를 만들지 않습니다(파일은 브라우저에서 계속 열립니다).",
+      "onlyoffice": "ConvertService API(JWT). ONLYOFFICE가 1회용 주소로 CDE에서 파일을 내려받습니다.",
+      "collabora": "/cool/convert-to/pdf. Collabora가 CDE 서버를 허용해야 합니다(net.post_allow).",
+      "gotenberg": "LibreOffice 기반의 MIT 라이선스 경량 변환 서비스(/forms/libreoffice/convert)입니다. 변환만 하며 편집은 하지 않습니다.",
+      "local": "이 서버에 설치된 soffice. 최후의 수단이며 Docker 이미지에는 더 이상 들어 있지 않습니다.",
+      "none": "변환이 꺼져 있습니다. 오피스 파일은 PDF 보기, 표시, 시각 비교를 쓸 수 없습니다."
+    },
+    "overview": {
+      "title": "상태",
+      "testHint": "저장된 설정으로 편집기와 변환기를 시험합니다",
+      "testing": "시험하는 중…",
+      "fields": {
+        "browserEditing": "브라우저 편집",
+        "officeToPdf": "오피스 → PDF"
+      },
+      "editableWithProof_one": "편집 가능한 형식 {{count}}개 · 증명 키 있음",
+      "editableWithProof_other": "편집 가능한 형식 {{count}}개 · 증명 키 있음",
+      "editableNoProof_one": "편집 가능한 형식 {{count}}개 · 증명 키 없음",
+      "editableNoProof_other": "편집 가능한 형식 {{count}}개 · 증명 키 없음",
+      "off": "꺼짐",
+      "converterAuto": "{{label}}(자동)",
+      "fromEnv": "환경 변수의 기본값: <code>{{vars}}</code>. 여기에 저장한 값이 우선합니다."
+    },
+    "wopi": {
+      "title": "브라우저 편집(WOPI)",
+      "fields": {
+        "editorUrl": "편집기 주소(CDE 서버가 접속하는 주소)",
+        "publicUrl": "브라우저가 쓰는 주소(다른 경우)",
+        "wopiBase": "편집기가 보는 CDE 주소",
+        "jwt": "ONLYOFFICE JWT 비밀 값(JWT_SECRET과 같은 값)",
+        "sessionTtl": "편집기 세션 유지 시간"
+      },
+      "placeholder": {
+        "publicUrl": "예: https://office.company.com — 비어 있으면 편집기가 알려 주는 주소",
+        "wopiBase": "비어 있으면 브라우저 주소({{origin}})"
+      },
+      "options": {
+        "verifyProof": "WOPI 요청의 서명 확인(편집기의 검색 키를 사용한 X-WOPI-Proof). 문제를 해결하는 동안이 아니면 끄지 마세요."
+      },
+      "actions": {
+        "useThis": "이 주소 사용"
+      },
+      "help": "편집기가 여기에서 파일을 읽고 여기에 저장합니다(예: Docker 네트워크의 <code>http://app:8080</code>). ONLYOFFICE 변환도 이 주소를 씁니다.",
+      "hours_one": "{{count}}시간",
+      "hours_other": "{{count}}시간",
+      "minutes_one": "{{count}}분",
+      "minutes_other": "{{count}}분"
+    },
+    "converter": {
+      "title": "오피스 → PDF 변환기",
+      "description": "오피스 파일의 PDF 보기, 표시, 시각적 개정 비교, 일괄 PDF에 쓰입니다. 파일은 여기에 설정한 주소로만 전송됩니다.",
+      "fields": {
+        "url": "변환기 주소",
+        "gotenbergAuth": "Gotenberg 기본 인증(선택, 사용자:비밀번호)",
+        "timeout": "제한 시간(초)",
+        "maxFile": "최대 파일 크기(MB)",
+        "concurrency": "동시 작업 수",
+        "retries": "재시도 횟수"
+      },
+      "placeholder": {
+        "sameAsEditor": "비어 있으면 편집기 주소",
+        "stored": "저장되어 있습니다. 바꾸려면 입력하세요"
+      },
+      "actions": {
+        "removeStored": "저장된 인증 정보 삭제"
+      }
+    },
+    "actions": {
+      "revert": "되돌리기"
+    }
+  },
+  "oauth": {
+    "values": {
+      "baseUrl": "서버 주소(Foundation URL)",
+      "versions": "버전 목록",
+      "auth": "인증 주소(auth URL)",
+      "token": "접근 토큰 주소(token URL)",
+      "clientId": "클라이언트 ID(client_id)",
+      "redirect": "리디렉션 주소"
+    },
+    "connection": {
+      "title": "연결 정보",
+      "description": "OpenCDE 클라이언트(Solibri, IfcOpenShell, BCF 도구)는 먼저 서버 주소를 묻고, 나머지 주소는 /foundation/versions와 /foundation/1.1/auth로 스스로 찾습니다. 일부 양식은 각각 따로 묻습니다.",
+      "notConfigured": "이 주소들은 요청 주소에서 유추한 것입니다. 서버에서 CDE_PUBLIC_URL 변수를 고객이 쓰는 HTTPS 주소(예: https://cde.company.local)로 설정하세요."
+    },
+    "secretNotice": "\"{{name}}\"의 비밀 값을 지금 복사하세요. 다시 표시되지 않습니다:",
+    "apps": {
+      "title": "OAuth 애플리케이션",
+      "aecPilotHint": "Revit / Civil 3D 추가 기능용 기본 항목: 공개 클라이언트, 로컬 리디렉션, OpenCDE 문서 권한",
+      "description": "애플리케이션은 사용자의 동의와 사용자 본인의 프로젝트·폴더 권한으로 연결됩니다. 사용자는 내 계정 → 연결된 애플리케이션에서 접근을 해제할 수 있습니다.",
+      "actions": {
+        "addAecPilot": "AEC Pilot 추가",
+        "add": "+ 애플리케이션",
+        "connectionDetails": "연결 정보",
+        "disable": "사용 중지",
+        "enable": "사용",
+        "rotate": "비밀 값 다시 만들기",
+        "regenerate": "다시 만들기"
+      },
+      "columns": {
+        "app": "애플리케이션",
+        "clientId": "클라이언트 ID",
+        "scopes": "권한",
+        "usage": "사용 현황"
+      },
+      "badges": {
+        "disabled": "사용 중지됨"
+      },
+      "users_one": "사용자 {{count}}명",
+      "users_other": "사용자 {{count}}명",
+      "lastUsed": "마지막 사용 {{date}}",
+      "neverUsed": "사용 안 함",
+      "rotateTitle": "비밀 값 다시 만들기",
+      "rotateConfirm": "\"{{name}}\"의 새 비밀 값을 만들까요? 이전 비밀 값은 즉시 작동하지 않습니다.",
+      "deleteTitle": "애플리케이션 삭제",
+      "deleteConfirm": "\"{{name}}\"을(를) 삭제할까요? 모든 사용자의 동의와 접근 토큰도 함께 삭제됩니다.",
+      "empty": "등록된 애플리케이션이 없습니다."
+    },
+    "info": {
+      "title": "{{name}}: 연결 정보",
+      "description": "Solibri 비공개 연결 양식과 다른 OpenCDE 클라이언트가 이 값을 요구합니다.",
+      "secretHint": "비밀 값은 만들 때 한 번만 표시됩니다. 잃어버렸다면 다시 만드세요.",
+      "copyAll": {
+        "title": "모두 복사"
+      }
+    },
+    "dialog": {
+      "editTitle": "애플리케이션 편집",
+      "newTitle": "새 OAuth 애플리케이션",
+      "placeholder": {
+        "name": "예: Solibri Office",
+        "description": "동의 화면에 표시됩니다",
+        "redirects": "http://127.0.0.1/callback\nhttps://app.company.local/oauth/callback"
+      },
+      "fields": {
+        "redirects": "리디렉션 주소(한 줄에 주소 하나)",
+        "scopes": "권한"
+      },
+      "redirectHelp": "주소가 정확히 일치해야 합니다. 데스크톱 애플리케이션은 http://127.0.0.1과 http://localhost가 어떤 포트와도 일치합니다. 그 밖의 주소는 https를 써야 합니다.",
+      "scopesHelp": "읽기와 쓰기는 기존 CASK API를 엽니다. BCF와 문서 권한은 OpenCDE API용입니다."
+    },
+    "tokens": {
+      "title": "API 접근 토큰"
+    }
+  },
+  "forma": {
+    "title": "Forma 동기화",
+    "description": "Autodesk ACC / Forma의 폴더와 파일입니다. 기록(이슈, 검토)은 따로 동기화되며, 파일 엔진은 아직 없습니다. 이 화면은 예시입니다.",
+    "status": {
+      "ok": "정상",
+      "warn": "경고",
+      "paused": "일시 중지"
+    },
+    "fileActions": {
+      "new": "새 파일",
+      "version": "새 판",
+      "skipped": "건너뜀",
+      "error": "오류"
+    },
+    "syncNow": {
+      "title": "지금 동기화",
+      "confirm": "파일 동기화가 대기열에 들어간 것처럼 표시됩니다. 엔진이 아직 없어서 ACC에서 파일이 내려오지 않습니다.",
+      "queued": "파일 동기화를 대기열에 넣었습니다(예시)."
+    },
+    "actions": {
+      "queue": "대기열에 넣기",
+      "syncNow": "지금 동기화",
+      "addMapping": "+ 매핑 추가",
+      "openList": "목록 열기"
+    },
+    "badges": {
+      "sample": "예시",
+      "live": "실제",
+      "apsConfigured": "APS 설정됨",
+      "apsMissing": "APS 설정 없음",
+      "issues": "이슈: {{n}}",
+      "reviews": "검토: {{n}}",
+      "rfis": "질의(RFI): {{n}}",
+      "forms": "양식: {{n}}",
+      "pending": "대기 중인 파일: {{n}}",
+      "lastCopied": "지난 실행에서 복사: {{n}}"
+    },
+    "connection": {
+      "none": "연결 없음",
+      "meta": "{{project}} · 기록은 {{minutes}}분마다",
+      "hint": "프로젝트 설정 → Autodesk에서 ACC 프로젝트를 연결하세요."
+    },
+    "metrics": {
+      "lastRecordSync": "마지막 기록 동기화",
+      "nextScan": "다음 검색",
+      "lastFileRun": "마지막 파일 실행"
+    },
+    "mappings": {
+      "title": "파일 매핑",
+      "columns": {
+        "forma": "Forma",
+        "cde": "CDE",
+        "direction": "방향",
+        "lastRun": "마지막 실행"
+      },
+      "added": "매핑을 추가했습니다(예시, 저장되지 않음)."
+    },
+    "recent": {
+      "title": "최근 전송",
+      "description": "이름이 맞지 않는 항목은 건너뛰며, 원본에서 삭제된 파일은 CDE에 남습니다. 엔진이 연결되면 이 목록은 `integration_sync_runs`가 됩니다.",
+      "columns": {
+        "action": "동작"
+      }
+    },
+    "addDialog": {
+      "title": "매핑 추가",
+      "fields": {
+        "formaFolder": "Forma 폴더",
+        "cdeFolder": "CDE 폴더",
+        "direction": "방향",
+        "kinds": "파일 종류"
+      },
+      "sampleFolder": "04-시방서",
+      "hint": "저장되지 않습니다. Data Management가 연결되면 폴더 트리에서 고릅니다."
+    }
+  },
+  "license": {
+    "title": "라이선스",
+    "status": {
+      "none": "라이선스 없음",
+      "not_yet": "아직 유효하지 않음",
+      "active": "사용 중",
+      "expiring": "곧 만료",
+      "grace": "만료됨(유예 기간)",
+      "read_only": "읽기 전용",
+      "invalid": "유효하지 않음"
+    },
+    "statusText": {
+      "none": "CASK: 핵심 기능은 무료이며 제한이 없습니다. 라이선스를 설치하면 Enterprise 모듈이 켜집니다.",
+      "not_yet": "라이선스는 유효 시작일부터 적용되며, 그전에는 Enterprise 모듈이 꺼져 있습니다.",
+      "active": "라이선스가 유효합니다.",
+      "expiring": "라이선스가 {{days}}일 후 끝납니다. Enterprise 모듈을 계속 쓰려면 갱신하세요.",
+      "grace": "라이선스가 끝났습니다. 갱신하지 않으면 {{date}}에 Enterprise 모듈이 읽기 전용이 됩니다.",
+      "read_only": "라이선스가 끝났습니다. 갱신할 때까지 Enterprise 모듈은 읽기 전용입니다. 핵심 기능에는 영향이 없습니다.",
+      "invalid": "라이선스 파일을 사용할 수 없습니다."
+    },
+    "notEnforced": "이 설치에서는 라이선스 검사가 꺼져 있습니다(SITEKEEP_LICENSE_ENFORCE). 모듈은 설치된 패키지에 따라 작동합니다.",
+    "clockBehind": "서버 시계가 지금까지 확인된 가장 늦은 시각보다 느립니다. 라이선스는 그 시각을 기준으로 판단합니다.",
+    "installationTitle": "설치 ID",
+    "installationText": "라이선스를 요청할 때 이 ID를 보내세요. 라이선스는 이 설치용으로 만들어집니다.",
+    "copy": "복사",
+    "copied": "복사됨",
+    "detailsTitle": "라이선스 정보",
+    "fields": {
+      "customer": "고객",
+      "lid": "라이선스 번호",
+      "modules": "모듈",
+      "seats": "사용자 수",
+      "validUntil": "유효 기간",
+      "supportUntil": "업데이트 기간",
+      "plan": "요금제"
+    },
+    "seatsOf": "활성 사용자 {{used}} / {{seats}}명",
+    "seatsUnlimited": "활성 사용자 {{used}}명(무제한)",
+    "perpetual": "영구",
+    "moduleNames": {
+      "field": "현장",
+      "coordinate": "협업 조정",
+      "planning": "계획",
+      "cost": "비용",
+      "ai": "AI",
+      "manage": "관리",
+      "connect": "연결",
+      "platform": "플랫폼"
+    },
+    "uploadTitle": "라이선스 설치",
+    "replaceTitle": "라이선스 교체",
+    "uploadText": "받은 라이선스 파일(license.json)을 선택하세요.",
+    "fileLabel": "라이선스 파일",
+    "installed": "라이선스를 설치했습니다.",
+    "remove": "라이선스 제거",
+    "removeTitle": "라이선스를 제거할까요?",
+    "removeText": "Enterprise 모듈이 꺼집니다. 데이터는 그대로 남고 라이선스를 설치하면 다시 쓸 수 있습니다.",
+    "problems": {
+      "format": "CASK 라이선스 파일이 아닙니다.",
+      "unknown_key": "이 버전이 모르는 키로 서명된 라이선스입니다.",
+      "dev_key_in_production": "개발용 라이선스입니다. 운영 설치에서는 작동하지 않습니다.",
+      "signature": "라이선스 서명이 맞지 않습니다. 파일이 바뀌었거나 손상되었습니다.",
+      "payload": "라이선스 내용을 읽을 수 없습니다.",
+      "other_installation": "이 라이선스는 다른 설치용입니다.",
+      "build_after_support": "이 CASK 버전은 지원 기간이 끝난 뒤에 배포되었습니다."
+    },
+    "seatsOver": "라이선스가 허용하는 것보다 활성 사용자가 {{count}}명 더 많습니다. 계정을 비활성화하거나 사용자 수를 늘릴 때까지 Enterprise 모듈은 읽기 전용입니다.",
+    "online": {
+      "onlineTitle": "온라인 활성화",
+      "onlineText": "받은 활성화 키(SK-XXXX-XXXX-XXXX-XXXX)를 입력하세요. 서버가 라이선스를 가져오고 매일 밤 갱신하며, 설치 ID, 버전, 활성 사용자 수만 보냅니다.",
+      "keyLabel": "활성화 키",
+      "activate": "활성화",
+      "activated": "라이선스를 활성화했습니다.",
+      "trial": "30일 체험 시작",
+      "trialText": "사용자 10명용 Plus 모듈, 설치당 한 번.",
+      "checkNow": "지금 확인",
+      "checked": "라이선스를 확인했습니다.",
+      "lastCheck": "마지막 확인: {{date}}",
+      "lastOk": "라이선스 서비스의 마지막 응답: {{date}}",
+      "results": {
+        "valid": "라이선스를 받음",
+        "unchanged": "변경 없음",
+        "invalid": "거부됨",
+        "unreachable": "연결할 수 없음"
+      },
+      "offlineHint": "이 서버에서 인터넷을 쓸 수 없나요? 대신 고객 포털에서 받은 라이선스 파일을 아래에서 올리세요.",
+      "onlineProblems": {
+        "revoked": "라이선스 서비스가 더 이상 이 라이선스를 인정하지 않습니다({{reason}}). 해결하지 않으면 {{date}}에 Enterprise 모듈이 읽기 전용이 됩니다.",
+        "offline_too_long": "이 라이선스는 온라인으로 확인해야 하는데 라이선스 서비스에 30일 넘게 연결하지 못했습니다. {{date}}에 Enterprise 모듈이 읽기 전용이 됩니다."
+      },
+      "plans": {
+        "standard": "Enterprise Standard",
+        "plus": "Enterprise Plus",
+        "trial": "체험",
+        "internal": "내부용"
+      }
+    }
+  },
+  "invitations": {
+    "title": "초대",
+    "description": "계정이 없는 사람도 이메일로 프로젝트에 초대할 수 있습니다(프로젝트 설정 → 구성원과 설정 마법사). 시스템 관리자는 언제나 초대할 수 있습니다. 기본값은 꺼짐이며, 이때 프로젝트 관리자는 이미 계정이 있는 사람만 추가할 수 있습니다.",
+    "projectAdmins": "프로젝트 관리자가 계정이 없는 사람을 초대할 수 있음",
+    "pickerScope": {
+      "title": "구성원 추가 시 고를 수 있는 사람",
+      "help": "프로젝트 관리자가 프로젝트 설정 → 구성원 → 구성원 추가에서 볼 수 있는 사람입니다. 그 밖의 사람은 정확한 이메일 주소로 추가합니다. 시스템 관리자는 항상 모든 사람을 봅니다.",
+      "options": {
+        "company": "자기 회사 사람만(권장)",
+        "projects": "자기 회사와 관리하는 프로젝트의 구성원",
+        "everyone": "서버의 모든 사람(이름과 이메일이 보임)"
+      }
+    }
+  },
+  "security": {
+    "title": "로그인 보안",
+    "description": "로그인 실패 한도, 로그인 유지 시간, 2단계 인증을 설정합니다. 변경 내용은 감사 기록에 남습니다.",
+    "saved": "저장했습니다.",
+    "twoFactor": {
+      "heading": "2단계 인증",
+      "require": "2단계 인증을 필수로 하는 대상",
+      "options": {
+        "off": "없음(각자 선택)",
+        "admins": "모든 시스템 관리자",
+        "all": "모든 사용자"
+      },
+      "help": "대상이지만 아직 설정하지 않은 사람은 다음 로그인 때 세션이 시작되기 전에 설정합니다. 이미 열려 있는 세션은 계속됩니다. API 접근 토큰과 OAuth 애플리케이션에는 영향이 없습니다.",
+      "companies": "이 회사의 사람에게도 필수로 함",
+      "companiesHelp": "사용자 본인의 회사 또는 프로젝트에서 대표하는 회사가 목록에 있을 때 적용됩니다.",
+      "projects": "이 프로젝트의 구성원에게도 필수로 함",
+      "projectsHelp": "이 프로젝트 중 하나의 구성원일 때 적용되며, 나중에 추가된 사람은 다음 로그인 때 설정합니다.",
+      "add": "추가…",
+      "remove": "목록에서 {{name}} 제거"
+    },
+    "limits": {
+      "heading": "로그인 실패와 세션"
+    },
+    "fields": {
+      "failureLimit": "계정당 실패 횟수",
+      "ipFailureLimit": "IP 주소당 실패 횟수",
+      "failureWindowMinutes": "집계 시간(분)",
+      "sessionAbsoluteDays": "세션 길이(일)",
+      "sessionIdleHours": "미사용 제한(시간)"
+    },
+    "help": {
+      "failureLimit": "넘으면 가장 오래된 실패가 집계 시간을 벗어날 때까지 계정이 잠깁니다(기본 10).",
+      "ipFailureLimit": "모든 계정을 합친 값입니다. 사무실 전체가 한 주소를 쓸 수 있습니다(기본 50).",
+      "failureWindowMinutes": "이보다 오래된 실패는 세지 않습니다(기본 15).",
+      "sessionAbsoluteDays": "활동 여부와 상관없이 로그인한 뒤 이 기간이 지나면 세션이 끝납니다(기본 14).",
+      "sessionIdleHours": "이 시간 동안 사용하지 않으면 세션이 끝납니다. 0이면 사용하지 않습니다(기본 12)."
+    },
+    "unlock": {
+      "heading": "잠긴 로그인",
+      "description": "예를 들어 사용자가 비밀번호를 너무 여러 번 잘못 입력한 경우, 현재 잠금을 모두 지금 해제합니다.",
+      "action": "모든 잠금 해제",
+      "done": "모든 잠금을 해제했습니다."
+    }
+  },
+  "auditor": {
+    "notice": "감사자로 로그인했습니다. 보안 기록, 모든 프로젝트의 감사 기록, 개인정보 센터를 볼 수 있고 CSV로 내려받을 수 있습니다. 변경은 할 수 없습니다."
+  },
+  "securityLog": {
+    "title": "보안 기록",
+    "description": "로그인과 로그인 실패, 잠금, 2단계 인증 변경, 사용자와 권한, 권한·설정 변경, 외부 연결, 접근 키와 OAuth 허용, 기록 내보내기, 보안 경보를 모든 프로젝트와 프로젝트 밖에 걸쳐 최신순으로 보여 줍니다. IP 주소와 브라우저는 보존되는 동안 표시됩니다(개인정보 센터 → 보존).",
+    "allDescription": "모든 프로젝트와 시스템의 감사 기록을 최신순으로 보여 줍니다.",
+    "scopes": {
+      "security": "보안 이벤트",
+      "all": "모든 이벤트"
+    },
+    "onlyEntry": "{{id}}번 항목만 표시.",
+    "filters": {
+      "type": "종류",
+      "ip": "IP 주소",
+      "project": "프로젝트"
+    },
+    "types": {
+      "sign_in": "로그인",
+      "two_factor": "2단계 인증",
+      "users": "사용자",
+      "permissions": "권한과 역할",
+      "settings": "설정",
+      "connections": "외부 연결",
+      "api_access": "접근 키와 OAuth",
+      "audit": "기록과 보존",
+      "alerts": "보안 경보"
+    },
+    "columns": {
+      "project": "프로젝트"
+    }
+  },
+  "securityAlerts": {
+    "badge": "보안 경보",
+    "person": "사용자: {{name}}",
+    "occurrences_one": "{{count}}번 더 발생, 마지막 {{date}}",
+    "occurrences_other": "{{count}}번 발생, 마지막 {{date}}",
+    "mailed": "이메일 발송됨",
+    "notification": "경보가 개인정보 유출일 수 있다면, GDPR(제33조)은 인지한 때부터 72시간 안에 감독 기관에 알리도록 하고, KVKK(제12조)는 가능한 한 빨리 위원회에 알리도록 합니다. 경보를 확인하거나 무시한 사실은 감사 기록에 남습니다.",
+    "actions": {
+      "acknowledge": "확인",
+      "dismiss": "무시",
+      "showEvent": "이벤트 보기"
+    },
+    "history": "최근 보안 경보",
+    "columns": {
+      "time": "시각",
+      "alert": "경보",
+      "person": "사용자",
+      "status": "상태"
+    },
+    "status": {
+      "open": "열림",
+      "acknowledged": "확인함",
+      "dismissed": "무시함"
+    },
+    "handledBy": "처리: {{name}}",
+    "rules": {
+      "failed_sign_ins_account": {
+        "title": "한 계정의 로그인 실패 다수",
+        "body": "한 계정에서 {{minutes}}분 안에 로그인 실패 {{count}}회(기준 {{threshold}}회)."
+      },
+      "failed_sign_ins_global": {
+        "title": "로그인 실패 다수",
+        "body": "설치 전체에서 {{minutes}}분 안에 로그인 실패 {{count}}회(기준 {{threshold}}회)."
+      },
+      "bulk_download": {
+        "title": "대량 내려받기",
+        "body": "한 사용자가 {{minutes}}분 안에 파일 {{count}}개를 내려받았습니다(기준 {{threshold}}개)."
+      },
+      "new_admin": {
+        "title": "새 시스템 관리자",
+        "body": "한 사용자에게 시스템 관리자 권한이 부여되었습니다."
+      },
+      "kill_switch_off": {
+        "title": "외부 연결을 다시 켬",
+        "body": "\"모든 외부 연결 끄기\"가 해제되어 외부 연결이 다시 허용됩니다."
+      },
+      "two_factor_off": {
+        "title": "2단계 인증 필수 해제",
+        "body": "로그인할 때 2단계 인증이 더 이상 필수가 아닙니다."
+      },
+      "audit_chain_broken": {
+        "title": "감사 기록 연결 검사 실패",
+        "body": "감사 기록의 해시 연결에 대한 일일 검사가 {{id}}번 항목에서 실패했습니다({{reason}})."
+      }
+    },
+    "settings": {
+      "title": "보안 경보",
+      "description": "경보는 시스템 관리자가 확인하거나 무시할 때까지 관리 화면 맨 위에 카드로 표시됩니다. 감사 기록은 1분마다, 해시 연결은 하루에 한 번 검사합니다. 변경 내용은 감사 기록에 남습니다.",
+      "rules": "규칙",
+      "thresholds": "기준",
+      "fields": {
+        "failedSignInsAccount": "계정당 로그인 실패",
+        "failedSignInsGlobal": "전체 로그인 실패",
+        "failedSignInsWindowMinutes": "로그인 집계 시간(분)",
+        "bulkDownloadFiles": "한 사용자가 내려받은 파일 수",
+        "bulkDownloadWindowMinutes": "내려받기 집계 시간(분)"
+      },
+      "email": "이메일",
+      "emailTo": "경보를 받을 주소",
+      "emailHelp": "한 줄에 주소 하나, 최대 10개. 이메일에는 경보 이름과 시각만 담기며 개인정보는 없습니다.",
+      "mail": {
+        "ok": "이메일을 보낼 수 있습니다.",
+        "smtp_not_configured": "이메일이 발송되지 않습니다. SMTP가 설정되지 않았습니다(CDE_SMTP_URL, CDE_SMTP_FROM).",
+        "smtp_disabled": "이메일이 발송되지 않습니다. 개인정보 센터에서 SMTP가 꺼져 있습니다."
+      }
+    }
+  },
+  "oidc": {
+    "title": "OpenID Connect 로그인",
+    "description": "조직의 신원 제공자(Entra ID, Keycloak, Okta, Google Workspace, Authentik …)로 로그인합니다. 제공자마다 로그인 화면에 버튼이 생기고 개인정보 센터에 별도 스위치가 있습니다. 변경 내용은 감사 기록에 남습니다.",
+    "empty": "아직 제공자가 없습니다.",
+    "off": "꺼짐",
+    "saved": "저장했습니다.",
+    "testOk": "검색이 작동합니다: {{issuer}}(서명: {{algorithms}}).",
+    "deleteTitle": "제공자 삭제",
+    "deleteConfirm": "{{name}}을(를) 삭제할까요? 로그인 버튼은 사라지지만 계정은 남습니다.",
+    "secretStored": "저장되어 있습니다. 유지하려면 비워 두세요",
+    "secretNone": "없음(PKCE를 쓰는 공개 클라이언트)",
+    "noCompany": "회사 없음",
+    "actions": {
+      "add": "제공자 추가",
+      "test": "시험"
+    },
+    "columns": {
+      "provider": "제공자",
+      "issuer": "발급자",
+      "accounts": "계정"
+    },
+    "accounts": {
+      "create": "처음 로그인할 때 생성",
+      "existing": "기존 사용자와 초대받은 사람만"
+    },
+    "dialog": {
+      "newTitle": "새 OpenID Connect 제공자",
+      "editTitle": "{{name}} 편집"
+    },
+    "sections": {
+      "button": "로그인 버튼",
+      "accounts": "로그인할 수 있는 사람",
+      "claims": "클레임",
+      "trust": "신뢰"
+    },
+    "fields": {
+      "id": "짧은 ID",
+      "name": "표시 이름",
+      "issuer": "발급자 URL",
+      "clientId": "클라이언트 ID",
+      "clientSecret": "클라이언트 비밀 값",
+      "scopes": "범위",
+      "redirectUri": "리디렉션 URI(제공자에 등록하세요)",
+      "buttonLabel": "버튼 문구",
+      "buttonColor": "아이콘 색",
+      "allowedDomains": "허용 이메일 도메인",
+      "defaultCompany": "새 계정의 회사",
+      "emailClaim": "이메일 클레임",
+      "nameClaim": "이름 클레임",
+      "groupsClaim": "그룹 클레임",
+      "adminGroup": "시스템 관리자 그룹"
+    },
+    "placeholder": {
+      "buttonLabel": "Contoso로 로그인",
+      "adminGroup": "사용 안 함(비움)"
+    },
+    "options": {
+      "enabled": "제공자 사용",
+      "createAccounts": "처음 로그인할 때 계정 만들기",
+      "trustUnverifiedEmail": "확인되지 않은 이메일 주소 신뢰",
+      "trustProviderMfa": "제공자의 다중 인증 로그인 신뢰"
+    },
+    "help": {
+      "id": "영문 소문자, 숫자, 하이픈. 리디렉션 URI에 쓰이며 나중에 바꿀 수 없습니다.",
+      "issuer": "CASK는 발급자 URL 뒤에 /.well-known/openid-configuration을 붙여 읽습니다. https://가 필요합니다(http://는 localhost만).",
+      "redirectUri": "저장하면 제공자에 등록할 리디렉션 URI가 여기에 표시됩니다.",
+      "allowedDomains": "쉼표로 구분하며 하위 도메인도 일치합니다. 비우면 모든 도메인.",
+      "createAccounts": "꺼짐(권장): 기존 사용자와 열려 있는 초대가 있는 사람만 로그인할 수 있습니다. 켜짐: 새 사람은 일반 사용자가 됩니다.",
+      "adminGroup": "설정하면 이 그룹(그룹 클레임)의 구성원이 로그인할 때 시스템 관리자가 됩니다. 권한은 자동으로 회수되지 않습니다.",
+      "trustUnverifiedEmail": "꺼짐: 제공자가 주소를 확인해야 합니다(email_verified). 조직이 직접 주소를 부여하는 제공자에만 켜세요.",
+      "trustProviderMfa": "켜짐: 제공자가 다중 인증 로그인(amr)을 알려 주면 CASK는 자체 2단계 코드를 묻지 않습니다. 꺼짐: 비밀번호 로그인과 같이 2단계 인증이 적용됩니다."
+    }
+  },
+  "updates": {
+    "title": "새 버전",
+    "running": "실행 중인 버전",
+    "development": "개발 빌드",
+    "latest": "최신 릴리스",
+    "unknown": "아직 알 수 없음",
+    "fromGithub": "(GitHub 기준)",
+    "fromLicence": "(라이선스 서비스 기준)",
+    "lastCheck": "마지막 확인",
+    "never": "없음",
+    "succeeded": "성공",
+    "failed": "실패",
+    "automatic": "자동 확인",
+    "automaticLabel": "하루에 한 번 새 버전 확인",
+    "privacy": "CASK는 하루에 한 번 GitHub에 최신 릴리스 번호를 묻습니다. 이 설치에 대한 정보는 전혀 보내지 않습니다. 관리 → 개인정보 센터에서 이 연결을 확인하고 멈출 수 있습니다.",
+    "check": "업데이트 확인",
+    "upToDate": "최신 상태입니다.",
+    "devBuild": "개발 빌드이므로 업데이트가 제공되지 않습니다.",
+    "nothingFound": "릴리스를 찾지 못했습니다.",
+    "prompt": {
+      "title": "새 버전을 자동으로 확인할까요?",
+      "text": "CASK는 하루에 한 번 GitHub에 최신 릴리스 번호를 묻습니다. 이 설치에 대한 정보는 보내지 않습니다. 언제든 끌 수 있습니다.",
+      "turnOn": "켜기",
+      "notNow": "나중에"
+    },
+    "available": {
+      "title": "CASK {{latest}}을(를) 사용할 수 있습니다 — 현재 {{current}}",
+      "published": "{{date}} 배포.",
+      "notes": "릴리스 노트",
+      "how": "업데이트 방법:",
+      "bundle": "설치 패키지:",
+      "bundleDir": "새 번들 폴더",
+      "compose": "Docker Compose: .env에 새 버전을 설정한 뒤",
+      "docs": "안내서",
+      "backup": "업데이트하기 전에 백업하세요. 데이터베이스 마이그레이션은 시작할 때 자동으로 실행됩니다."
+    },
+    "release": "{{version}}판",
+    "developmentCommit": "개발 빌드({{commit}})"
+  },
+  "projects": {
+    "title": "프로젝트",
+    "help": "이 서버의 모든 프로젝트입니다. 보관된 프로젝트는 읽기 전용이며 일반 프로젝트 목록에서 숨겨집니다. 언제든 복원할 수 있습니다.",
+    "searchPlaceholder": "코드 또는 이름으로 검색",
+    "searchLabel": "프로젝트 검색",
+    "statusLabel": "보기",
+    "status": {
+      "active": "진행 중",
+      "archived": "보관",
+      "all": "전체",
+      "closed": "종료"
+    },
+    "columns": {
+      "project": "프로젝트",
+      "status": "상태",
+      "members": "구성원",
+      "created": "만든 날",
+      "actions": "작업"
+    },
+    "empty": "프로젝트가 없습니다.",
+    "archive": {
+      "title": "프로젝트 보관",
+      "message": "\"{{name}}\"을(를) 보관할까요? 읽기 전용이 되고 프로젝트 목록에서 사라집니다. 삭제되는 것은 없으며 여기서 복원할 수 있습니다.",
+      "action": "보관",
+      "label": "{{name}} 보관"
+    },
+    "unarchive": {
+      "title": "프로젝트 복원",
+      "message": "\"{{name}}\"을(를) 복원할까요? 프로젝트 목록에 다시 나타나고 편집할 수 있습니다.",
+      "action": "복원",
+      "label": "{{name}} 복원"
+    }
+  },
+  "templates": {
+    "title": "프로젝트 서식 라이브러리",
+    "help": "회사의 서식입니다. 프로젝트의 구조(폴더, 이름 규칙, 역할, 설정. 파일과 기록은 제외)를 저장해 두고 새 프로젝트에서 그것으로 시작할 수 있습니다.",
+    "columns": {
+      "name": "서식",
+      "source": "원본 프로젝트",
+      "contents": "내용",
+      "created": "만든 날"
+    },
+    "counts": "폴더 {{folders}}개, 워크플로 {{workflows}}개",
+    "empty": "아직 서식이 없습니다. 프로젝트를 서식으로 저장하세요.",
+    "save": {
+      "open": "프로젝트를 서식으로 저장",
+      "title": "프로젝트를 서식으로 저장",
+      "hint": "서식에는 구조만 저장됩니다. 폴더와 권한, 이름 규칙, 속성, 역할, 워크플로, 설정입니다.",
+      "project": "프로젝트",
+      "chooseProject": "프로젝트 선택",
+      "name": "서식 이름",
+      "description": "설명",
+      "noFiles": "{{code}}의 파일, 기록, 사람은 저장되지 않습니다."
+    },
+    "edit": {
+      "title": "서식 편집",
+      "label": "{{name}} 편집"
+    },
+    "delete": {
+      "title": "서식 삭제",
+      "message": "서식 \"{{name}}\"을(를) 삭제할까요? 이미 이 서식으로 만든 프로젝트에는 영향이 없습니다.",
+      "label": "{{name}} 삭제"
+    }
+  },
+  "smtp": {
+    "title": "이메일(SMTP)",
+    "intro": "서버는 초대, 보안 경보, 공식 서신, 워크플로 이메일을 이 메일 서버로 보냅니다. 변경하면 바로 적용되며 다시 시작할 필요가 없습니다. 켜고 끄는 스위치는 개인정보 센터의 \"SMTP\" 연결입니다.",
+    "source": {
+      "fromEnv": "환경 변수에서",
+      "fromSettings": "여기에서 설정",
+      "none": "설정 안 됨"
+    },
+    "lockedNotice": "이 설정은 환경 변수(<code>CDE_SMTP_URL</code>, <code>CDE_SMTP_FROM</code>)에서 오며 우선합니다. 여기서 편집하려면 서버에서 변수를 제거하세요.",
+    "privacyOff": "<link>개인정보 센터</link>에서 SMTP 연결이 꺼져 있어 이메일이 발송되지 않습니다.",
+    "fields": {
+      "host": "서버",
+      "port": "포트",
+      "security": "보안",
+      "auth": "인증",
+      "user": "사용자 이름",
+      "password": "비밀번호",
+      "fromName": "보내는 사람 이름",
+      "fromAddress": "보내는 주소",
+      "replyTo": "회신 주소(선택)"
+    },
+    "security": {
+      "none": "없음",
+      "starttls": "STARTTLS",
+      "ssl": "SSL/TLS"
+    },
+    "auth": {
+      "none": "없음",
+      "password": "사용자 이름과 비밀번호"
+    },
+    "passwordStored": "비밀번호가 저장되어 있으며 표시되지 않습니다.",
+    "passwordRemoved": "저장하면 비밀번호가 삭제됩니다.",
+    "replyToPlaceholder": "보내는 주소와 같음",
+    "actions": {
+      "changePassword": "변경",
+      "removePassword": "삭제"
+    },
+    "saved": "저장했습니다. 새 설정을 사용 중입니다.",
+    "test": {
+      "title": "시험 이메일 보내기",
+      "help": "위의 값(입력한 비밀번호는 저장하기 전에도 사용)으로 이 주소에만 이메일 한 통을 보냅니다.",
+      "helpLocked": "환경 변수 설정으로 이 주소에만 이메일 한 통을 보냅니다.",
+      "placeholder": "you@example.com",
+      "send": "시험 이메일 보내기",
+      "sending": "보내는 중…",
+      "ok": "시험 이메일을 {{to}}(으)로 보냈습니다.",
+      "failed": "시험 이메일을 보내지 못했습니다: {{error}}"
+    },
+    "placeholder": {
+      "host": "smtp.example.com",
+      "fromName": "CASK",
+      "fromAddress": "sitekeep@example.com"
+    }
+  },
+  "sharing": {
+    "title": "외부 문서 링크",
+    "description": "계정이 없는 사람도 만료되는 링크로 파일을 내려받을 수 있습니다. 링크에는 무작위 키가 들어 있고(지문만 저장), 비밀번호를 걸 수 있으며, 취소할 수 있고, 내려받을 때마다 감사 기록에 남습니다. 끄면 모든 외부 링크가 멈추며 이미 보낸 링크도 작동하지 않습니다.",
+    "enabled": "링크를 통한 외부 링크와 송부 허용",
+    "maxDays": "링크의 최대 유효 기간:",
+    "days_one": "{{count}}일",
+    "days_other": "{{count}}일"
+  },
+  "feedback": {
+    "title": "의견 보내기",
+    "description": "\"의견 보내기\"로 보낸 메시지를 최신순으로 보여 줍니다. 화면 캡처는 이 서버에만 보관됩니다.",
+    "empty": "아직 의견이 없습니다. 계정 메뉴나 도움말 패널에서 보낼 수 있습니다.",
+    "screenshot": "화면 캡처",
+    "delete": "삭제",
+    "columns": {
+      "date": "날짜",
+      "user": "보낸 사람",
+      "page": "화면",
+      "message": "메시지",
+      "status": "상태"
+    },
+    "status": {
+      "new": "새 의견",
+      "read": "읽음",
+      "done": "완료"
+    }
+  },
+  "usage": {
+    "title": "사용 통계",
+    "period": "기간",
+    "days_one": "최근 {{count}}일",
+    "days_other": "최근 {{count}}일",
+    "off": "사용 통계가 꺼져 있습니다. 개인정보 센터 → 설정에서 켜세요.",
+    "empty": "이 기간에 집계된 것이 없습니다.",
+    "columns": {
+      "page": "화면",
+      "views": "조회",
+      "exits": "이탈",
+      "exitRate": "이탈률"
+    },
+    "note": "화면 유형과 일별 합계만 저장하며 사람, 프로젝트, 기록은 저장하지 않습니다. 이탈: 사용자가 앱을 떠나기 전 마지막 화면."
+  }
+}

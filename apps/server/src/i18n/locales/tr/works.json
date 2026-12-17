@@ -162,7 +162,7 @@
     "receipt": "Alındı Onayı",
     "receiptName": "Ad Soyad / Firma:",
     "receiptSign": "Tarih / İmza:",
-    "footer": "{{number}} · SiteKeep ile oluşturuldu · Sayfa {{page}}/{{pages}}"
+    "footer": "{{number}} · CASK ile oluşturuldu · Sayfa {{page}}/{{pages}}"
   },
   "registers": {
     "submittals": "Teknik Onay Listesi",

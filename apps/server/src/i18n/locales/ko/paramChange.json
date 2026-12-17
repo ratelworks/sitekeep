@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "request": "변경 요청"
+  },
+  "errors": {
+    "changedMeanwhile": "그 사이 요청이 바뀌었습니다. 페이지를 새로 고치세요."
+  },
+  "warnings": {
+    "noElements": "선택 또는 조건에 맞는 객체가 없습니다.",
+    "unknownSelected_one": "선택한 객체 {{count}}개가 이 판에 없어 건너뜁니다({{list}}).",
+    "unknownSelected_other": "선택한 객체 {{count}}개가 이 판에 없어 건너뜁니다({{list}}).",
+    "newProperty_one": "\"{{field}}\"은(는) 모델에 없습니다. 객체 {{count}}개에 새 속성으로 추가됩니다.",
+    "newProperty_other": "\"{{field}}\"은(는) 모델에 없습니다. 객체 {{count}}개에 새 속성으로 추가됩니다."
+  },
+  "guard": {
+    "classMissing": "클래스 \"{{name}}\"이(가) 모델에 없습니다.",
+    "storeyMissing": "층 \"{{name}}\"이(가) 모델에 없습니다.",
+    "propertyMissing": "속성 \"{{name}}\"이(가) 모델에 없습니다.",
+    "valueMissing": "값 \"{{value}}\"이(가) 문장에도 모델에도 없습니다.",
+    "inventedProperty": "속성 \"{{name}}\"이(가) 모델에 없습니다(만들어낸 속성).",
+    "noBoolean": "문장에 \"{{name}}\"의 예/아니요 값이 없습니다.",
+    "newValueMissing": "새 값 \"{{value}}\"이(가) 문장에 없습니다.",
+    "noScope": "어떤 객체가 바뀌는지 분명하지 않습니다(클래스, 층, 조건 없음).",
+    "notJson": "응답이 JSON이 아닙니다.",
+    "answer": "응답"
+  },
+  "jobs": {
+    "timeout": "파라미터 변경이 제한 시간을 넘겼습니다.",
+    "workerExit": "프로세스가 코드 {{code}}(으)로 끝났습니다."
+  },
+  "notifications": {
+    "pending": "승인 대기 중인 파라미터 변경: {{code}} {{title}}",
+    "approved": "파라미터 변경 승인됨: {{code}} {{title}}",
+    "rejected": "파라미터 변경 반려됨: {{code}} {{title}}",
+    "authoring": "Revit에서 적용할 파라미터 변경: {{code}} {{title}}",
+    "verified": "V{{version}}에서 확인된 파라미터 변경: {{title}}"
+  }
+}

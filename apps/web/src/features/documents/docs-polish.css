@@ -27,7 +27,7 @@
 .search-results-table td, .search-results-table th { vertical-align: top; }
 .search-results-table .search-hit-folder { min-width: 140px; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; word-break: normal; overflow-wrap: normal; }
 .search-results-table .search-hit-name { min-width: 0; overflow-wrap: break-word; word-break: normal; }
-.search-hit-line { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.search-hit-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .context-menu { position: fixed; z-index: 60; min-width: 190px; }
 .context-menu button.danger { color: var(--danger); }
 .context-menu .context-menu-sep { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border); }
@@ -36,10 +36,10 @@
 .drawer-skeleton { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
 @keyframes skeleton-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
-.compare-preparing-bar { height: 4px; margin-bottom: 10px; border-radius: 2px; background: linear-gradient(90deg, var(--surface-3) 25%, var(--primary) 50%, var(--surface-3) 75%); background-size: 200% 100%; animation: skeleton-shimmer 1.4s linear infinite; }
+.compare-preparing-bar { height: 4px; margin-bottom: 12px; border-radius: 4px; background: linear-gradient(90deg, var(--surface-3) 25%, var(--primary) 50%, var(--surface-3) 75%); background-size: 200% 100%; animation: skeleton-shimmer 1.4s linear infinite; }
 .compare-preparing-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .compare-preparing-steps .todo { color: var(--muted); }
-.compare-preparing-steps .current { font-weight: 600; }
+.compare-preparing-steps .current { font-weight: 700; }
 .compare-preparing-steps .done { color: var(--text-2); }
 
 /* Quick access above the folder tree (#207 P2) and the favourite star in the file panel. */
@@ -50,29 +50,29 @@
 .quick-access-phone { padding: 4px 8px 0; }
 .quick-access-phone .quick-access .tree-node { min-height: 40px; }
 /* #207: sharing dialog and the public share page. */
-.share-tabs { gap: 6px; margin-bottom: 10px; }
+.share-tabs { gap: 8px; margin-bottom: 12px; }
 .share-link-row { gap: 8px; margin: 4px 0; flex-wrap: wrap; align-items: center; }
 .share-link-row input[readonly] { flex: 1 1 240px; min-width: 0; margin: 0; }
 .share-link-name { min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.share-recipient { gap: 6px; margin: 4px 0; flex-wrap: wrap; }
+.share-recipient { gap: 8px; margin: 4px 0; flex-wrap: wrap; }
 .share-recipient input { flex: 1 1 160px; min-width: 0; margin: 0; }
 .share-table-wrap { overflow-x: auto; }
 .share-page { min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 0 16px 32px; }
 .share-page-head { width: 100%; max-width: 760px; display: flex; align-items: center; gap: 8px; padding: 16px 0; }
-.share-page-card { width: 100%; max-width: 760px; padding: 20px; }
+.share-page-card { width: 100%; max-width: 760px; padding: 24px; }
 .share-page-card h1 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
 /* #207: folder upload menu and the pre-upload preview. */
 .upload-menu { position: relative; display: inline-block; }
-.upload-menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 170px; margin: 0; padding: 4px; list-style: none; box-shadow: var(--shadow, 0 6px 24px rgba(0, 0, 0, 0.18)); }
+.upload-menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 170px; margin: 0; padding: 4px; list-style: none; box-shadow: none; }
 .upload-menu-list button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; border: 0; background: none; text-align: left; border-radius: 4px; }
 .upload-menu-list button:hover, .upload-menu-list button:focus-visible { background: var(--surface-2); }
 .upload-table .upload-fix { margin-left: 4px; vertical-align: middle; }
 .upload-table .upload-fix-input { display: block; width: 100%; min-width: 180px; margin-top: 4px; }
-.upload-table .upload-required { margin: 2px 0; }
-.upload-table .upload-required label { margin: 0; font-size: 12px; }
+.upload-table .upload-required { margin: 4px 0; }
+.upload-table .upload-required label { margin: 0; font-size: 16px; }
 .upload-table .upload-required input, .upload-table .upload-required select { margin: 0; min-width: 120px; }
 /* #207: folder tree search, windowed rows. */
-.folder-tree .tree-search { display: flex; gap: 4px; align-items: center; padding: 0 8px 6px; position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.folder-tree .tree-search { display: flex; gap: 4px; align-items: center; padding: 0 8px 8px; position: sticky; top: 0; background: var(--surface); z-index: 1; }
 .folder-tree .tree-search input { flex: 1; min-width: 0; margin: 0; }
 .folder-tree .tree-search button { flex: 0 0 auto; }
 .folder-tree .tree-rows .tree-node { box-sizing: border-box; }
@@ -80,21 +80,21 @@
 .folder-tree .tree-hit { min-height: 34px; }
 .folder-tree .tree-hit-show { opacity: 0.6; flex: 0 0 auto; }
 .folder-tree .tree-hit:hover .tree-hit-show, .folder-tree .tree-hit-show:focus-visible { opacity: 1; }
-.folder-tree .tree-empty { padding: 4px 14px; margin: 0; }
+.folder-tree .tree-empty { padding: 4px 16px; margin: 0; }
 /* #207: column chooser. */
 /* #207: folder picker (Move / Copy). */
-.folder-picker input[type="search"] { margin-bottom: 6px; }
-.folder-picker-list { max-height: 260px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; padding: 4px; display: flex; flex-direction: column; gap: 1px; }
+.folder-picker input[type="search"] { margin-bottom: 8px; }
+.folder-picker-list { max-height: 260px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; padding: 4px; display: flex; flex-direction: column; gap: 0; }
 .folder-picker-item { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0; width: 100%; min-height: 34px; padding: 4px 8px; border: 0; background: none; border-radius: 4px; }
 .folder-picker-item:hover { background: var(--surface-2); }
-.folder-picker-item.selected { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.folder-picker-item.selected { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
 .folder-picker-path { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: normal; }
 /* #207: attribute grid editor. */
 .bulk-grid-wrap { max-height: 55vh; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
 .bulk-grid { width: 100%; border-collapse: collapse; }
-.bulk-grid th, .bulk-grid td { padding: 4px 6px; vertical-align: top; text-align: left; white-space: nowrap; }
+.bulk-grid th, .bulk-grid td { padding: 4px 8px; vertical-align: top; text-align: left; white-space: nowrap; }
 .bulk-grid th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
 .bulk-grid td:first-child, .bulk-grid th:first-child { position: sticky; left: 0; background: var(--surface); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
 .bulk-grid td input, .bulk-grid td select { min-width: 130px; margin: 0; }
-.toast-note { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 8px 14px; border-radius: 8px; z-index: 70; }
-.toast-note { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 8px 14px; border-radius: 8px; z-index: 70; }
+.toast-note { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 8px 16px; border-radius: 8px; z-index: 70; }
+.toast-note { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 8px 16px; border-radius: 8px; z-index: 70; }

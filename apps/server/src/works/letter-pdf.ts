@@ -223,8 +223,8 @@ export async function letterPdf(p: LetterPdfInput): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setTitle(p.number);
   doc.setSubject(letterSubject(p.letter, p.title));
-  doc.setProducer("SiteKeep");
-  doc.setCreator("SiteKeep");
+  doc.setProducer("CASK");
+  doc.setCreator("CASK");
   const f: Fonts = await pdfFonts(doc);
   const langs = letterLanguages(p.letter);
   const columns = langs.length > 1 && p.letter.layout === "columns";

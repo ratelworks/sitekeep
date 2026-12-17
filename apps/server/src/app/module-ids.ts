@@ -50,8 +50,9 @@ export function moduleIds(env: string | undefined = process.env.SITEKEEP_MODULES
 }
 
 /** The edition this installation runs: no module is SiteKeep Community, any module SiteKeep Enterprise. */
-export function editionName(ids: readonly string[] = moduleIds()): "SiteKeep Community" | "SiteKeep Enterprise" {
-  return ids.length ? "SiteKeep Enterprise" : "SiteKeep Community";
+export function editionName(ids: readonly string[] = moduleIds()): "CASK" | "CASK + SiteKeep Enterprise" {
+  // 라텔웍스 CASK 도면함(SiteKeep 기반 포크) — 포크는 자기 이름을 쓴다(TRADEMARKS.md). 상용 모듈은 SiteKeep 제품이라 그 이름 그대로
+  return ids.length ? "CASK + SiteKeep Enterprise" : "CASK";
 }
 
 /** The module is on in this process (installed, in SITEKEEP_MODULES and, when enforced, licensed). */

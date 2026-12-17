@@ -1,10 +1,10 @@
 {
   "title": "İşaretlemeler",
-  "toggle": "✎ İşaretlemeler",
+  "toggle": "İşaretlemeler",
   "panel": "İşaretlemeler",
   "actions": {
-    "pin": "📍 Nokta İşaretlemesi",
-    "draw": "✎ Görünüme Çiz",
+    "pin": "Nokta İşaretlemesi",
+    "draw": "Görünüme Çiz",
     "save": "Kaydet",
     "cancel": "Vazgeç",
     "undo": "Geri Al",
@@ -17,7 +17,7 @@
     "toIssue": "Sorun Oluştur",
     "carryOver": "Taşı",
     "send": "Gönder",
-    "back": "← Tüm İşaretlemeler",
+    "back": "Tüm İşaretlemeler",
     "closePanel": "İşaretlemeleri Kapat"
   },
   "kind": {

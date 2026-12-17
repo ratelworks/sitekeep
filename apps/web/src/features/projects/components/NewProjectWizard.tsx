@@ -25,7 +25,7 @@ export function NewProjectWizard({ onClose, onCreated }: { onClose(): void; onCr
 
   const open = (id: string) => {
     onCreated();
-    navigate(`/projects/${id}/files`);
+    navigate(`/projects/${id}/sheets`);
   };
 
   return (

@@ -6,6 +6,7 @@
  * Markups start as drafts (only the author sees them) and are published explicitly.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { Icon, type IconName } from "../../../shared/ui/Icon";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import type { PDFDocumentProxy, PDFPageProxy, PageViewport } from "pdfjs-dist";
@@ -55,25 +56,25 @@ const MULTI_POINT = new Set<Tool>(["polyline", "measure", "area"]);
 
 const TOOLS: {
   id: Tool;
-  icon: string;
+  icon: IconName;
   labelKey: "documents:viewer.tools.select" | "documents:viewer.tools.area" | (typeof SHAPE_LABEL_KEYS)[MarkupShape["type"]];
 }[] = [
-  { id: "select", icon: "↖", labelKey: "documents:viewer.tools.select" },
-  { id: "pen", icon: "✎", labelKey: SHAPE_LABEL_KEYS.pen },
-  { id: "rect", icon: "▭", labelKey: SHAPE_LABEL_KEYS.rect },
-  { id: "cloud", icon: "☁", labelKey: SHAPE_LABEL_KEYS.cloud },
-  { id: "arrow", icon: "↗", labelKey: SHAPE_LABEL_KEYS.arrow },
-  { id: "text", icon: "T", labelKey: SHAPE_LABEL_KEYS.text },
-  { id: "pin", icon: "📍", labelKey: SHAPE_LABEL_KEYS.pin },
-  { id: "highlight", icon: "🖍", labelKey: SHAPE_LABEL_KEYS.highlight },
-  { id: "polyline", icon: "⟋", labelKey: SHAPE_LABEL_KEYS.polyline },
-  { id: "stamp", icon: "▣", labelKey: SHAPE_LABEL_KEYS.stamp },
+  { id: "select", icon: "select", labelKey: "documents:viewer.tools.select" },
+  { id: "pen", icon: "pen", labelKey: SHAPE_LABEL_KEYS.pen },
+  { id: "rect", icon: "rect", labelKey: SHAPE_LABEL_KEYS.rect },
+  { id: "cloud", icon: "cloud", labelKey: SHAPE_LABEL_KEYS.cloud },
+  { id: "arrow", icon: "arrow", labelKey: SHAPE_LABEL_KEYS.arrow },
+  { id: "text", icon: "text", labelKey: SHAPE_LABEL_KEYS.text },
+  { id: "pin", icon: "pin", labelKey: SHAPE_LABEL_KEYS.pin },
+  { id: "highlight", icon: "highlight", labelKey: SHAPE_LABEL_KEYS.highlight },
+  { id: "polyline", icon: "polyline", labelKey: SHAPE_LABEL_KEYS.polyline },
+  { id: "stamp", icon: "stamp", labelKey: SHAPE_LABEL_KEYS.stamp },
 ];
 /** Measurement tools, shown after the markup tools. */
 const MEASURE_TOOLS: typeof TOOLS = [
-  { id: "measure", icon: "📏", labelKey: SHAPE_LABEL_KEYS.measure },
-  { id: "area", icon: "▱", labelKey: "documents:viewer.tools.area" },
-  { id: "scale", icon: "⇔", labelKey: SHAPE_LABEL_KEYS.scale },
+  { id: "measure", icon: "ruler", labelKey: SHAPE_LABEL_KEYS.measure },
+  { id: "area", icon: "area", labelKey: "documents:viewer.tools.area" },
+  { id: "scale", icon: "scale", labelKey: SHAPE_LABEL_KEYS.scale },
 ];
 /** Drawing scales offered without calibration (the PDF printed at its paper size). */
 const SCALE_RATIOS = [1, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
@@ -518,7 +519,7 @@ export function PdfViewerPage() {
             {t("viewers:pdf.thumbnails")}
           </button>
           <button type="button" className={`small${findOpen ? " on" : ""}`} aria-pressed={findOpen} onClick={() => setFindOpen((x) => !x)} title={t("viewers:pdf.find.hint")}>
-            ⌕ {t("viewers:pdf.find.open")}
+            <Icon name="search" /> {t("viewers:pdf.find.open")}
           </button>
         </ViewerHeader>
       )}
@@ -534,7 +535,7 @@ export function PdfViewerPage() {
           </button>
         </div>
         <div className="row" style={{ alignItems: "flex-start" }}>
-          <h3 style={{ margin: 0, wordBreak: "break-all", flex: 1 }}>📕 {info?.fileName ?? "…"}</h3>
+          <h3 style={{ margin: 0, wordBreak: "break-all", flex: 1 }}>{info?.fileName ?? "…"}</h3>
         </div>
         {info && (
           <div className="row wrap small" style={{ margin: "8px 0" }}>
@@ -739,7 +740,7 @@ export function PdfViewerPage() {
                 disabled={item.id !== "select" && !canMarkup}
                 onClick={() => setTool(item.id)}
               >
-                <span style={{ fontWeight: 700 }} aria-hidden="true">{item.icon}</span> <span className="tool-label">{t(item.labelKey)}</span>
+                <Icon name={item.icon} /> <span className="tool-label">{t(item.labelKey)}</span>
               </button>
             ) : (
               <span key={`sep${i}`} className="pdf-sep" />

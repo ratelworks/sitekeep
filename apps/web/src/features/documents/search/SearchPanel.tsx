@@ -235,7 +235,7 @@ export function SearchPanel({
         <h2 style={{ margin: 0 }}>{t("searchPanel.title")}</h2>
         <div className="spacer" />
         <button className="ghost" onClick={onClose} aria-label={t("common:actions.close")}>
-          ✕
+          <Icon name="close" />
         </button>
       </div>
       <nav className="tabs search-panel-tabs" role="tablist">
@@ -584,7 +584,7 @@ export function SearchPanel({
                         set({ attrs: Object.keys(next).length ? next : undefined });
                       }}
                     >
-                      ✕
+                      <Icon name="close" />
                     </button>
                   </div>
                 );
@@ -633,7 +633,7 @@ export function SearchPanel({
                   {t("common:actions.save")}
                 </button>
                 <button type="button" className="ghost" onClick={() => setSaving(null)} aria-label={t("common:actions.cancel")}>
-                  ✕
+                  <Icon name="close" />
                 </button>
               </div>
             )}

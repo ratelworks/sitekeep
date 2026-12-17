@@ -27,7 +27,7 @@
   "spec": {
     "title": "Specification Analysis",
     "actions": {
-      "backToDocuments": "← Documents",
+      "backToDocuments": "Documents",
       "newAnalysis": "+ Start Specification Analysis",
       "report": "Report"
     },
@@ -51,7 +51,7 @@
   },
   "specView": {
     "actions": {
-      "back": "← Specification Analysis",
+      "back": "Specification Analysis",
       "viewPdf": "View PDF",
       "import": "Import as Submittal Items",
       "aiClassify": "Classify Unclassified Items with AI",

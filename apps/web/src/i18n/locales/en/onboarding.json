@@ -319,7 +319,7 @@
     "pages": {
       "general": {
         "title": "Help",
-        "body": "SiteKeep keeps your project's documents, work, issues and models in one place. Pick a page from the menu on the left; Help at the top right of every page opens this panel for that page.",
+        "body": "CASK keeps your project's documents, work, issues and models in one place. Pick a page from the menu on the left; Help at the top right of every page opens this panel for that page.",
         "tip1": "Search everything in the project with Ctrl+K.",
         "tip2": "Press ? to see all keyboard shortcuts.",
         "tip3": "Deleted something by mistake? Press \"Undo\" on the note at the bottom."

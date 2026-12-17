@@ -138,7 +138,7 @@ export function BuildPanel({
           ) : null}
           <h3>{t("build.rfi.officialResponse")}</h3>
           {b.officialResponse ? (
-            <p style={{ whiteSpace: "pre-wrap", borderLeft: "3px solid var(--ok, #1a7f37)", paddingLeft: 10 }}>{b.officialResponse}</p>
+            <p style={{ whiteSpace: "pre-wrap" }}>{b.officialResponse}</p>
           ) : (
             <p className="muted">{t("build.rfi.notAnswered")}</p>
           )}

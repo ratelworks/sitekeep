@@ -117,7 +117,7 @@
     "name": "Deleted user #{{id}}"
   },
   "export": {
-    "readme": "SiteKeep personal data export\nCreated: {{date}}\n\nEvery section is included twice: json/<section>.json (machine-readable) and csv/<section>.csv (semicolon separated, UTF-8).\n\nSections (rows):\n{{sections}}\n\n{{files}}\n\nNot included: password hash, the values of access keys, other people's personal data.\nThis file is deleted from the server {{days}} days after it was created.\n",
+    "readme": "CASK personal data export\nCreated: {{date}}\n\nEvery section is included twice: json/<section>.json (machine-readable) and csv/<section>.csv (semicolon separated, UTF-8).\n\nSections (rows):\n{{sections}}\n\n{{files}}\n\nNot included: password hash, the values of access keys, other people's personal data.\nThis file is deleted from the server {{days}} days after it was created.\n",
     "filesIncluded": "Contents of {{count}} of {{total}} uploaded file versions are in files/ (see files.csv for the full list).",
     "filesListed": "Uploaded files are listed in files.csv; their contents are not included."
   },

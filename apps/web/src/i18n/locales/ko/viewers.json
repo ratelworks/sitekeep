@@ -1,0 +1,306 @@
+{
+  "actions": {
+    "fit": "맞춤",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "previous": "이전",
+    "next": "다음"
+  },
+  "messages": {
+    "notFound": "찾을 수 없음"
+  },
+  "open": {
+    "loading": "뷰어를 불러오는 중…",
+    "bar": {
+      "backHint": "폴더로 돌아가기",
+      "actions": {
+        "folder": "폴더"
+      },
+      "breadcrumb": "폴더 경로",
+      "version": "판",
+      "currentVersion": "V{{version}}(현재)",
+      "fullScreen": "전체 화면",
+      "exitFullScreen": "전체 화면 끝내기"
+    },
+    "badges": {
+      "oldVersion": "이전 판"
+    },
+    "fields": {
+      "version": "판",
+      "uploaded": "올린 날짜"
+    },
+    "currentVersion": "(현재: V{{version}})",
+    "preview": {
+      "messages": {
+        "queued": "미리보기 대기 중…",
+        "processing": "미리보기 준비 중…",
+        "unavailable": "이 서버에 미리보기 도구가 설치되어 있지 않습니다.",
+        "askAdmin": "시스템 관리자에게 알려 주세요."
+      },
+      "errors": {
+        "failed": "미리보기를 만들 수 없습니다.",
+        "failedWith": "미리보기를 만들 수 없습니다: {{error}}"
+      }
+    },
+    "converter": {
+      "title": "미리보기에 변환기가 필요합니다",
+      "description": ".{{extension}}은(는) 오래된 바이너리 형식이라 브라우저에서 바로 볼 수 없습니다. 파일을 내려받아 여세요.",
+      "hintDocx": "새 형식(.docx)은 브라우저에서 열립니다.",
+      "hintPptx": "새 형식(.pptx)은 브라우저에서 열립니다.",
+      "adminHint": "관리자: 관리 → 오피스 연동에서 변환기(ONLYOFFICE, Collabora 또는 Gotenberg)를 연결하면 이 파일도 열립니다.",
+      "userHint": "이 파일을 여기서 열고 싶으면 시스템 관리자에게 알려 주세요.",
+      "errors": {
+        "failed": "변환을 할 수 없습니다.",
+        "failedWith": "변환을 할 수 없습니다: {{error}}"
+      }
+    },
+    "noPreview": {
+      "title": "미리보기 없음 — 내려받기",
+      "description": ".{{extension}} 파일은 브라우저에서 볼 수 없습니다. 파일을 내려받아 알맞은 프로그램으로 여세요."
+    },
+    "messages": {
+      "noDownload": "이 파일을 내려받을 권한이 없습니다."
+    }
+  },
+  "office": {
+    "pdfLayout": {
+      "hint": "변환기가 만든 PDF: 쪽 배치가 정확하고 표시 가능",
+      "actions": {
+        "open": "쪽 배치(PDF)로 열기",
+        "retry": "PDF 다시 시도"
+      },
+      "status": {
+        "preparing": "PDF 준비 중…"
+      }
+    },
+    "print": {
+      "hint": "인쇄하거나 PDF로 저장",
+      "title": "인쇄 / PDF로 저장",
+      "actions": {
+        "menu": "인쇄 / PDF",
+        "print": "인쇄"
+      },
+      "help": "인쇄 창에서 “PDF로 저장”을 선택하세요. 쪽 배치는 대략적입니다.",
+      "noExactPdf": "정확한 PDF가 필요하면 관리자가 서버에서 변환기를 켤 수 있습니다.",
+      "exactPdf": "<link>정확한 PDF 열기</link>(변환기가 만듦)."
+    },
+    "zoom": {
+      "fields": {
+        "zoom": "확대/축소"
+      },
+      "fitHint": "쪽을 창 너비에 맞춥니다"
+    },
+    "find": {
+      "placeholder": "문서에서 검색"
+    },
+    "largeFile": {
+      "title": "큰 파일",
+      "description": "{{size}} MB. 브라우저에서 열면 느리고 메모리를 많이 씁니다.",
+      "actions": {
+        "openAnyway": "그래도 열기"
+      }
+    }
+  },
+  "document": {
+    "pagesHint": "Word가 저장한 쪽 나눔 기준, 대략적",
+    "pages_one": "{{count}}쪽",
+    "pages_other": "{{count}}쪽",
+    "simpleViewHint": "간단 보기: 글, 제목, 목록, 표, 그림. 쪽 배치는 아닙니다.",
+    "badges": {
+      "simpleView": "간단 보기"
+    },
+    "messages": {
+      "preparing": "문서 준비 중…"
+    },
+    "errors": {
+      "noContent": "content.xml이 없습니다. OpenDocument 파일이 아닙니다.",
+      "openFailed": "문서를 열 수 없습니다."
+    },
+    "failed": {
+      "title": "브라우저에서 문서를 열 수 없습니다",
+      "description": "파일이 손상되었거나 지원하지 않는 기능이 있을 수 있습니다. 내려받아 여세요."
+    },
+    "empty": "빈 문서입니다.",
+    "pageBreak": "쪽 나눔"
+  },
+  "sheet": {
+    "messages": {
+      "loading": "스프레드시트를 불러오는 중…"
+    },
+    "empty": "빈 파일입니다.",
+    "hiddenSheet": "숨긴 시트",
+    "find": {
+      "placeholder": "시트에서 검색"
+    },
+    "freezeHint": "스크롤해도 첫 행을 고정합니다",
+    "actions": {
+      "freeze": "첫 행 고정"
+    },
+    "size": "{{rows}}행 × {{cols}}열",
+    "truncated": "(제한에서 잘림)",
+    "print": {
+      "options": {
+        "thisSheet": "이 시트({{name}})",
+        "allSheets": "모든 시트({{count}})"
+      },
+      "help": "A4. 넓은 표는 가로로 인쇄하고 쪽 너비에 맞게 줄입니다.",
+      "rowLimit": "시트마다 처음 {{rows}}행만 인쇄합니다.",
+      "moreRows": "… {{rows}}행 더(인쇄 안 됨)."
+    }
+  },
+  "slides": {
+    "errors": {
+      "openFailed": "프레젠테이션을 열 수 없습니다: {{message}}",
+      "browserFailed": "브라우저에서 프레젠테이션을 열 수 없습니다: {{message}}",
+      "slideFailed": "이 슬라이드를 그릴 수 없습니다."
+    },
+    "messages": {
+      "loading": "프레젠테이션을 불러오는 중…",
+      "preparingBrowser": "브라우저에서 프레젠테이션을 준비하는 중…"
+    },
+    "previousSlide": "이전 슬라이드",
+    "nextSlide": "다음 슬라이드",
+    "slideLabel": "슬라이드 {{n}}",
+    "presentHint": "전체 화면(F)",
+    "browserViewHint": "브라우저에서 그림: 글, 그림, 도형, 표, 차트. 애니메이션은 없고 글꼴이 다를 수 있습니다.",
+    "browserViewButtonHint": "브라우저에서 슬라이드 그리기(변환기 없이 보기)",
+    "markupHint": "PDF 뷰어에서 열기(표시)",
+    "exactPdfTab": "정확한 PDF가 새 탭에서 열립니다. 거기서 인쇄하거나 저장하세요.",
+    "presentExit": "{{slide}} / {{total}} · 끝내려면 Esc",
+    "actions": {
+      "present": "발표 모드",
+      "notes": "메모",
+      "browserView": "브라우저 보기",
+      "markup": "표시"
+    },
+    "badges": {
+      "browserView": "브라우저 보기"
+    }
+  },
+  "simple": {
+    "image": {
+      "error": "이미지를 표시할 수 없습니다(브라우저가 이 형식을 지원하지 않을 수 있습니다)."
+    },
+    "text": {
+      "actions": {
+        "source": "원본",
+        "wrap": "줄 바꿈"
+      },
+      "summary": "{{lines}}줄 · {{size}}",
+      "truncated": "파일의 앞부분만 보여 줍니다. 나머지는 내려받아 확인하세요."
+    },
+    "media": {
+      "videoError": "이 동영상 형식은 브라우저에서 재생할 수 없습니다. 파일을 내려받아 여세요.",
+      "audioError": "이 오디오 형식은 브라우저에서 재생할 수 없습니다. 파일을 내려받아 여세요."
+    },
+    "email": {
+      "noSubject": "(제목 없음)",
+      "noBody": "(본문 없음)",
+      "attachmentName": "첨부 파일",
+      "attachmentsHint": "첨부 파일을 보려면 파일을 내려받아 메일 프로그램에서 여세요.",
+      "fields": {
+        "from": "보낸 사람",
+        "to": "받는 사람",
+        "cc": "참조"
+      }
+    }
+  },
+  "modelMore": {
+    "actions": {
+      "pinIssue": "핀에서 이슈 만들기",
+      "viewIssue": "화면에서 이슈 만들기",
+      "fourD": "일정"
+    }
+  },
+  "pdf": {
+    "thumbnails": "쪽",
+    "page": "{{page}}쪽",
+    "find": {
+      "open": "찾기",
+      "hint": "문서에서 찾기(Ctrl+F)",
+      "placeholder": "문서에서 찾기",
+      "searching": "찾는 중…",
+      "count": "{{count}}개 중 {{index}}번째",
+      "none": "일치하는 항목 없음",
+      "previous": "이전 일치 항목",
+      "next": "다음 일치 항목",
+      "close": "검색 닫기"
+    }
+  },
+  "cask": {
+    "sheetbar": "도곽",
+    "prev": "이전 도곽",
+    "next": "다음 도곽",
+    "pick": "도곽 고르기",
+    "position": "{{total}}장 중 {{n}}",
+    "whole": "화면 맞춤",
+    "parts": {
+      "view": "표시 · {{name}}",
+      "combination": "{{name}} 외 {{n}}개",
+      "choose": "표시할 정보",
+      "hint": "함께 볼 정보를 고르세요. 각 숫자는 블록 안을 제외한 파일 전체 개수입니다.",
+      "nested": "블록 안",
+      "needOne": "한 가지 이상 고르세요.",
+      "apply": "적용",
+      "close": "닫기",
+      "original": "전체 원본",
+      "restore": "선택 보기로 복귀",
+      "failed": "선택한 정보를 열 수 없습니다. 전체 원본으로 확인하세요.",
+      "texts": "도면 글자",
+      "current": "이 도곽",
+      "outside": "도곽 밖",
+      "file": "파일 전체",
+      "search": "글자 찾기",
+      "all": "모든 종류",
+      "found": "{{n}}개 · 글자를 누르면 도면에서 그 위치를 엽니다.",
+      "empty": "표시할 글자가 없습니다.",
+      "more": "더 보기",
+      "body": "도면 본체",
+      "presentation": "표현",
+      "dimensions": "치수",
+      "identity": "도면 식별",
+      "design": "설계 정보",
+      "instructions": "시공 지시",
+      "law": "법령",
+      "management": "관리 정보",
+      "unresolved": "미해석",
+      "openOriginal": "원본 보기",
+      "lawHint": "법령은 도면에 적힌 원문입니다. 현재 적용 여부는 확인이 필요합니다."
+    },
+    "loading": "도면을 여는 중",
+    "failed": "도면을 열지 못했습니다. 다시 열거나 파일을 내려받으세요.",
+    "changes": "바뀐 곳",
+    "changesCount": "V{{base}} 대비 {{n}}곳",
+    "changesHere": "이 도면 {{n}}곳",
+    "changesNone": "V{{base}} 대비 이 도면은 바뀐 곳이 없습니다",
+    "newSheet": "V{{base}}에 없던 새 도면",
+    "status": {
+      "added": "더해짐",
+      "removed": "빠짐",
+      "changed": "바뀜",
+      "moved": "옮김",
+      "other": "해치·곡선 등 바뀜"
+    },
+    "changesNotComparable": "V{{base}} 와 도면 단위가 달라 바뀐 곳을 비교할 수 없습니다",
+    "legend": "색 범례",
+    "prevChange": "이전 바뀐 곳",
+    "nextChange": "다음 바뀐 곳",
+    "cloud": "검토 묶음",
+    "clusterAt": "{{total}}곳 중 {{n}}",
+    "changedMark": "바뀜",
+    "renumbered": "도면번호 바뀜 {{from}} → {{to}}",
+    "previousUnreadable": "V{{base}} 파일을 읽을 수 없어 비교하지 못했습니다(파일이 잘렸거나 손상됨)",
+    "scaleDiffers": "V{{base}}과 도면 축척이 달라 이 도면은 비교하지 않았습니다",
+    "redrawn": "V{{base}}과 선이 거의 전부 달라 새로 그린 도면으로 보고 하나하나 표시하지 않았습니다",
+    "changesSheets": "V{{base}} 대비 도면 {{n}}장 바뀜",
+    "fileSummary": "이 판 전체: {{parts}}",
+    "sumNew": "새 도면 {{n}}장",
+    "sumRemoved": "없어진 도면 {{n}}장",
+    "sumRedrawn": "새로 그림 {{n}}장",
+    "sumRenumbered": "번호 바뀜 {{n}}장",
+    "sumScale": "축척 다름 {{n}}장",
+    "shapesSkipped": "선이 너무 많아 이 도면은 글자·블록만 비교했습니다(선 변경은 확인하지 못함)",
+    "uncheckedCount": "{{n}}장 선 비교 못 함",
+    "unitsUnknown": "도면 단위가 적혀 있지 않음(길이·수량은 확인 필요)"
+  }
+}

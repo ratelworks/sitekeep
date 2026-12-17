@@ -121,7 +121,7 @@
     "pageNotInNew": "Sayfa {{page}} · yeni versiyonda yok",
     "pageRegions_one": "Sayfa {{page}} · {{count}} değişen bölge",
     "pageRegions_other": "Sayfa {{page}} · {{count}} değişen bölge",
-    "footer": "SiteKeep · Revizyon Karşılaştırma"
+    "footer": "CASK · Revizyon Karşılaştırma"
   },
   "modelReport": {
     "title": "Model karşılaştırması: {{file}} V{{from}} → V{{to}}",

@@ -2,6 +2,7 @@
  * Varlıklar (#207 P3, docs/features/ASSETS.md): the project's assets register — list with search and status
  * filter, a form for create / edit (location, model element, documents), delete with confirmation, CSV export.
  */
+import { Icon } from "../../shared/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -291,7 +292,7 @@ function AssetDialog({ asset, onClose, onSaved }: { asset: AssetDto | null; onCl
                 <span>{d.name}</span>
                 {!readOnly && (
                   <button type="button" className="ghost small" aria-label={t("assets.removeDoc", { name: d.name })} onClick={() => setDocs((l) => l.filter((x) => x.fileId !== d.fileId))}>
-                    ✕
+                    <Icon name="close" />
                   </button>
                 )}
               </li>

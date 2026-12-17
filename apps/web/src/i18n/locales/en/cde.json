@@ -105,7 +105,7 @@
       "grants": "Folder permissions decide as set; owner teams are informative.",
       "team_only": "A team's WIP folder is closed outside the team. A permission for someone else on it is an exception with a reason."
     },
-    "empty": "No task teams yet. Create one per company, or let SiteKeep create them from the project's companies.",
+    "empty": "No task teams yet. Create one per company, or let CASK create them from the project's companies.",
     "lead": "Lead",
     "columns": {
       "team": "Team",

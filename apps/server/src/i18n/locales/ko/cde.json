@@ -1,0 +1,131 @@
+{
+  "errors": {
+    "archiveFolderUnknown": "보관 폴더가 이 프로젝트의 폴더가 아닙니다.",
+    "namingStandardUnknown": "이 프로젝트의 명명 표준이 아닙니다.",
+    "duplicateTransition": "전환 {{transition}}이(가) 두 번 이상 나열되었습니다.",
+    "sameState": "전환 {{transition}}은(는) 상태를 바꾸지 않습니다.",
+    "workflowOnlyForReview": "전환 {{transition}}: 워크플로는 검토 전환에만 지정할 수 있습니다.",
+    "workflowUnknown": "전환에 지정된 워크플로가 이 프로젝트의 워크플로가 아닙니다."
+  },
+  "documentCode": {
+    "taken": "문서 코드 {{code}}은(는) 다른 문서({{path}})에서 이미 사용 중입니다. 다른 코드를 쓰거나, 그 문서의 새 판을 올려 주세요.",
+    "renameLocked": "이 문서는 공유 상태의 사본({{path}})이 있어 이름을 더 이상 바꿀 수 없습니다. 프로젝트 관리자가 사유를 적고 이름을 바꿀 수 있습니다.",
+    "renameReasonRequired": "공유된 문서의 이름을 바꾸려면 사유가 필요합니다."
+  },
+  "teams": {
+    "errors": {
+      "reasonRequired": "이 폴더는 작업 팀 \"{{team}}\"의 작업 중 폴더입니다. 팀 밖의 사람에게 권한을 주는 것은 예외이므로 사유를 적어 주세요.",
+      "notWip": "작업 중 상태의 폴더만 작업 팀이 소유할 수 있습니다."
+    },
+    "entities": {
+      "team": "작업 팀"
+    }
+  },
+  "codes": {
+    "errors": {
+      "suitabilityUnknown": "용도 코드 {{value}}은(는) 이 프로젝트의 코드({{scheme}})가 아닙니다. 여기서 쓸 수 있는 코드: {{allowed}}.",
+      "suitabilityState": "용도 코드 {{value}}은(는) {{state}} 상태에서 쓸 수 없습니다. 여기서 쓸 수 있는 코드: {{allowed}}.",
+      "revisionFormat": "개정 {{value}}은(는) 프로젝트의 개정 체계({{scheme}})를 따르지 않습니다. 여기서 기대되는 값: {{allowed}}.",
+      "revisionState": "개정 {{value}}은(는) {{state}} 상태에서 쓸 수 없습니다. 여기서 기대되는 값: {{allowed}}.",
+      "reasonRequired": "{{state}} 상태인 판의 코드를 바꾸려면 사유가 필요합니다.",
+      "adminRequired": "{{state}} 상태인 판의 코드는 프로젝트 관리자만 바꿀 수 있습니다.",
+      "noEditPermission": "이 판의 코드를 바꾸려면 폴더 편집 권한이 필요합니다."
+    },
+    "states": {
+      "wip": "작업 중",
+      "shared": "공유",
+      "published": "발행",
+      "archived": "보관",
+      "none": "상태가 없는 폴더"
+    },
+    "schemes": {
+      "iso_uk_na": "ISO 19650 UK NA",
+      "legacy_r": "기존 R00 방식",
+      "custom": "사용자 지정",
+      "letter_rev": "문자 개정"
+    },
+    "fields": {
+      "suitability": "용도",
+      "revision": "개정"
+    }
+  },
+  "transitions": {
+    "uploadNeedsReview": "{{state}}에는 파일을 직접 올릴 수 없습니다. 프로젝트의 ISO 19650 규칙에 따라 {{from}}에서 {{workflow}}을(를) 거쳐 들어옵니다. 작업 중에 올린 뒤 검토를 요청해 주세요.",
+    "uploadForbidden": "프로젝트의 ISO 19650 규칙에 따라 {{state}}에는 파일을 직접 올릴 수 없습니다.",
+    "moveNeedsReview": "문서는 {{from}}에서 {{to}}(으)로 이동이 아니라 {{workflow}}을(를) 통해서만 넘어갑니다.",
+    "moveAutomatic": "{{from}}에서 {{to}}(으)로 가는 단계는 시스템만 처리합니다.",
+    "moveForbidden": "프로젝트의 ISO 19650 규칙은 문서를 {{from}}에서 {{to}}(으)로 옮기는 것을 허용하지 않습니다.",
+    "leaveForbidden": "{{from}} 상태의 문서는 CDE 상태 밖으로 옮길 수 없습니다.",
+    "reasonRequired": "이 전환에는 사유가 필요합니다.",
+    "namedWorkflow": "검토 워크플로 \"{{name}}\"",
+    "anyReview": "승인된 검토",
+    "reviewNotAllowed": "프로젝트의 ISO 19650 규칙은 {{from}}에서 {{to}}(으)로 가는 검토를 허용하지 않습니다.",
+    "reviewWrongWorkflow": "{{from}}에서 {{to}}(으)로 갈 때 프로젝트의 ISO 19650 규칙은 {{workflow}}을(를) 요구합니다. 그 워크플로를 선택해 주세요.",
+    "overrideReasonRequired": "예외 처리에는 사유가 필요합니다.",
+    "overrideSameFolder": "파일이 이미 이 폴더에 있습니다."
+  },
+  "notifications": {
+    "returned": "{{name}}이(가) {{review}}에서 반려되었습니다",
+    "outcome": {
+      "rejected": "반려되었습니다. 문서는 용도 S0인 작업 중 상태로 돌아갑니다.",
+      "revise": "수정 후 재제출입니다. 문서는 용도 S0인 작업 중 상태로 돌아갑니다."
+    }
+  },
+  "deliveryPlan": {
+    "entities": {
+      "milestone": "마일스톤",
+      "deliverable": "예정 납품물",
+      "team": "작업 팀"
+    },
+    "errors": {
+      "notAllowed": "프로젝트 관리자와 작업 팀 \"{{team}}\"의 팀장만 납품 계획을 변경할 수 있습니다.",
+      "noTeam": "납품물을 맡을 작업 팀을 선택해 주세요.",
+      "codeRequired": "예정 문서 코드를 입력해 주세요.",
+      "titleRequired": "납품물의 제목을 입력해 주세요.",
+      "codeTaken": "문서 코드 {{code}}은(는) 이 프로젝트에 이미 계획되어 있습니다.",
+      "codeNaming": "문서 코드 {{code}}이(가) 명명 표준 \"{{standard}}\"을(를) 따르지 않습니다: {{errors}}",
+      "dueOrder": "발행 기한({{published}})이 공유 기한({{shared}})보다 빠릅니다.",
+      "milestoneUnknown": "이 프로젝트의 마일스톤이 아닙니다.",
+      "milestoneTaken": "이름이 \"{{name}}\"인 마일스톤이 이미 있습니다.",
+      "suitabilityUnknown": "용도 코드 {{value}}은(는) 이 프로젝트의 코드가 아닙니다.",
+      "revisionUnknown": "개정 {{value}}은(는) 프로젝트의 개정 체계를 따르지 않습니다.",
+      "leadNotMember": "팀장은 작업 팀의 구성원이어야 합니다.",
+      "fileType": "Excel(.xlsx) 또는 CSV 파일을 선택해 주세요.",
+      "fileUnreadable": "파일을 스프레드시트로 읽을 수 없습니다.",
+      "noCodeColumn": "첫 행에 문서 코드 열(\"문서 코드\")이 있어야 합니다.",
+      "empty": "파일에 머리글 아래 행이 없습니다.",
+      "tooManyRows": "파일의 행이 {{max}}개를 넘습니다.",
+      "rowTeamUnknown": "작업 팀 \"{{team}}\"은(는) 이 프로젝트의 팀이 아닙니다.",
+      "rowDate": "{{column}}: \"{{value}}\"은(는) 날짜가 아닙니다 (YYYY-MM-DD 또는 DD.MM.YYYY 형식으로 쓰세요).",
+      "rowTarget": "{{milestone}}: {{error}}",
+      "rowDuplicate": "문서 코드 {{code}}이(가) 파일에 두 번 이상 나열되었습니다."
+    },
+    "columns": {
+      "code": "문서 코드",
+      "title": "제목",
+      "team": "작업 팀",
+      "discipline": "공종",
+      "docType": "유형",
+      "dueShared": "공유 기한",
+      "duePublished": "발행 기한",
+      "notes": "비고",
+      "status": "상태",
+      "late": "지연",
+      "document": "문서"
+    },
+    "statuses": {
+      "not_started": "시작 전",
+      "wip": "작업 중",
+      "shared": "공유",
+      "published": "발행"
+    },
+    "late": {
+      "shared": "기한까지 공유되지 않음",
+      "published": "기한까지 발행되지 않음"
+    },
+    "sheetName": "납품 계획",
+    "fileName": "납품-계획",
+    "milestonesSheet": "마일스톤",
+    "noTeam": "(팀 없음)"
+  }
+}

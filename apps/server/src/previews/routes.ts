@@ -1,8 +1,7 @@
 /**
  * In-browser viewers: preview status and derivatives of a version.
  *   GET  /projects/:pid/versions/:vid/preview          viewer kind + derivative statuses (queues missing ones)
- *   GET  /projects/:pid/versions/:vid/preview/:kind    the derivative (pdf | sheet JSON | dxf | scene | text);
- *                                                      scene: gzip container, ETag, ?space=model for model space only
+ *   GET  /projects/:pid/versions/:vid/preview/:kind    the derivative (pdf | sheet JSON | dxf | text);
  *   POST /projects/:pid/versions/:vid/preview/:kind    build on demand / retry
  *   GET  /projects/:pid/versions/:vid/pdf              PDF for the PDF viewer: the file itself or its office PDF
  *   GET  /projects/:pid/versions/:vid/media            inline content with Range (images, video, audio, text, DXF, office)
@@ -10,10 +9,11 @@
  * All need view permission on the file only (like /content); nothing here is a download.
  */
 import type { FastifyInstance, FastifyReply } from "fastify";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, lt } from "drizzle-orm";
 import {
   DXF_NORMALIZE_VERSION,
   PREVIEW_KINDS,
+  isCaskSelection,
   can,
   splitExtension,
   viewerFor,
@@ -24,16 +24,17 @@ import {
   type VersionPreviewDto,
 } from "@sitekeep/shared";
 import type { ResolvedDeps } from "../app/deps.js";
-import { versionPreviews, versionTexts } from "../db/schema.js";
+import { fileVersions, versionPreviews, versionTexts } from "../db/schema.js";
 import { HttpError, badRequest, conflict, forbidden, notFound } from "../core/platform/http.js";
 import { officePdfAvailable, previewsOf, queuePreview, registerPreviewJobs, sceneWanted } from "../previews/service.js";
 import { registerSearchOcrJobs } from "./search-ocr.js";
-import { SCENE_VERSION } from "../previews/scene-worker.js";
 import { canDownloadFile, loadVersion, requireView } from "../modules/documents/files.js";
 import { logClassAccess, requireClassAllows, watermarkText } from "../core/security/security-classes.js";
 import { watermarkPdf } from "./watermark.js";
 import { clientInfo, recordView } from "../cde/events.js";
 import { msg, requestLanguage } from "../i18n/index.js";
+import { registerSite } from "../cask/site.js";
+import { CaskEngineError, caskChanges, caskCompareDxf, caskDxf, caskEngineUrl, caskSheets } from "../cask/engine.js";
 
 const MEDIA_TYPES: Record<string, string> = {
   png: "image/png",
@@ -73,7 +74,7 @@ function inlineHeaders(reply: FastifyReply, name: string, type: string) {
 
 /** Storage keys stay on the server. */
 function publicMeta(meta: PreviewMeta): PreviewMeta {
-  const { sceneModelKey: _key, thumbs: _thumbs, ...rest } = meta;
+  const { thumbs: _thumbs, ...rest } = meta;
   return rest;
 }
 
@@ -88,6 +89,7 @@ function parseKind(raw: string): PreviewKind {
 }
 
 export async function previewRoutes(api: FastifyInstance, deps: ResolvedDeps) {
+  registerSite(api, deps);
   const { db, storage, jobs, converters, office } = deps;
   registerPreviewJobs(jobs, { db, storage, converters, office, log: (m, e) => api.log.warn({ e }, m) });
   // OCR of scanned PDFs for search (#191 B8), bulk lane.
@@ -100,14 +102,9 @@ export async function previewRoutes(api: FastifyInstance, deps: ResolvedDeps) {
     let rows = await previewsOf(db, version.id);
     // Versions uploaded before the viewers (or whose job was lost) are queued when first opened.
     const missing = spec.previews.filter((k) => !rows.some((r) => r.kind === k));
-    // Drawings converted before the prebuilt 2D scene existed get it now.
     const dxf = rows.find((r) => r.kind === "dxf");
-    if (dxf?.status === "ready" && sceneWanted(dxf.meta) && !rows.some((r) => r.kind === "scene")) missing.push("scene");
-    // Scenes of an older format are built again (format 2 added frozen layers and layer states).
-    const scene = rows.find((r) => r.kind === "scene");
-    if (dxf?.status === "ready" && scene?.status === "ready" && scene.meta.scene && scene.meta.scene.format !== SCENE_VERSION && !missing.includes("scene")) missing.push("scene");
-    // DXF previews made before the viewer rewrite (leaders, wipeouts, layouts; #216) are made again;
-    // the scene follows. Only drawings that show something.
+    // DXF previews made before the viewer rewrite (leaders, wipeouts, layouts; #216) are made again.
+    // Only drawings that show something.
     if (dxf?.status === "ready" && dxf.meta.cad && sceneWanted(dxf.meta) && dxf.meta.cad.normalize?.version !== DXF_NORMALIZE_VERSION && !missing.includes("dxf")) missing.push("dxf");
     if (missing.length) {
       for (const k of missing) await queuePreview(db, jobs, version.id, k);
@@ -142,6 +139,7 @@ export async function previewRoutes(api: FastifyInstance, deps: ResolvedDeps) {
       }),
       canDownload: canDownloadFile(tree, a, file),
       pdfConverter: await officePdfAvailable(office),
+      caskEngine: !!caskEngineUrl(),
       // ISO 19650-5 (#279): the class and the line the viewer lays over the content.
       ...tree.fileClassFields(file),
       watermark: watermarkText(tree, a, file),
@@ -201,23 +199,6 @@ export async function previewRoutes(api: FastifyInstance, deps: ResolvedDeps) {
       return reply.send(storage.get(version.storageKey));
     }
     if (!row.storageKey) throw conflict(msg("previews:errors.noFile"));
-    if (kind === "scene") {
-      // The prebuilt 2D scene: gzip as stored (the browser inflates it natively). A rebuild gets a new
-      // storage key, so the key is the ETag; the browser revalidates and gets 304 while it holds.
-      const key = req.query.space === "model" && row.meta.sceneModelKey ? row.meta.sceneModelKey : row.storageKey;
-      const etag = `"${key.replace(/[^A-Za-z0-9._-]/g, "_")}"`;
-      inlineHeaders(reply, `${base}.7dscene`, "application/octet-stream");
-      reply.header("Cache-Control", "private, no-cache");
-      reply.header("ETag", etag);
-      reply.header("Vary", "Accept-Encoding");
-      if (req.headers["if-none-match"] === etag) return reply.status(304).send();
-      const scene = row.meta.scene;
-      const bytes = key === row.storageKey ? scene?.bytes : scene?.model?.bytes;
-      if (bytes) reply.header("X-Scene-Bytes", String(bytes));
-      reply.header("Content-Encoding", "gzip");
-      reply.header("Content-Length", String(await storage.size(key)));
-      return reply.send(storage.get(key));
-    }
     if (kind === "pdf") inlineHeaders(reply, `${base}.pdf`, "application/pdf");
     else if (kind === "sheet") {
       inlineHeaders(reply, `${base}.json`, "application/json; charset=utf-8");
@@ -225,6 +206,115 @@ export async function previewRoutes(api: FastifyInstance, deps: ResolvedDeps) {
     } else inlineHeaders(reply, `${base}.dxf`, "application/octet-stream");
     reply.header("Content-Length", String(await storage.size(row.storageKey)));
     return reply.send(storage.get(row.storageKey));
+  });
+
+  /**
+   * CASK: 이 판의 도곽(cask.sheets/1 — 도곽마다 범위·도면번호·도면명·층·공종과 근거 handle).
+   * 뷰어가 도곽 하나만 확대해 열 때 쓴다. 보기 권한만 필요(미리보기와 같다). 엔진이 없으면 404.
+   */
+  api.get<{ Params: { pid: string; vid: string } }>("/projects/:pid/versions/:vid/cask/sheets", async (req, reply) => {
+    const { a, file, version, tree } = await loadVersion(db, req.params.pid, req.params.vid, req.user!);
+    requireView(tree, a, file);
+    requireClassAllows(tree, a, file, "restrictDownload");
+    if (!caskEngineUrl()) throw notFound(msg("previews:errors.notForFile"));
+    const ext = splitExtension(file.name).extension.toLowerCase();
+    if (ext !== "dwg" && ext !== "dxf") throw badRequest(msg("previews:errors.notForFile"));
+    let out;
+    try {
+      out = await storage.withLocalCopy(version.storageKey, (p) => caskSheets(p, file.name));
+    } catch (err) {
+      if (err instanceof CaskEngineError) throw new HttpError(502, "cask_engine", err.message);
+      throw err;
+    }
+    reply.header("Cache-Control", "private, max-age=3600");
+    return out;
+  });
+
+  /**
+   * CASK: 이 판이 직전 판에서 바뀐 곳 — 도곽마다 글자·블록의 더해짐·빠짐·바뀜·옮김과 새 판 좌표.
+   * 직전 판 = 같은 파일의 바로 아래 판 번호. 첫 판이면 base null. 보기 권한·내려받기 제한은 미리보기와 같다.
+   */
+  api.get<{ Params: { pid: string; vid: string } }>("/projects/:pid/versions/:vid/cask/changes", async (req, reply) => {
+    const { a, file, version, tree } = await loadVersion(db, req.params.pid, req.params.vid, req.user!);
+    requireView(tree, a, file);
+    requireClassAllows(tree, a, file, "restrictDownload");
+    if (!caskEngineUrl()) throw notFound(msg("previews:errors.notForFile"));
+    const ext = splitExtension(file.name).extension.toLowerCase();
+    if (ext !== "dwg" && ext !== "dxf") throw badRequest(msg("previews:errors.notForFile"));
+    const [prev] = await db
+      .select()
+      .from(fileVersions)
+      .where(and(eq(fileVersions.fileId, file.id), lt(fileVersions.version, version.version)))
+      .orderBy(desc(fileVersions.version))
+      .limit(1);
+    // 판이 더해지면 같은 주소의 답이 바뀌고(직전 판이 달라진다) 응답 꼴도 자라므로 브라우저에 두지 않는다 — 비교 결과는 엔진이 보관한다
+    reply.header("Cache-Control", "no-store");
+    const note = "글자·블록과 선·호·원을 비교합니다. 해치·치수는 비교하지 않습니다.";
+    if (!prev) return { base: null, sheets: [], removedSheets: [], comparable: true, warnings: [], note };
+    try {
+      const body = await storage.withLocalCopy(prev.storageKey, (before) =>
+        storage.withLocalCopy(version.storageKey, (after) => caskChanges({ path: before, name: file.name }, { path: after, name: file.name })),
+      );
+      return { base: { versionId: prev.id, version: prev.version }, ...body, note };
+    } catch (err) {
+      if (err instanceof CaskEngineError) throw new HttpError(502, "cask_engine", err.message);
+      throw err;
+    }
+  });
+
+  /** CASK: 직전 판과의 비교 도면(DXF) — 그대로 회색·바뀐 것만 색. 직전 판이 없으면 404. */
+  api.get<{ Params: { pid: string; vid: string } }>("/projects/:pid/versions/:vid/cask/changes/dxf", async (req, reply) => {
+    const { a, file, version, tree } = await loadVersion(db, req.params.pid, req.params.vid, req.user!);
+    requireView(tree, a, file);
+    requireClassAllows(tree, a, file, "restrictDownload");
+    if (!caskEngineUrl()) throw notFound(msg("previews:errors.notForFile"));
+    const ext = splitExtension(file.name).extension.toLowerCase();
+    if (ext !== "dwg" && ext !== "dxf") throw badRequest(msg("previews:errors.notForFile"));
+    const [prev] = await db
+      .select()
+      .from(fileVersions)
+      .where(and(eq(fileVersions.fileId, file.id), lt(fileVersions.version, version.version)))
+      .orderBy(desc(fileVersions.version))
+      .limit(1);
+    if (!prev) throw notFound(msg("previews:errors.notForFile"));
+    await logClassAccess(db, tree, a, file, "content", { versionId: version.id, preview: "dxf" });
+    let out: Buffer;
+    try {
+      out = await storage.withLocalCopy(prev.storageKey, (before) =>
+        storage.withLocalCopy(version.storageKey, (after) => caskCompareDxf({ path: before, name: file.name }, { path: after, name: file.name })),
+      );
+    } catch (err) {
+      if (err instanceof CaskEngineError) throw new HttpError(502, "cask_engine", err.message);
+      throw err;
+    }
+    reply.header("Cache-Control", "no-store");
+    reply.type("application/dxf");
+    return reply.send(out);
+  });
+
+  /** CASK: 이 판의 표준 DXF(R2018, ACadSharp) — MLightCAD 뷰어가 읽는다. 보기 권한만(미리보기와 같다). */
+  api.get<{ Params: { pid: string; vid: string }; Querystring: { parts?: string } }>("/projects/:pid/versions/:vid/cask/dxf", async (req, reply) => {
+    const { a, file, version, tree } = await loadVersion(db, req.params.pid, req.params.vid, req.user!);
+    requireView(tree, a, file);
+    requireClassAllows(tree, a, file, "restrictDownload");
+    if (!caskEngineUrl()) throw notFound(msg("previews:errors.notForFile"));
+    const ext = splitExtension(file.name).extension.toLowerCase();
+    if (ext !== "dwg" && ext !== "dxf") throw badRequest(msg("previews:errors.notForFile"));
+    const { parts } = req.query;
+    if (parts !== undefined && !isCaskSelection(parts)) throw badRequest(msg("previews:errors.notForFile"));
+    await logClassAccess(db, tree, a, file, "content", { versionId: version.id, preview: "dxf" });
+    let out: Buffer;
+    try {
+      out = await storage.withLocalCopy(version.storageKey, (p) => caskDxf(p, file.name, process.env, parts));
+    } catch (err) {
+      if (err instanceof CaskEngineError) throw new HttpError(502, "cask_engine", err.message);
+      throw err;
+    }
+    inlineHeaders(reply, `${splitExtension(file.name).base}.dxf`, "application/dxf");
+    if (parts !== undefined) reply.header("X-Cask-Parts", parts);
+    reply.header("Cache-Control", "private, max-age=3600");
+    reply.header("Content-Length", String(out.length));
+    return reply.send(out);
   });
 
   /** PDF for the PDF viewer (markups work on office files through their PDF). */

@@ -76,7 +76,7 @@
       "chartUsers": "sanal kullanıcı",
       "modeQuick": "Hızlı Kontrol",
       "modeLoad": "Tam Yük Testi",
-      "pageTitle": "SiteKeep Kapasite Raporu",
+      "pageTitle": "CASK Kapasite Raporu",
       "heading": "Kapasite Raporu · {{mode}}",
       "demoTitle": "Örnek veri.",
       "demoText": "Bu rapor örnek test motoruyla üretildi; sunucuya yük bindirilmedi, ölçüm yapılmadı.",
@@ -121,13 +121,13 @@
     "adminOnly": "Lisansı yalnız sistem yöneticileri yönetir.",
     "fileRequired": "Bir lisans dosyası seçin.",
     "problems": {
-      "format": "Bu bir SiteKeep lisans dosyası değil.",
-      "unknown_key": "Lisans bu sürümün tanımadığı bir anahtarla imzalanmış. SiteKeep'i güncelleyin veya yeni lisans isteyin.",
+      "format": "Bu bir CASK lisans dosyası değil.",
+      "unknown_key": "Lisans bu sürümün tanımadığı bir anahtarla imzalanmış. CASK'i güncelleyin veya yeni lisans isteyin.",
       "dev_key_in_production": "Bu bir geliştirme lisansı; canlı kurulumda çalışmaz.",
       "signature": "Lisans imzası tutmuyor: dosya değiştirilmiş ya da bozulmuş.",
       "payload": "Lisansın içeriği okunamıyor.",
       "other_installation": "Bu lisans başka bir kuruluma ait. Lisans isterken bu kurulumun kimliğini gönderin.",
-      "build_after_support": "Bu SiteKeep sürümü destek süreniz bittikten sonra çıktı. Önceki sürüme dönün veya desteği yenileyin."
+      "build_after_support": "Bu CASK sürümü destek süreniz bittikten sonra çıktı. Önceki sürüme dönün veya desteği yenileyin."
     },
     "online": {
       "keyRequired": "Etkinleştirme anahtarını girin.",
@@ -176,8 +176,8 @@
       }
     },
     "mail": {
-      "subject": "[SiteKeep] Güvenlik uyarısı: {{title}}",
-      "body": "SiteKeep bir güvenlik uyarısı verdi.\n\n{{title}}\n{{body}}\nZaman (UTC): {{time}}\n\nAyrıntılar, ilgili kişi ve istemci IP adresi Yönetim → Güvenlik Kaydı ekranındadır. Bu ileti kişisel veri içermez.\n\nBu bir kişisel veri ihlali olabilirse: GDPR (m.33) denetim makamına ihlalin öğrenilmesinden sonra 72 saat içinde bildirim ister; KVKK (m.12) de Kurul'a en kısa sürede bildirim yapılmasını ister.\n"
+      "subject": "[CASK] Güvenlik uyarısı: {{title}}",
+      "body": "CASK bir güvenlik uyarısı verdi.\n\n{{title}}\n{{body}}\nZaman (UTC): {{time}}\n\nAyrıntılar, ilgili kişi ve istemci IP adresi Yönetim → Güvenlik Kaydı ekranındadır. Bu ileti kişisel veri içermez.\n\nBu bir kişisel veri ihlali olabilirse: GDPR (m.33) denetim makamına ihlalin öğrenilmesinden sonra 72 saat içinde bildirim ister; KVKK (m.12) de Kurul'a en kısa sürede bildirim yapılmasını ister.\n"
     }
   },
   "updates": {
@@ -199,8 +199,8 @@
       "testRateLimited": "Çok fazla test e-postası. {{seconds}} saniye sonra yeniden deneyin."
     },
     "test": {
-      "subject": "SiteKeep test e-postası",
-      "body": "Bu, SiteKeep'ten {{host}} üzerinden gönderilen bir test e-postasıdır.\n\nBunu okuyabiliyorsanız e-posta ayarları çalışıyor. Yanıtlamanız gerekmez."
+      "subject": "CASK test e-postası",
+      "body": "Bu, CASK'ten {{host}} üzerinden gönderilen bir test e-postasıdır.\n\nBunu okuyabiliyorsanız e-posta ayarları çalışıyor. Yanıtlamanız gerekmez."
     }
   }
 }

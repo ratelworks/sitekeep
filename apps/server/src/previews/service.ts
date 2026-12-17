@@ -21,7 +21,6 @@ import { ConverterTimeoutError, ConverterUnavailableError, type Converters } fro
 import { officeText } from "./office-text.js";
 import { queuePdfOcr, scannedPages, withOcrText } from "./search-ocr.js";
 import type { DxfStats } from "./preview-worker.js";
-import { SCENE_VERSION as SCENE_FORMAT, type SceneBuildInput, type SceneBuildResult } from "./scene-worker.js";
 import type { OfficePdf } from "../office/service.js";
 import { DEFAULT_LANGUAGE, tFor } from "../i18n/index.js";
 
@@ -117,7 +116,7 @@ function pdfPagesText(out: Awaited<ReturnType<typeof extractPdfText>>): string {
 
 // ---------------------------------------------------------------------------------------------
 
-function workerPath(name: "preview-worker" | "scene-worker" = "preview-worker"): string {
+function workerPath(name: "preview-worker" = "preview-worker"): string {
   const here = fileURLToPath(import.meta.url);
   return path.join(path.dirname(here), `${name}${path.extname(here)}`);
 }
@@ -154,10 +153,6 @@ export function runPreviewWorker(data: Record<string, unknown>, timeoutMs = 300_
   return runWorker(workerPath(), data, timeoutMs);
 }
 
-/** Builds the 2D scene(s) of a DXF in a worker thread (scene-worker.ts); `onPhase` follows the build. */
-export function runSceneWorker(data: Omit<SceneBuildInput, "task">, onPhase?: (phase: "parse" | "build" | "compress") => void, timeoutMs = 900_000): Promise<SceneBuildResult> {
-  return runWorker(workerPath("scene-worker"), { task: "scene", ...data }, timeoutMs, onPhase, 6144) as Promise<SceneBuildResult>;
-}
 
 function runWorker(file: string, data: Record<string, unknown>, timeoutMs: number, onPhase?: (phase: never) => void, heapMb = 4096): Promise<unknown> {
   return new Promise((resolve, reject) => {
@@ -237,20 +232,13 @@ export async function runPreviewJob(deps: PreviewDeps, job: JobRow): Promise<voi
     });
   const ext = splitExtension(row.f.name).extension.toLowerCase();
   // Workers read a local file: the stored file itself (local disk) or a temporary copy (object storage).
-  // The scene is built from the stored DXF, so it fetches its own input.
   let copy: LocalCopy | null = null;
   try {
-    if (kind !== "scene") copy = await deps.storage.acquireLocal(row.v.storageKey);
+    copy = await deps.storage.acquireLocal(row.v.storageKey);
     const ctx = { ...deps, versionId, projectId: row.f.projectId, ext, input: copy?.path ?? "", inputKey: row.v.storageKey };
     const result = await BUILDERS[kind](ctx);
     await setPreview(db, versionId, kind, { status: "ready", storageKey: result.storageKey ?? null, meta: result.meta, error: null });
     if (prev?.storageKey && prev.storageKey !== result.storageKey) await deps.storage.remove(prev.storageKey).catch(() => undefined);
-    const oldModel = prev?.meta?.sceneModelKey;
-    if (oldModel && oldModel !== result.meta.sceneModelKey) await deps.storage.remove(oldModel).catch(() => undefined);
-    // The 2D scene is built from the DXF, so it follows it (a rebuilt DXF rebuilds the scene).
-    if (kind === "dxf" && deps.jobs && sceneWanted(result.meta)) {
-      await queuePreview(db, deps.jobs, versionId, "scene").catch((e: unknown) => deps.log?.(`preview scene of ${versionId} not queued`, e instanceof Error ? e.message : e));
-    }
   } catch (err) {
     if (err instanceof ConverterUnavailableError) {
       // Not an error of the file: the admin installs the converter, then the viewer retries.
@@ -285,7 +273,7 @@ export function cadCheck(stats: DxfStats, converterErrors: number, entityErrors 
   return { status, converterErrors, converterEntityErrors: entityErrors, ...stats };
 }
 
-/** A scene is built for drawings that show something. */
+/** The drawing shows something (not an empty or Civil 3D-only drawing). */
 export function sceneWanted(meta: PreviewMeta): boolean {
   return !meta.cad || meta.cad.status === "ok" || meta.cad.status === "partial";
 }
@@ -294,7 +282,7 @@ interface BuildContext extends PreviewDeps {
   versionId: string;
   projectId: string;
   ext: string;
-  /** Local path of the stored file (empty for "scene", which reads the stored DXF). */
+  /** Local path of the stored file. */
   input: string;
   inputKey: string;
 }
@@ -370,39 +358,6 @@ const BUILDERS: Record<PreviewKind, Builder> = {
     } finally {
       await rm(repaired, { force: true });
       if (converted) await rm(converted, { force: true });
-    }
-  },
-
-  /** The prebuilt 2D scene (dxf-viewer's scene, built once here instead of in every browser). */
-  async scene(c) {
-    const [dxf] = await c.db
-      .select()
-      .from(versionPreviews)
-      .where(and(eq(versionPreviews.versionId, c.versionId), eq(versionPreviews.kind, "dxf")));
-    if (!dxf || dxf.status !== "ready") throw new Error(t("previews:jobs.dxfFirst"));
-    if (!sceneWanted(dxf.meta)) throw new Error(t("previews:jobs.nothingToShow"));
-    const out = tmpFile(".scene.gz");
-    const modelOut = tmpFile(".model.scene.gz");
-    try {
-      // Phase updates for the viewer's "Hazırlanıyor" card; all written before the result.
-      let phases = Promise.resolve();
-      const r = await c.storage.withLocalCopy(dxf.storageKey ?? c.inputKey, (input) =>
-        runSceneWorker({ inputPath: input, encoding: dxf.meta.encoding ?? "utf-8", outputPath: out, modelOutputPath: modelOut }, (phase) => {
-          phases = phases.then(() => setPreview(c.db, c.versionId, "scene", { status: "processing", meta: { phase } })).catch(() => undefined);
-        }),
-      );
-      await phases;
-      const stored = await c.storage.put(createReadStream(out), `projects/${c.projectId}/previews`);
-      const model = r.model ? await c.storage.put(createReadStream(modelOut), `projects/${c.projectId}/previews`) : null;
-      const meta: PreviewMeta = {
-        scene: { bytes: r.bytes, gzBytes: r.gzBytes, model: r.model, batches: r.batches, layers: r.layers, timings: r.timings, format: SCENE_FORMAT },
-      };
-      if (model) meta.sceneModelKey = model.key;
-      c.log?.(`preview scene of ${c.versionId}: ${r.gzBytes} B gzip, ${JSON.stringify(r.timings)} ms`);
-      return { storageKey: stored.key, meta };
-    } finally {
-      await rm(out, { force: true });
-      await rm(modelOut, { force: true });
     }
   },
 

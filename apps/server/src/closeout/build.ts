@@ -192,7 +192,7 @@ async function build(deps: CloseoutJobDeps, row: ArchiveRow, lang: string): Prom
       {
         schema: CLOSEOUT_MANIFEST_SCHEMA,
         generatedAt,
-        generator: { product: "SiteKeep", version: packageVersion() },
+        generator: { product: "CASK", version: packageVersion() },
         standard: "ISO 19650-2:2018 5.8.1",
         project: { id: project.id, code: project.code, name: project.name },
         requestedBy: requester ? { id: requester.id, name: requester.name } : null,

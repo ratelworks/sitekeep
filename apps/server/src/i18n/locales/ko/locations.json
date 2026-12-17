@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "location": "위치",
+    "job": "작업",
+    "issue": "이슈",
+    "form": "양식",
+    "file": "파일"
+  },
+  "errors": {
+    "kmStartAfterEnd": "시작 거리표가 끝 거리표보다 클 수 없습니다.",
+    "moveUnderItself": "위치를 자기 자신 아래로 옮길 수 없습니다.",
+    "linkedRecords_one": "이 위치(또는 하위 위치)에 연결된 기록이 {{count}}건 있습니다. 그래도 삭제하려면 확인해 주세요.",
+    "linkedRecords_other": "이 위치(또는 하위 위치)에 연결된 기록이 {{count}}건 있습니다. 그래도 삭제하려면 확인해 주세요.",
+    "csvErrors_one": "CSV에 오류가 {{count}}건 있습니다. 변경된 기록은 없습니다.",
+    "csvErrors_other": "CSV에 오류가 {{count}}건 있습니다. 변경된 기록은 없습니다.",
+    "parentCodesUnresolved": "상위 코드를 확인할 수 없습니다(순환).",
+    "ifcOnly": "위치는 IFC 파일에서만 만들 수 있습니다.",
+    "locationOrTargetRequired": "locationId 또는 targetId가 필요합니다.",
+    "issueLinkForbidden": "작성자, 담당자 또는 프로젝트 관리자만 이슈의 위치를 바꿀 수 있습니다.",
+    "formLinkForbidden": "양식을 작성한 사람 또는 프로젝트 관리자만 양식의 위치를 바꿀 수 있습니다."
+  },
+  "csv": {
+    "parentNotFound": "상위 코드 \"{{code}}\"을(를) 찾을 수 없습니다.",
+    "ownParent": "위치는 자기 자신의 상위가 될 수 없습니다.",
+    "parentCycle": "\"{{code}}\"의 상위 코드가 순환합니다.",
+    "empty": "CSV가 비어 있습니다.",
+    "noNameColumn": "첫 줄에 \"이름\" 열이 없습니다(예: Code;Name;Type;Parent code;Km start;Km end).",
+    "nameEmpty": "이름이 비어 있습니다.",
+    "nameTooLong": "이름은 200자까지 쓸 수 있습니다.",
+    "codeTooLong": "코드는 40자까지 쓸 수 있습니다.",
+    "duplicateCode": "코드 \"{{code}}\"이(가) 파일에 두 번 나옵니다.",
+    "kmStartAfterEnd": "시작 거리표가 끝 거리표보다 큽니다.",
+    "orderNotInteger": "순서는 정수여야 합니다: \"{{value}}\".",
+    "noDataRows": "CSV에 데이터 행이 없습니다."
+  }
+}

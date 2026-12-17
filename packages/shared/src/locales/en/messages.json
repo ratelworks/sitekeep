@@ -563,7 +563,7 @@
     "personSlotUnknown": "{{email}}: party \"{{slot}}\" is not in the template.",
     "personRoleUnknown": "{{email}}: project role \"{{role}}\" is not in the template.",
     "codeTaken": "Project code {{code}} is already used by another project.",
-    "noAccount": "{{email}} has no SiteKeep account and is not invited; invite them in the people step or create the user in Administration → Users.",
+    "noAccount": "{{email}} has no CASK account and is not invited; invite them in the people step or create the user in Administration → Users.",
     "groupAddress": "{{email}} looks like a shared mailbox and is not added; add the people behind it."
   },
   "peopleImport": {

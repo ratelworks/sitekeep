@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -83,7 +84,7 @@ export function MultiSelect({
         <div className="row wrap" style={{ gap: 4 }}>
           {chosen.map((v) => (
             <button key={v} type="button" className="active small" aria-pressed onClick={() => toggle(v)} aria-label={t("searchPanel.filters.removeValue", { value: all.find((o) => o.value === v)?.label ?? v })}>
-              {all.find((o) => o.value === v)?.label ?? v} ✕
+              {all.find((o) => o.value === v)?.label ?? v} <Icon name="close" />
             </button>
           ))}
         </div>

@@ -180,7 +180,7 @@ export default function SlidesViewer({ projectId, info, onRequest }: ViewerProps
         download={
           info.canDownload && (
             <a className="btn" href={documentsApi.downloadUrl(projectId, info.versionId)}>
-              ⬇ {t("common:actions.download")}
+              {t("common:actions.download")}
             </a>
           )
         }

@@ -11,7 +11,7 @@ describe("Yapay Zekâya Gönder button", () => {
   });
 
   it("names the client while it works", () => {
-    expect(waitingText({ status: "pending", clientName: null })).toContain("bekleyen SiteKeep görevlerini yap");
+    expect(waitingText({ status: "pending", clientName: null })).toContain("bekleyen CASK görevlerini yap");
     expect(waitingText({ status: "claimed", clientName: "Claude Code" })).toContain("Claude Code");
   });
 });

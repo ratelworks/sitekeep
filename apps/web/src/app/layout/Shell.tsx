@@ -9,6 +9,7 @@ import { ShortcutsHost } from "./Shortcuts";
 import { HelpHost } from "./HelpPanel";
 import { FeedbackHost } from "./Feedback";
 import { countView, startUsage } from "../../shared/lib/usage";
+import { CompanyFooter } from "../../shared/ui/CompanyFooter";
 
 export function Shell() {
   const { user } = useAuth();
@@ -31,6 +32,8 @@ export function Shell() {
         <Fragment key={i18n.language}>
           <Outlet />
         </Fragment>
+        {/* ux-guide F-09: 회사 표기는 본문 흐름 맨 끝 */}
+        <CompanyFooter />
       </main>
       <ShortcutsHost />
       <HelpHost />

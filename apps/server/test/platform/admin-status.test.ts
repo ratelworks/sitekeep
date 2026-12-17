@@ -118,14 +118,14 @@ describe("GET /modules", () => {
     const res = await app.inject({ method: "GET", url: "/api/v1/modules", headers: { cookie: member } });
     expect(res.statusCode, res.body).toBe(200);
     expect(res.json().modules).toEqual(moduleIds());
-    expect(res.json().edition).toBe(moduleIds().length ? "SiteKeep Enterprise" : "SiteKeep Community");
+    expect(res.json().edition).toBe(moduleIds().length ? "CASK + SiteKeep Enterprise" : "CASK");
   });
 
   it("tells anyone the product, edition and modules, without signing in (the web app's start)", async () => {
     const res = await app.inject({ method: "GET", url: "/api/v1/app-info" });
     expect(res.statusCode, res.body).toBe(200);
     expect(res.json()).toEqual({
-      product: "SiteKeep",
+      product: "CASK",
       edition: editionName(),
       modules: moduleIds(),
       version: null,
@@ -154,8 +154,8 @@ describe("GET /modules", () => {
   });
 
   it("names the edition after the installed modules", () => {
-    expect(editionName([])).toBe("SiteKeep Community");
-    expect(editionName(["cost"])).toBe("SiteKeep Enterprise");
+    expect(editionName([])).toBe("CASK");
+    expect(editionName(["cost"])).toBe("CASK + SiteKeep Enterprise");
   });
 });
 

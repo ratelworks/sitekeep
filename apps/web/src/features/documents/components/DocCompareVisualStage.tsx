@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import type { PDFPageProxy } from "pdfjs-dist";
 import { useTranslation } from "react-i18next";
@@ -207,7 +208,7 @@ export function DocCompareVisualStage({
         <button className="small" onClick={() => onNudge(0, -1)} aria-label={t("compare.stage.nudge.up")}>↑</button>
         <button className="small" onClick={() => onNudge(0, 1)} aria-label={t("compare.stage.nudge.down")}>↓</button>
         <button className="small" onClick={() => onNudge(1, 0)} aria-label={t("compare.stage.nudge.right")}>→</button>
-        {(offset.dx !== 0 || offset.dy !== 0) && <button className="small ghost" onClick={() => onNudge(0, 0)} title={t("compare.stage.resetAlign")}>{offset.dx},{offset.dy} ✕</button>}
+        {(offset.dx !== 0 || offset.dy !== 0) && <button className="small ghost" onClick={() => onNudge(0, 0)} title={t("compare.stage.resetAlign")}>{offset.dx},{offset.dy} <Icon name="close" /></button>}
         <span className="pdf-sep" />
         <span className="doccmp-legend">
           <span><i style={{ background: "var(--diff-ink-old)" }} />V{dto.from.version}</span>

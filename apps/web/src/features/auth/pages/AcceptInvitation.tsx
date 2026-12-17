@@ -126,11 +126,20 @@ export function AcceptInvitationPage() {
                   {t("invite.actions.google")}
                 </button>
                 <p className="muted small">{t("invite.googleHint", { email: info.email })}</p>
-                <div className="login-divider">
-                  <span>{t("invite.orPassword")}</span>
-                </div>
+                {info.password && (
+                  <div className="login-divider">
+                    <span>{t("invite.orPassword")}</span>
+                  </div>
+                )}
               </>
             )}
+            {/* 서버가 비밀번호 수락을 닫았으면(Google 전용) 양식을 보이지 않는다 — 오류 글은 양식 밖에서도 보인다 */}
+            {!info.password && error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
+            {info.password && (
             <form className="stack invite-form" onSubmit={(e) => void submit(e)}>
               <label>
                 {t("login.fields.email")}
@@ -168,6 +177,7 @@ export function AcceptInvitationPage() {
                 {t("invite.actions.accept")}
               </button>
             </form>
+            )}
           </>
         )}
       </div>

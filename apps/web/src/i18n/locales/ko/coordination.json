@@ -1,0 +1,610 @@
+{
+  "clash": {
+    "penetration": "관통 {{mm}} mm",
+    "side": "{{side}}: {{name}}",
+    "unnamed": "(이름 없음)",
+    "fields": {
+      "class": "클래스",
+      "storey": "층",
+      "system": "시스템"
+    },
+    "title": "간섭",
+    "closeView": "간섭 보기 닫기",
+    "options": {
+      "isolatePair": "이 두 객체만 보기"
+    },
+    "actions": {
+      "active": "진행 중",
+      "resolved": "해결됨",
+      "approve": "승인",
+      "createIssue": "이슈 만들기(이 시점 포함)"
+    },
+    "approveHint": "간섭 아님(승인됨)",
+    "issueLink": "이슈 #{{number}} →",
+    "assignedCompany": "지정 회사: {{company}}"
+  },
+  "issueForms": {
+    "title": "연결된 양식",
+    "item": "항목: {{item}}",
+    "itemRow": "항목: {{item}}, {{row}}행"
+  },
+  "issueLinks": {
+    "title": "연결된 문서",
+    "clashGroup": "간섭 묶음",
+    "clashGroupMeta": "간섭 묶음 · {{file}} V{{version}}",
+    "markupMeta": "V{{version}} · {{page}}쪽 · 표시",
+    "versionMeta": "V{{version}} · 판",
+    "empty": "연결된 문서가 없습니다.",
+    "remove": "{{name}} 연결 해제"
+  },
+  "paramFile": {
+    "hint": "이 모델의 객체 데이터를 바꾸는 요청(새 IFC 판)",
+    "actions": {
+      "open": "매개변수 변경"
+    },
+    "lostHint_one": "이 판에는 이전 매개변수 변경의 값 {{count}}개가 없습니다.",
+    "lostHint_other": "이 판에는 이전 매개변수 변경의 값 {{count}}개가 없습니다.",
+    "lost": "사라진 값: {{requests}}"
+  },
+  "setPanel": {
+    "closeSet": "모델 묶음 닫기",
+    "modelCount_one": "모델 {{count}}개",
+    "modelCount_other": "모델 {{count}}개",
+    "coordination": "협업 조정",
+    "messages": {
+      "hiddenModel": "볼 권한이 없는 모델은 건너뛰었습니다.",
+      "missingFile": "묶음에 있던 파일/판이 더 이상 없습니다.",
+      "derivative": "{{file}}: 보기용 변환 {{status}}."
+    },
+    "views": "시점",
+    "noViews": "저장된 시점이 없습니다.",
+    "ruleCount_one": "규칙 {{count}}개",
+    "ruleCount_other": "규칙 {{count}}개",
+    "modelsOff_one": "모델 {{count}}개 꺼짐",
+    "modelsOff_other": "모델 {{count}}개 꺼짐",
+    "actions": {
+      "saveView": "+ 묶음에 시점 저장"
+    }
+  },
+  "saveView": {
+    "title": "시점 저장",
+    "placeholder": "예: 기계 — 덕트는 빨간색",
+    "hint": "카메라 위치, 꺼진 모델({{n}}개), 단면, 측정값이 저장됩니다. 클래스 규칙으로 객체를 숨기거나 따로 보거나 색을 입힐 수 있습니다.",
+    "columns": {
+      "classes": "IFC 클래스(쉼표로 구분)",
+      "action": "작업",
+      "colour": "색상"
+    },
+    "options": {
+      "color": "색상",
+      "hide": "숨기기",
+      "isolate": "이것만 보기"
+    },
+    "actions": {
+      "addRule": "+ 규칙",
+      "preview": "미리보기"
+    }
+  },
+  "bcfExport": {
+    "title": "BCF로 내보내기",
+    "descriptionSelected_one": "선택한 이슈 {{count}}건을 의견, 시점(카메라, 선택, 표시 여부, 색상, 단면), 스냅샷과 함께 .bcfzip 파일로 만듭니다. 좌표는 IFC 세계 좌표입니다(미터, Z 위쪽).",
+    "descriptionSelected_other": "선택한 이슈 {{count}}건을 의견, 시점(카메라, 선택, 표시 여부, 색상, 단면), 스냅샷과 함께 .bcfzip 파일로 만듭니다. 좌표는 IFC 세계 좌표입니다(미터, Z 위쪽).",
+    "descriptionList_one": "목록의 이슈 {{count}}건을 의견, 시점(카메라, 선택, 표시 여부, 색상, 단면), 스냅샷과 함께 .bcfzip 파일로 만듭니다. 좌표는 IFC 세계 좌표입니다(미터, Z 위쪽).",
+    "descriptionList_other": "목록의 이슈 {{count}}건을 의견, 시점(카메라, 선택, 표시 여부, 색상, 단면), 스냅샷과 함께 .bcfzip 파일로 만듭니다. 좌표는 IFC 세계 좌표입니다(미터, Z 위쪽).",
+    "options": {
+      "v21": "BCF 2.1(호환성 가장 좋음)"
+    },
+    "v21Hint": "Navisworks, Revit 애드인, BIMcollab ZOOM, Solibri에서 작동합니다. 시야각은 45–60°로 제한됩니다.",
+    "messages": {
+      "downloaded": "파일을 내려받았습니다."
+    },
+    "status": {
+      "preparing": "준비 중…"
+    },
+    "actions": {
+      "export": "내보내기"
+    }
+  },
+  "bcfImport": {
+    "title": "BCF 가져오기",
+    "result": "이슈 신규 {{created}}건, 갱신 {{updated}}건, 변경 없음 {{unchanged}}건{{skipped}}. 의견 {{comments}}개와 시점 {{viewpoints}}개를 추가했습니다.",
+    "resultSkipped_one": "; 이슈 {{count}}건의 항목은 그대로 두었습니다",
+    "resultSkipped_other": "; 이슈 {{count}}건의 항목은 그대로 두었습니다",
+    "hint": "BCF 2.0, 2.1 또는 3.0 파일(.bcfzip)입니다. 이슈는 GUID로 대조하므로 같은 파일을 다시 가져와도 사본이 생기지 않고 새 의견과 시점만 추가됩니다.",
+    "status": {
+      "reading": "파일을 읽는 중…",
+      "importing": "가져오는 중…"
+    },
+    "summary_one": "BCF {{version}} · 이슈 {{count}}건: {{states}}",
+    "summary_other": "BCF {{version}} · 이슈 {{count}}건: {{states}}",
+    "summaryWithProject_one": "BCF {{version}} · {{project}} · 이슈 {{count}}건: {{states}}",
+    "summaryWithProject_other": "BCF {{version}} · {{project}} · 이슈 {{count}}건: {{states}}",
+    "stateCount_one": "{{state}} {{count}}건",
+    "stateCount_other": "{{state}} {{count}}건",
+    "columns": {
+      "title": "제목",
+      "status": "상태",
+      "import": "가져오기",
+      "commentsViews": "의견 / 시점"
+    },
+    "importTopic": "이 이슈 가져오기",
+    "warningCount_one": "경고 {{count}}건",
+    "warningCount_other": "경고 {{count}}건",
+    "commentsOnly": "의견만",
+    "mapping": {
+      "title": "매핑",
+      "status": "상태: {{value}}({{n}})",
+      "priority": "우선순위: {{value}}({{n}})",
+      "type": "유형: {{value}}({{n}})",
+      "person": "사람: {{value}}({{n}})",
+      "model": "모델: {{value}}({{n}})",
+      "noType": "유형 없음",
+      "unmatched": "일치하지 않음",
+      "notLinked": "연결되지 않음",
+      "hint": "일치하지 않는 사람은 이슈에서 담당자 없음으로 남고, 파일의 이메일은 보관되어 내보낼 때 다시 기록됩니다. 연결되지 않은 모델의 시점은 모델 없이 열립니다."
+    },
+    "conflicts_one": "이슈 {{count}}건이 여기와 파일 양쪽에서 바뀌었습니다(충돌):",
+    "conflicts_other": "이슈 {{count}}건이 여기와 파일 양쪽에서 바뀌었습니다(충돌):",
+    "options": {
+      "keep": "여기서 한 변경 유지",
+      "overwrite": "파일의 값 적용"
+    },
+    "actions": {
+      "import": "가져오기",
+      "importCount": "가져오기({{n}})"
+    }
+  },
+  "issues": {
+    "title": "이슈",
+    "options": {
+      "allStatuses": "모든 상태"
+    },
+    "actions": {
+      "newInModel": "모델에서 새 이슈",
+      "report": "보고서",
+      "exportBcfCount": "BCF로 내보내기({{n}})",
+      "new": "+ 새 이슈",
+      "bulkEdit": "선택 항목 편집({{count}})",
+      "exportExcel": "Excel",
+      "exportExcelCount": "Excel({{count}})",
+      "fromPhoto": "사진으로 이슈 만들기"
+    },
+    "empty": "아직 이슈가 없습니다. 현장, 모델, 도면에서 본 것을 이슈로 만드세요. 휴대폰에서는 바로 사진을 붙일 수 있습니다.",
+    "columns": {
+      "number": "번호",
+      "title": "제목",
+      "status": "상태",
+      "priority": "우선순위",
+      "assignee": "담당자",
+      "due": "기한",
+      "updated": "수정일",
+      "nextParty": "다음 차례",
+      "responsible": "책임자",
+      "responsibleFirm": "책임 회사",
+      "type": "유형"
+    },
+    "selectIssue": "이슈 선택",
+    "form": {
+      "documents": "문서",
+      "addDocument": "문서 연결",
+      "removeDocument": "{{name}} 제거",
+      "hint": "시점이나 핀이 필요하면 모델 보기에서 이슈를 만드세요."
+    },
+    "filters": {
+      "search": "이슈 검색…",
+      "nextParty": "다음 차례",
+      "responsible": "책임자",
+      "all": "전체",
+      "clear": "지우기",
+      "chipNextParty": "다음 차례: {{name}}",
+      "chipResponsible": "책임자: {{name}}",
+      "chipStatus": "상태: {{name}}"
+    },
+    "noMatch": "검색어나 거르기 조건에 맞는 이슈가 없습니다.",
+    "assignee": {
+      "people": "사람",
+      "companies": "회사",
+      "company": "{{name}}(회사)",
+      "imported": "{{email}}(BCF, 일치 없음)",
+      "formerMember": "프로젝트 구성원 아님",
+      "notMember": "{{name}}(프로젝트 소속 아님)"
+    },
+    "hints": {
+      "priority": "얼마나 급한지 나타냅니다. 긴급 이슈는 오늘 화면과 알림에서 눈에 띕니다.",
+      "assignee": "이슈 해결을 맡은 사람입니다. 알림을 받고 이슈가 그 사람의 내 할 일에 나타납니다.",
+      "due": "이슈를 늦어도 언제까지 해결해야 하는지입니다. 지나면 기한 초과로 표시됩니다.",
+      "rootCause": "이슈가 생긴 이유입니다(설계 오류, 시공, 정보 누락 등). 보고서에서 반복되는 원인을 찾는 데 씁니다."
+    },
+    "emptyActions": {
+      "first": "첫 이슈 만들기",
+      "clearFilters": "거르기 지우기"
+    },
+    "rowMenu": {
+      "label": "이슈 #{{number}} 작업",
+      "copyLink": "링크 복사",
+      "copied": "링크를 복사했습니다.",
+      "select": "선택",
+      "unselect": "선택 해제",
+      "status": "상태: {{status}}",
+      "statusChanged": "이슈 #{{number}}: {{status}}"
+    }
+  },
+  "issue": {
+    "viewpoint": "시점",
+    "viewpointN": "시점 {{n}}",
+    "actions": {
+      "openInModel": "모델에서 시점 열기",
+      "delete": "이슈 삭제"
+    },
+    "importedFrom": "BCF {{version}} 파일에서 가져옴",
+    "importedFromFile": "BCF {{version}} 파일에서 가져옴({{file}})",
+    "assignedInFile": "파일에서 지정: {{name}}",
+    "editHint": "작성자, 담당자 또는 프로젝트 관리자가 상태를 바꿀 수 있습니다.",
+    "comments": "의견",
+    "noComments": "아직 의견이 없습니다.",
+    "commentPlaceholder": "의견을 쓰세요…",
+    "deleteTitle": "이슈 삭제",
+    "deleteConfirm": "이슈 #{{number}} \"{{title}}\"을(를) 의견과 연결까지 모두 삭제할까요? 되돌릴 수 없으며, 감사 기록에는 남습니다.",
+    "deleted": "이슈 #{{number}}을(를) 삭제했습니다."
+  },
+  "paramChanges": {
+    "title": "매개변수 변경",
+    "description": "CDE에서 객체의 정보 매개변수(속성 세트)를 바꿔 새 IFC 판을 만듭니다. 형상은 바뀌지 않으며, 형상 변경은 Revit에서 합니다.",
+    "options": {
+      "open": "진행 중인 요청"
+    },
+    "actions": {
+      "new": "+ 새 변경 요청"
+    },
+    "fileFilter": "파일: {{file}}",
+    "selectedIfc": "선택한 IFC",
+    "removeFileFilter": "파일 거르기 해제",
+    "empty": "요청이 없습니다. IFC 모델의 객체 데이터를 바꾸려면 “+ 새 변경 요청”을 사용하세요.",
+    "columns": {
+      "number": "번호",
+      "title": "제목",
+      "file": "파일",
+      "status": "상태",
+      "elements": "객체",
+      "date": "날짜"
+    }
+  },
+  "run": {
+    "queued": "대기 중",
+    "running": "실행 중",
+    "done": "완료",
+    "failed": "오류"
+  },
+  "page": {
+    "title": "협업 조정",
+    "tabs": {
+      "sets": "모델 묶음",
+      "tests": "간섭 검사",
+      "ids": "정보 요구사항 확인"
+    }
+  },
+  "sets": {
+    "description": "모델 묶음은 함께 여는 IFC 파일 모음입니다(통합 모델). 파일마다 최신 판 또는 고정한 판을 고르며, 시점(카메라, 꺼진 모델, 클래스 색상)은 묶음에 저장됩니다.",
+    "actions": {
+      "new": "+ 새 모델 묶음",
+      "openInViewer": "모델 보기에서 열기"
+    },
+    "columns": {
+      "name": "이름",
+      "models": "모델",
+      "views": "시점",
+      "createdBy": "작성자"
+    },
+    "hiddenModel": "(접근할 수 없는 모델)",
+    "missingFile": "파일 없음",
+    "pinnedVersion": "V{{version}}(고정)",
+    "latestVersion": "최신(V{{version}})",
+    "deleteTitle": "모델 묶음 삭제",
+    "deleteConfirm": "\"{{name}}\"을(를) 삭제할까요?",
+    "empty": "아직 모델 묶음이 없습니다."
+  },
+  "setDialog": {
+    "editTitle": "모델 묶음 편집",
+    "newTitle": "새 모델 묶음",
+    "namePlaceholder": "예: A동 — 전 공종",
+    "fields": {
+      "ifcFiles": "모델"
+    },
+    "noIfc": "프로젝트에 모델 파일이 없습니다.",
+    "options": {
+      "latest": "최신 판(V{{version}})",
+      "pinned": "V{{version}} 고정 · {{date}}"
+    }
+  },
+  "tests": {
+    "allModels": "모든 모델",
+    "allElements": "모든 객체",
+    "description": "서버에서 IFC 형상으로 항상 같은 결과가 나오는 간섭 검사입니다. 하드(교차) 또는 이격(거리 < 허용값)을 검사합니다. 다시 실행해도 같은 객체 쌍은 같은 ID를 받고, 상태는 유지되며, 사라진 간섭은 \"해결됨\"이 됩니다.",
+    "needSet": "먼저 모델 묶음을 만드세요",
+    "actions": {
+      "new": "+ 새 간섭 검사",
+      "run": "실행"
+    },
+    "columns": {
+      "test": "검사",
+      "type": "유형",
+      "lastRun": "마지막 실행",
+      "clashes": "간섭"
+    },
+    "hard": "하드",
+    "clearance": "이격",
+    "runStats": "{{seconds}}초 · 객체 {{a}}×{{b}}",
+    "notRun": "실행 안 함",
+    "status": {
+      "running": "실행 중…"
+    },
+    "deleteTitle": "간섭 검사 삭제",
+    "deleteConfirm": "\"{{name}}\"과(와) 그 결과를 삭제할까요?",
+    "empty": "아직 간섭 검사가 없습니다.",
+    "typeTolerance": "{{type}} · {{mm}} mm"
+  },
+  "results": {
+    "statuses": "상태",
+    "groups": "묶음({{n}})",
+    "choose": "선택…"
+  },
+  "ids": {
+    "description": "정보 요구사항 확인은 모델에 필요한 정보가 들어 있는지 검사합니다. IDS(Information Delivery Specification) 파일을 일반 파일로 프로젝트에 올린 뒤 IFC 판에 대해 실행하세요. 지원 범위: 객체, 속성, 특성 조건. 분류, 재료, partOf 조건은 \"평가 안 됨\"으로 보고됩니다.",
+    "fields": {
+      "idsFile": "IDS 파일",
+      "ifcVersion": "IFC 판"
+    },
+    "versionLatest": "{{file}} V{{version}}(최신)",
+    "actions": {
+      "check": "확인",
+      "downloadCsv": "CSV 내려받기"
+    },
+    "columns": {
+      "status": "상태",
+      "result": "결과",
+      "date": "날짜",
+      "spec": "사양",
+      "applicable": "해당",
+      "passed": "통과",
+      "failed": "실패",
+      "class": "클래스",
+      "name": "이름",
+      "reason": "사유"
+    },
+    "passedN": "통과 {{n}}",
+    "failedN": "실패 {{n}}",
+    "skippedN": "건너뜀 {{n}}",
+    "empty": "아직 정보 요구사항 확인이 없습니다.",
+    "status": {
+      "pass": "통과",
+      "fail": "실패",
+      "skipped": "건너뜀"
+    },
+    "back": "정보 요구사항 확인",
+    "specCount": "사양 {{n}}개",
+    "elementsChecked": "객체 {{n}}개 확인",
+    "truncated": "목록은 처음 {{n}}개 객체로 제한되며, 합계는 모든 객체를 포함합니다."
+  },
+  "viewer": {
+    "errors": {
+      "init": "보기를 시작하지 못했습니다: {{error}}",
+      "view": "시점을 적용하지 못했습니다: {{error}}",
+      "clash": "간섭을 표시하지 못했습니다: {{error}}",
+      "clashElementMissing": "간섭한 객체 중 하나를 모델에서 찾지 못했습니다(판이 바뀌었을 수 있습니다).",
+      "selectMissing": "요청한 객체를 열린 모델에서 찾지 못했습니다.",
+      "compareColours": "비교 색상을 적용하지 못했습니다: {{error}}"
+    },
+    "status": {
+      "loadingModel": "모델을 불러오는 중…",
+      "comparing": "비교를 계산하는 중…",
+      "pickPin": "이슈 위치로 모델의 한 점을 클릭하세요(Esc: 취소)"
+    },
+    "models": "모델",
+    "selectedCount": "{{n}}개 선택됨",
+    "selectHint": "하나 이상 선택하세요",
+    "noModels": "볼 수 있는 IFC 파일이 없습니다. 문서에서 IFC 파일을 올리세요.",
+    "issues": "이슈",
+    "actions": {
+      "models": "모델",
+      "modelsCount": "모델({{n}})",
+      "fit": "⤢ 맞춤",
+      "pinIssue": "핀으로 이슈 만들기",
+      "viewIssue": "+ 시점으로 이슈 만들기",
+      "fourD": "일정",
+      "ask": "모델에 묻기"
+    },
+    "fourDHint": "일정(4D)별 색상",
+    "askHint": "모델에 묻기: 목록, 개수, m², 보고서",
+    "emptyWide": "왼쪽에서 모델을 하나 이상 선택하세요.",
+    "emptyNarrow": "모델 버튼으로 모델을 하나 이상 선택하세요.",
+    "compareHint": "이 파일의 두 판을 비교합니다"
+  },
+  "newIssue": {
+    "title": "새 이슈",
+    "created": "이슈 #{{number}}을(를) 만들었습니다.",
+    "types": {
+      "coordination": "협업 조정",
+      "design": "설계",
+      "site": "현장",
+      "quality": "품질",
+      "ohs": "안전보건",
+      "other": "기타"
+    },
+    "viewpoint": "시점",
+    "capturing": "이미지를 캡처하는 중…",
+    "saved": "카메라와 열린 모델을 저장했습니다.",
+    "savedWithSelection": "카메라, 열린 모델, 선택한 객체 {{n}}개를 저장했습니다.",
+    "pinAdded": "핀 위치를 추가했습니다.",
+    "sectionsSaved": "단면도 함께 저장했습니다.",
+    "measurementsSaved": "측정값 {{n}}개도 함께 저장했습니다."
+  },
+  "bulk": {
+    "title": "이슈 {{count}}건 편집",
+    "hint": "입력한 항목만 바뀝니다.",
+    "unchanged": "— 변경 안 함 —",
+    "apply": "이슈 {{count}}건에 적용",
+    "done": "이슈 {{count}}건을 수정했습니다.",
+    "skipped": "편집 권한이 없어 {{count}}건을 건너뛰었습니다."
+  },
+  "issueFields": {
+    "firm": "지정 회사",
+    "role": "지정 역할",
+    "watchers": "참관자",
+    "addWatcher": "참관자 추가…",
+    "removeWatcher": "{{name}} 제거",
+    "location": "위치",
+    "rootCause": "근본 원인",
+    "photos": "사진",
+    "photo": "사진",
+    "addPhoto": "사진 추가",
+    "removePhoto": "사진 제거",
+    "photoFailed": "사진을 읽을 수 없습니다."
+  },
+  "sheetPreview": {
+    "alt": "도면 {{file}}, {{page}}쪽, 이슈 위치 표시됨",
+    "unavailable": "도면 미리보기를 불러올 수 없습니다."
+  },
+  "noPreview": {
+    "label": "미리보기 없음",
+    "reasons": {
+      "format": "이 파일 형식은 보기에서 표시할 수 없습니다.",
+      "none": "이 판의 보기용 데이터가 아직 만들어지지 않았습니다.",
+      "pending": "보기용 데이터를 준비하기 위해 대기 중입니다.",
+      "processing": "보기용 데이터를 준비하는 중입니다.",
+      "failed": "보기용 데이터를 만들지 못했습니다. 모델 변환에 실패했습니다."
+    }
+  },
+  "folderBinding": {
+    "label": "연결된 폴더",
+    "help": "이 폴더(하위 폴더 포함)의 모델은 최신 판으로 묶음에 자동 추가됩니다. 파일이 폴더에서 나가면 묶음에서도 빠집니다. 접근 권한이 있는 모델만 보입니다.",
+    "none": "연결된 폴더가 없습니다.",
+    "add": "폴더 연결…",
+    "remove": "폴더 연결 해제: {{path}}",
+    "viaFolder": "폴더에서"
+  },
+  "issueFieldSettings": {
+    "heading": "이슈 항목",
+    "hint": "이슈에 추가하는 사용자 항목이며 이슈 양식의 순서대로 표시됩니다. 이슈에 값이 있는 항목은 삭제하거나 유형을 바꿀 수 없으니 비활성화하세요.",
+    "empty": "아직 사용자 항목이 없습니다. 첫 항목을 추가하세요.",
+    "name": "항목 이름",
+    "type": "유형",
+    "options": "선택지(한 줄에 하나)",
+    "required": "필수",
+    "active": "사용",
+    "inactive": "사용 안 함",
+    "add": "항목 추가",
+    "saved": "이슈 항목을 저장했습니다.",
+    "up": "{{name}} 위로 이동",
+    "down": "{{name}} 아래로 이동",
+    "inUse_one": "이슈 {{count}}건에 값이 있습니다.",
+    "inUse_other": "이슈 {{count}}건에 값이 있습니다.",
+    "types": {
+      "text": "글",
+      "number": "숫자",
+      "date": "날짜",
+      "list": "목록(선택)",
+      "checkbox": "체크박스"
+    }
+  },
+  "photos": {
+    "title": "사진",
+    "intro": "이슈와 양식의 사진, 문서 보관함의 이미지 파일을 한곳에 모았습니다. 날짜, 위치, 태그로 거를 수 있습니다.",
+    "source": "출처",
+    "allSources": "모든 출처",
+    "sources": {
+      "issue": "이슈 사진",
+      "file": "이미지 파일",
+      "form": "양식 사진"
+    },
+    "from": "시작",
+    "to": "종료",
+    "tag": "태그",
+    "allTags": "모든 태그",
+    "location": "위치",
+    "allLocations": "모든 위치",
+    "empty": "사진이 없습니다.",
+    "emptyHint": "이슈에 사진을 추가하거나 문서 보관함에 이미지를 올리세요.",
+    "emptyFiltered": "이 거르기 조건에 맞는 사진이 없습니다.",
+    "truncated": "처음 {{count}}장만 표시합니다. 거르기 조건을 좁히세요.",
+    "open": "기록 열기",
+    "tags": "태그",
+    "tagsPlaceholder": "쉼표로 구분",
+    "saveTags": "태그 저장",
+    "tagsSaved": "태그를 저장했습니다.",
+    "close": "닫기",
+    "previous": "이전",
+    "next": "다음",
+    "count_one": "사진 {{count}}장",
+    "count_other": "사진 {{count}}장",
+    "noLocation": "위치 없음"
+  },
+  "viewerSaved": {
+    "panels": {
+      "tree": "모델 트리",
+      "search": "검색",
+      "views": "보기"
+    },
+    "openFailed": "저장한 보기를 열지 못했습니다: {{error}}",
+    "share": {
+      "open": "공유…",
+      "title": "보기와 선택 묶음 공유",
+      "help": "각 항목을 볼 수 있는 사람을 고르세요. 작성자와 프로젝트 관리자만 바꾸거나 삭제할 수 있습니다. 열 수 없는 모델이 포함된 보기는 해당 사람에게 보이지 않습니다.",
+      "empty": "바꿀 수 있는 보기나 선택 묶음이 없습니다.",
+      "visibilityOf": "{{name}}을(를) 볼 수 있는 사람",
+      "visibility": {
+        "private": "나만",
+        "project": "프로젝트 구성원",
+        "restricted": "선택한 역할과 회사"
+      },
+      "targets": "역할과 회사",
+      "pickTarget": "역할이나 회사를 하나 이상 선택하세요. 그때까지는 이전 공유 설정이 유지됩니다.",
+      "kind": {
+        "view": "보기",
+        "set": "선택 묶음"
+      }
+    }
+  },
+  "split": {
+    "toggle": "2D/3D",
+    "label": "2D 도면",
+    "pick": "나란히 열 도면",
+    "choose": "도면 선택…",
+    "loading": "도면을 불러오는 중…",
+    "none": "이 프로젝트에서 열 수 있는 PDF, DXF, DWG 도면이 없습니다.",
+    "hint": "모델 옆에서 볼 도면을 선택하세요.",
+    "close": "2D 보기 닫기",
+    "frameTitle": "도면 {{name}}"
+  },
+  "clashList": {
+    "toggle": "간섭 목록",
+    "title": "간섭",
+    "close": "간섭 목록 닫기",
+    "showClosed": "해결된 것도 보기",
+    "empty": "열린 간섭이 없습니다.",
+    "ungrouped": "묶지 않음",
+    "status": {
+      "new": "신규",
+      "active": "진행 중",
+      "resolved": "해결됨",
+      "approved": "승인됨"
+    }
+  },
+  "compareLegend": {
+    "label": "비교 색상",
+    "added": "추가",
+    "changed": "변경",
+    "removed": "삭제",
+    "unchanged": "변경 없음"
+  },
+  "measures": {
+    "title": "수량",
+    "loading": "수량을 읽는 중…",
+    "preparing": "모델의 수량 색인을 만드는 중입니다. 잠시 후 다시 선택하세요.",
+    "unavailable": "이 객체의 수량을 읽을 수 없습니다.",
+    "volume": "부피",
+    "area": "면적(한 면)",
+    "length": "축 길이",
+    "box": "상자 크기",
+    "none": "이 객체에는 닫힌 입체가 없어 부피와 면적을 측정할 수 없습니다."
+  }
+}

@@ -96,7 +96,7 @@ export function AppRoutes({ user }: { user: UserDto | null }) {
         <Route path="sync" element={<SyncPage />} />
         <Route path="today" element={<Navigate to="/tasks" replace />} />
         <Route path="projects/:pid" element={<ProjectShell />}>
-          <Route index element={<Navigate to="files" replace />} />
+          <Route index element={<Navigate to="sheets" replace />} />
           <Route path="today" element={<ProjectTodayPage />} />
           <Route path="files" element={<DocsPage />} />
           <Route path="files/:fid" element={<DocsPage />} />

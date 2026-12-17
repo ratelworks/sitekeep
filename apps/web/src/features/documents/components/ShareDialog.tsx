@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -226,7 +227,7 @@ export function ShareDialog({
                   />
                   {recipients.length > 1 && (
                     <button className="ghost small" aria-label={t("common:actions.remove")} onClick={() => setRecipients((rs) => rs.filter((_, j) => j !== i))}>
-                      ✕
+                      <Icon name="close" />
                     </button>
                   )}
                 </div>

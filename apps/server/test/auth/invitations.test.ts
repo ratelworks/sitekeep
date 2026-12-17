@@ -162,7 +162,7 @@ describe("invitations from the project members screen (no SMTP)", () => {
 
     const info = await anon.post("/invitations/lookup", { token });
     expect(info.status).toBe(200);
-    expect(info.body).toMatchObject({ email: "accept@example.com", name: "accept", invitedBy: "Admin", google: false });
+    expect(info.body).toMatchObject({ email: "accept@example.com", name: "accept", invitedBy: "Admin", google: false, password: true });
     expect(info.body.projects).toEqual([{ code: "INV", name: "Invite Project" }]);
 
     expect((await anon.post("/invitations/accept", { token, name: "Ada Accept", password: "short" })).status).toBe(400);
@@ -184,6 +184,20 @@ describe("invitations from the project members screen (no SMTP)", () => {
     expect(await actions(c)).toContain("invitation.accepted");
     const list = (await admin.get(`/projects/${pid}/invitations`)).body.invitations as { email: string; status: string }[];
     expect(list.find((i) => i.email === "accept@example.com")?.status).toBe("accepted");
+  });
+
+  it("refuses a password acceptance when CDE_PASSWORD_LOGIN=off; the link stays open for Google", async () => {
+    const res = await admin.post(`/projects/${pid}/invitations`, { email: "googleonly@example.com" });
+    const token = tokenOf(res.body.invitation.url);
+    const anon = client(c.app);
+    vi.stubEnv("CDE_PASSWORD_LOGIN", "off");
+    try {
+      expect((await anon.post("/invitations/lookup", { token })).body.password).toBe(false);
+      expect((await anon.post("/invitations/accept", { token, name: "Gee Only", password: "Kabul-12345678" })).status).toBe(403);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect((await anon.post("/invitations/lookup", { token })).status).toBe(200);
   });
 
   it("refuses an expired link; resending gives a new link and the old one stops working", async () => {
@@ -293,7 +307,7 @@ describe("invitation e-mails", () => {
 
     const english = await admin.post(`/projects/${pid}/invitations`, { email: "english@example.com", language: "en" });
     expect(english.body.invitation.mailed).toBe(true);
-    expect(String(sent[1]!.subject)).toBe("Admin invited you to Mail Project on SiteKeep");
+    expect(String(sent[1]!.subject)).toBe("Admin invited you to Mail Project on CASK");
   });
 
   it("never sends while e-mail is switched off in the Privacy Centre: the inviter gets the link", async () => {

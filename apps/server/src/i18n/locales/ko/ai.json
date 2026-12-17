@@ -1,0 +1,67 @@
+{
+  "errors": {
+    "aiOff": "시스템 관리자가 AI를 껐습니다.",
+    "aiProjectOff": "이 프로젝트에서는 AI가 꺼져 있습니다.",
+    "noProvider": "설정된 AI 제공자가 없습니다(관리 → AI 및 MCP).",
+    "promptCaptured": "프롬프트를 저장했습니다(모델은 호출하지 않았습니다).",
+    "noEmbeddingsHere": "이 경로에서는 임베딩을 쓸 수 없습니다.",
+    "candidateInvalid": "답변이 앱의 검증을 통과하지 못했습니다.",
+    "hostEmpty": "빈 항목입니다.",
+    "hostInvalidRange": "잘못된 IP 범위: {{entry}}",
+    "hostInvalidName": "잘못된 호스트 이름: {{entry}}",
+    "clientLocalOnly": "완전 로컬 모드: 프로젝트 내용을 연결된 AI 클라이언트(Claude, ChatGPT 등)로 보낼 수 없습니다. 관리자가 \"외부 AI 클라이언트 허용\" 설정을 켤 수 있습니다.",
+    "clientProjectNoExternal": "이 프로젝트는 외부 AI를 허용하지 않아 프로젝트 내용을 연결된 AI 클라이언트(Claude, ChatGPT 등)로 보낼 수 없습니다.",
+    "adminOnly": "시스템 관리자 권한이 필요한 작업입니다.",
+    "urlScheme": "주소는 http:// 또는 https://로 시작해야 합니다.",
+    "writeTokensDisabled": "시스템 관리자가 쓰기 권한이 있는 접근 토큰을 꺼 두었습니다.",
+    "summaryFailed": "요약을 만들 수 없었습니다."
+  },
+  "messages": {
+    "invalidAddress": "잘못된 주소",
+    "aiOffSystem": "시스템 전체에서 AI가 꺼져 있습니다.",
+    "aiOffProject": "이 프로젝트에서는 AI가 꺼져 있습니다.",
+    "noProviderSelected": "선택된 제공자가 없습니다.",
+    "localOnlySelectedExternal": "완전 로컬 모드: 선택한 제공자가 네트워크 밖에 있습니다.",
+    "projectNoExternal": "이 프로젝트는 외부 제공자를 허용하지 않습니다.",
+    "systemNoExternal": "시스템 모드가 외부 제공자를 허용하지 않습니다.",
+    "queueClient": "{{client}} (작업 대기열)",
+    "aiClient": "AI 클라이언트",
+    "noAnswer": "단계 제한 안에 이 질문에 답하지 못했습니다. 폴더, 공종, 상태 등을 지정해 질문 범위를 좁혀 보세요."
+  },
+  "entities": {
+    "question": "질문",
+    "task": "할 일",
+    "provider": "제공자"
+  },
+  "steps": {
+    "reading": "질문을 읽는 중…",
+    "tool": "도구: {{tool}}…",
+    "fetching": "데이터를 가져오는 중…",
+    "writing": "답변을 쓰는 중…",
+    "evaluating": "결과를 평가하는 중…",
+    "refusedTool": "거부된 도구: {{tool}}"
+  },
+  "summary": {
+    "today": "오늘 화면 요약"
+  },
+  "notifications": {
+    "taskDone": "AI 작업 완료: {{label}}",
+    "taskDoneBy": "AI 작업 완료({{client}}): {{label}}"
+  },
+  "features": {
+    "reportGenerate": "보고서 대시보드 만들기",
+    "reportRepair": "보고서 쿼리 고치기",
+    "formFlow": "양식 승인 흐름(설명에서 만들기)",
+    "formFieldsNaming": "PDF 양식 칸 이름 붙이기",
+    "formTemplateFromText": "문장으로 양식 서식 만들기",
+    "letterTranslate": "서신 번역",
+    "docCompareSummary": "문서 비교 요약",
+    "modelAsk": "모델에 질문",
+    "ask": "질문",
+    "minutesActions": "회의록에서 조치 사항 뽑기",
+    "rfiDraft": "질의(RFI) 초안",
+    "todaySummary": "오늘 요약",
+    "recordFromFile": "파일로 기록 초안 만들기",
+    "paramChange": "매개변수 변경(문장으로)"
+  }
+}

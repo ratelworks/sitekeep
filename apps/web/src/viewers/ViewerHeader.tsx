@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { documentsApi } from "../features/documents/api";
+import { Icon } from "../shared/ui/Icon";
 import { useLoad, useProject } from "../app/context/project";
 import { SecurityClassBadge, SecurityWatermark } from "../features/documents/components/SecurityClass";
 
@@ -64,7 +65,7 @@ export function ViewerHeader({
   return (
     <div className="vw-bar" data-testid="viewer-bar" ref={bar}>
       <Link className="btn small" to={`/projects/${project.id}/files/${folderId}?file=${fileId}`} title={t("open.bar.backHint")}>
-        ← {t("open.bar.actions.folder")}
+        <Icon name="chevronLeft" /> {t("open.bar.actions.folder")}
       </Link>
       <div className="vw-crumb-title">
         {path.length > 0 && (
@@ -114,12 +115,12 @@ export function ViewerHeader({
           aria-label={full ? t("open.bar.exitFullScreen") : t("open.bar.fullScreen")}
           data-testid="viewer-fullscreen"
         >
-          {full ? "⤡" : "⛶"}
+          <Icon name={full ? "fullscreenExit" : "fullscreen"} />
         </button>
       )}
       {canDownload && (
         <a className="btn small" href={documentsApi.downloadUrl(project.id, versionId)}>
-          ⬇ {t("common:actions.download")}
+          {t("common:actions.download")}
         </a>
       )}
     </div>

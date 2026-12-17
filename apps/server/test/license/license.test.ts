@@ -204,11 +204,11 @@ describe("Yönetim → Lisans and enforcement", () => {
     try {
       // No licence: SiteKeep Community. The core works, modules are off.
       expect(moduleIds()).toEqual([]);
-      expect(editionName()).toBe("SiteKeep Community");
+      expect(editionName()).toBe("CASK");
       expect((await call(admin, "GET", `/projects/${pid}/contracts`)).body).toMatchObject({ error: "module_off" });
       expect((await call(admin, "GET", `/projects/${pid}`)).status).toBe(200);
       const info = await app.inject({ method: "GET", url: "/api/v1/app-info" });
-      expect(info.json()).toMatchObject({ edition: "SiteKeep Community", modules: [] });
+      expect(info.json()).toMatchObject({ edition: "CASK", modules: [] });
       expect(capability("planning.schedules")).toBeUndefined();
 
       // Cost licensed: Cost on, Planning still off.

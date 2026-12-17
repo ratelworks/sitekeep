@@ -44,7 +44,7 @@
       "workerExit": "Reading the PDF ended with code {{code}}."
     },
     "extraPage": "{{project}} · {{number}} · Extra page {{page}} / {{pages}}",
-    "footer": "{{footer}}  ·  SiteKeep  ·  Page {{page}} / {{pages}}",
+    "footer": "{{footer}}  ·  CASK  ·  Page {{page}} / {{pages}}",
     "formNo": "Form No: {{number}}",
     "issues": "Issue: {{refs}}",
     "messages": {

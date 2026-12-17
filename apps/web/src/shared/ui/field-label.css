@@ -1,10 +1,10 @@
-.field-label { display: flex; align-items: center; gap: 6px; margin: 12px 0 5px; }
+.field-label { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; }
 .field-label > label { margin: 0; }
 .field-hint {
   display: inline-grid; place-items: center; width: 18px; height: 18px; min-height: 0; padding: 0; border: 1px solid var(--border-strong);
-  border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1; cursor: help;
+  border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 16px; font-weight: 700; line-height: 1; cursor: help;
 }
 .field-hint:hover, .field-hint[aria-expanded="true"] { color: var(--primary); border-color: var(--primary); }
 /* A larger tap area on touch screens without a larger circle. */
 @media (pointer: coarse) { .field-hint { position: relative; } .field-hint::after { content: ""; position: absolute; inset: -12px; } }
-.field-hint-text { margin: 0 0 6px; padding: 6px 8px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--text-2); font-size: 12px; line-height: 1.45; }
+.field-hint-text { margin: 0 0 8px; padding: 8px 8px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--text-2); font-size: 16px; line-height: 1.45; }

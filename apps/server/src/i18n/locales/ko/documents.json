@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "folder": "폴더",
+    "file": "파일",
+    "fileVersion": "파일 판",
+    "version": "판",
+    "role": "역할",
+    "attributeDefinition": "속성 정의",
+    "externalSource": "외부 문서 출처",
+    "externalFolder": "외부 폴더",
+    "namingStandard": "이름 규칙",
+    "modelDerivative": "모델 변환본",
+    "trashFile": "휴지통의 파일",
+    "trashFolder": "휴지통의 폴더",
+    "savedSearch": "저장된 검색"
+  },
+  "errors": {
+    "rootFolderMove": "최상위 폴더는 옮길 수 없습니다.",
+    "folderIntoItself": "폴더를 자기 자신 안으로 옮길 수 없습니다.",
+    "rootFolderRename": "최상위 폴더 이름은 바꿀 수 없습니다.",
+    "rootFolderDelete": "최상위 폴더는 삭제할 수 없습니다.",
+    "searchTooLong": "검색어가 너무 깁니다.",
+    "searchQueryInvalid": "검색식을 이해하지 못했습니다: {{detail}}",
+    "searchQueryOperator": "\"{{token}}\"은(는) 혼자 또는 끝에 둘 수 없습니다. 옆에 검색할 단어를 넣으세요.",
+    "searchQueryParens": "괄호가 맞지 않거나 비어 있습니다.",
+    "searchQueryEmpty": "검색할 단어가 없습니다.",
+    "searchBadDate": "\"{{value}}\"은(는) 날짜(YYYY-MM-DD)가 아닙니다.",
+    "searchBadVersion": "\"{{value}}\"은(는) 판 번호나 범위(3 또는 2-5)가 아닙니다.",
+    "savedSearchNameRequired": "검색 이름을 입력하세요.",
+    "savedSearchShareSubject": "이 프로젝트의 구성원과 회사에만 공유할 수 있습니다.",
+    "restoreFolderDeleted": "파일이 있던 폴더도 삭제되었습니다. 먼저 폴더를 복원하세요.",
+    "restoreParentDeleted": "상위 폴더도 삭제되었습니다. 먼저 상위 폴더를 복원하세요.",
+    "restoreFileExists": "\"{{folder}}\" 폴더에 \"{{name}}\" 파일이 이미 있습니다. 새 이름을 지정해야 복원할 수 있습니다.",
+    "restoreFolderExists": "\"{{folder}}\" 아래에 \"{{name}}\" 폴더가 이미 있습니다. 새 이름을 지정해야 복원할 수 있습니다.",
+    "purgeLiveFolders": "삭제되지 않은 폴더가 들어 있습니다.",
+    "purgeLiveFiles": "삭제되지 않은 파일이 들어 있습니다.",
+    "purgeAdminOnly": "시스템 관리자만 완전히 삭제할 수 있습니다.",
+    "invalidFileName": "올바르지 않은 파일 이름입니다.",
+    "nameNotStandard": "이름이 이름 규칙을 따르지 않습니다: {{errors}}",
+    "zipNothingSelected": "내려받을 파일을 선택하지 않았습니다.",
+    "zipTooMany": "한 번에 최대 {{max}}개 파일까지 내려받을 수 있습니다.",
+    "multipartExpected": "multipart/form-data가 필요합니다.",
+    "duplicateInRequest": "한 요청에 같은 파일이 두 번 들어 있습니다.",
+    "fileTooLarge": "파일 크기 제한을 넘었습니다.",
+    "attributesNotObject": "속성 항목은 JSON 객체({\"name\": \"value\"})여야 합니다.",
+    "saveFailed": "저장하지 못했습니다.",
+    "noFile": "전송된 파일이 없습니다.",
+    "copyNeedsDownload": "이 파일을 복사하려면 내려받기 권한이 필요합니다.",
+    "existsInTarget": "대상 폴더에 \"{{name}}\"이(가) 이미 있습니다.",
+    "noDownloadPermission": "이 파일을 내려받을 권한이 없습니다.",
+    "modelNotReady": "모델을 아직 볼 수 없습니다({{status}}).",
+    "ifcNotKept": "이 판에는 변환된 IFC가 보관되어 있지 않습니다. 프로젝트 관리자가 다시 변환할 수 있습니다.",
+    "notConvertible": "이 파일은 모듈에서 모델로 변환하지 않습니다.",
+    "conversionBusy": "이 판의 모델을 이미 변환하고 있습니다.",
+    "promoteCurrent": "이 판이 이미 현재 판입니다.",
+    "elementSearchQuery": "속성 검색을 이해하지 못했습니다. 예: Pset_DoorCommon.FireRating = EI60 또는 FireRating ~ EI.",
+    "namingStandardRequired": "이 폴더에 적용할 이름 규칙을 선택하세요.",
+    "namingStandardWithMode": "\"{{mode}}\" 이름 방식과 함께 이름 규칙을 지정할 수 없습니다."
+  },
+  "messages": {
+    "copiedFrom": "\"{{name}}\"에서 복사함."
+  },
+  "zip": {
+    "intro": "다음 파일은 이 압축 파일에 넣지 못했습니다.",
+    "noDownload": "내려받을 권한이 없는 파일:",
+    "notFound": "찾을 수 없거나 접근할 수 없는 기록(id):",
+    "missingContent": "저장소에서 내용을 찾지 못한 파일:"
+  },
+  "promote": {
+    "comment": "V{{version}}을(를) 다시 현재 판으로 지정함"
+  },
+  "share": {
+    "entity": "공유 링크",
+    "disabled": "관리자가 외부 링크를 꺼 두었습니다.",
+    "unavailable": "이 링크는 올바르지 않거나 만료되었습니다.",
+    "tooMany": "시도 횟수가 너무 많습니다. {{seconds}}초 뒤에 다시 시도하세요.",
+    "wrongPassword": "비밀번호가 틀렸습니다.",
+    "fileMissing": "이 파일은 더 이상 사용할 수 없습니다. 보낸 사람에게 다시 공유해 달라고 요청하세요.",
+    "mail": {
+      "subject": "{{sender}}님이 문서를 공유했습니다: {{title}}",
+      "body": "{{name}}님, 안녕하세요.\n\n{{sender}}님이 {{project}} 프로젝트의 문서를 공유했습니다: {{title}}\n\n{{message}}\n\n아래에서 열 수 있습니다({{expires}}까지 유효):\n{{url}}\n{{password}}\n",
+      "passwordNote": "이 링크는 비밀번호로 보호되어 있습니다. 비밀번호는 보낸 사람이 따로 알려 드립니다."
+    },
+    "workNeedsRecipients": "송부 기록은 외부 수신자에게 보낼 때만 연결됩니다.",
+    "workNotTransmittal": "선택한 기록은 송부 기록이 아닙니다."
+  },
+  "upload": {
+    "folderNotAllowed": "\"{{name}}\" 폴더에는 올릴 수 없습니다.",
+    "tooManyFolders": "폴더 올리기로 한 번에 만들 수 있는 새 폴더는 최대 {{max}}개입니다."
+  },
+  "securityClass": {
+    "unknownClass": "프로젝트에 코드가 \"{{code}}\"인 보안 등급이 없습니다.",
+    "lowerNeedsAdmin": "프로젝트 관리자만 보안 등급을 낮출 수 있습니다.",
+    "downloadDenied": "이 파일은 \"{{name}}\" 등급이라 허용된 역할만 내려받을 수 있습니다.",
+    "shareDenied": "이 파일은 \"{{name}}\" 등급이라 허용된 역할만 공유할 수 있습니다.",
+    "outboundDenied": "이 파일은 \"{{name}}\" 등급이라 외부 연결(MCP, Forma, AI)로 보낼 수 없습니다.",
+    "listInvalid": "보안 등급 목록이 올바르지 않습니다: {{errors}}",
+    "classInUse": "\"{{code}}\" 등급을 폴더 또는 파일 {{count}}개가 사용 중입니다. 먼저 다른 등급으로 옮기세요.",
+    "unknownRole": "허용된 역할 중 이 프로젝트의 역할이 아닌 것이 있습니다.",
+    "watermark": "{{class}} · {{name}} · {{at}}",
+    "hidingNeedsAdmin": "\"{{name}}\" 등급은 허용된 역할 밖의 모든 사람에게 항목을 숨기므로 프로젝트 관리자만 지정할 수 있습니다.",
+    "watermarkFailed": "이 문서에 워터마크를 넣지 못했습니다. 이 등급은 워터마크가 필요하므로 파일을 제공하지 않습니다."
+  }
+}

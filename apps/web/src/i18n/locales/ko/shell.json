@@ -1,0 +1,364 @@
+{
+  "language": {
+    "title": "언어",
+    "choose": "언어: {{language}}",
+    "beta": "베타"
+  },
+  "nav": {
+    "items": {
+      "bugun": "오늘",
+      "isler": "업무",
+      "dokumanlar": "문서",
+      "model": "모델",
+      "raporlar": "보고서",
+      "ayarlar": "프로젝트 설정"
+    },
+    "workSections": {
+      "yazismalar": "공문",
+      "yazismalarNew": "새 공문",
+      "bilgiTalepleri": "질의(RFI)",
+      "bilgiTalepleriNew": "새 질의(RFI)",
+      "teknikOnaylar": "제출",
+      "teknikOnaylarNew": "새 제출",
+      "toplantilar": "회의",
+      "toplantilarNew": "새 회의",
+      "gonderimler": "송부",
+      "gonderimlerNew": "새 송부"
+    },
+    "quickFilters": {
+      "rfi": "질의(RFI)",
+      "submittal": "제출",
+      "meeting": "회의",
+      "action": "조치",
+      "rfiLog": "질의(RFI) 대장",
+      "register": "제출 목록",
+      "awaiting": "회신 대기",
+      "unmailed": "이메일 미발송",
+      "archived": "보관함",
+      "cancelled": "취소됨"
+    },
+    "hubViews": {
+      "bana": "내게 지정됨",
+      "tum": "모든 업무",
+      "yazismalar": "공문",
+      "bilgiTalepleri": "질의(RFI)",
+      "teknikOnaylar": "제출",
+      "toplantilar": "회의",
+      "gonderimler": "송부",
+      "sorunlar": "이슈",
+      "incelemeler": "검토",
+      "formlar": "양식",
+      "fotograflar": "사진"
+    },
+    "modelTabs": {
+      "viewer": "보기",
+      "coordination": "협업 조정",
+      "schedule": "공정",
+      "params": "파라미터 변경"
+    },
+    "settingsTabs": {
+      "uyeler": "구성원",
+      "roller": "역할",
+      "moduller": "모듈",
+      "konumlar": "위치",
+      "sablon": "템플릿",
+      "yapayZeka": "AI",
+      "isimlendirme": "명명 표준",
+      "isAkislari": "업무 흐름",
+      "otomatikInceleme": "자동 검토 규칙",
+      "isTipleri": "업무 유형",
+      "sorunAlanlari": "이슈 항목",
+      "oznitelikler": "속성",
+      "cde": "CDE",
+      "aktivite": "감사 기록",
+      "sistemDurumu": "시스템 상태",
+      "kapanis": "준공 정리",
+      "disaAktarma": "내보내기"
+    },
+    "hub": {
+      "views": "보기",
+      "savedViews": "저장한 보기",
+      "saveView": "보기 저장",
+      "manageViews": "보기 편집",
+      "newRecord": "+ 새로 만들기",
+      "filters": "거르기",
+      "clearFilters": "거르기 해제",
+      "shareWithProject": "프로젝트와 공유"
+    },
+    "ask": "질문…",
+    "showAdvanced": "고급 설정 보기"
+  },
+  "projectNav": {
+    "groups": {
+      "work": "업무",
+      "model": "모델과 협업 조정",
+      "planning": "계획과 분석",
+      "admin": "관리",
+      "drawings": "도면함"
+    },
+    "items": {
+      "today": "오늘",
+      "works": "업무",
+      "files": "문서",
+      "sheets": "도면",
+      "deliveryPlan": "납품 계획",
+      "reviews": "검토",
+      "forms": "양식",
+      "viewer": "모델 보기",
+      "coordination": "협업 조정",
+      "issues": "이슈",
+      "paramChanges": "파라미터 변경",
+      "schedule": "공정",
+      "contracts": "계약과 기성",
+      "quantities": "물량",
+      "locations": "위치",
+      "reports": "보고서",
+      "spec": "시방서 분석",
+      "deleted": "휴지통",
+      "settings": "설정",
+      "sistemDurumu": "시스템 상태",
+      "formaEsitleme": "Forma 동기화",
+      "delegations": "위임",
+      "bridges": "연동",
+      "assets": "자산",
+      "receivedFiles": "받은 파일",
+      "model3d": "3D"
+    }
+  },
+  "topbar": {
+    "homeLabel": "CASK 홈",
+    "tour": "둘러보기",
+    "myTasks": "내 할 일",
+    "project": "프로젝트",
+    "chooseProject": "프로젝트 선택",
+    "projects": "프로젝트",
+    "noProjects": "접근할 수 있는 프로젝트가 없습니다.",
+    "allProjects": "모든 프로젝트 보기",
+    "searchPages": "페이지 또는 프로젝트 검색",
+    "searchProjects": "프로젝트 검색",
+    "search": "검색",
+    "noResults": "찾은 내용이 없습니다.",
+    "accountSettings": "계정 설정",
+    "systemAdmin": "시스템 관리",
+    "signOut": "로그아웃",
+    "about": "CASK 정보",
+    "update": "업데이트 가능: {{version}}",
+    "updateTitle": "CASK {{version}}을(를) 사용할 수 있습니다. 시스템 상태를 여세요.",
+    "updateDismiss": "업데이트 알림 닫기",
+    "help": "이 페이지 도움말",
+    "shortcuts": "단축키"
+  },
+  "projectShell": {
+    "navLabel": "프로젝트 메뉴",
+    "closeMenu": "프로젝트 메뉴 닫기",
+    "openMenu": "프로젝트 메뉴",
+    "ask": "프로젝트에 질문",
+    "askTitle": "프로젝트에 질문하기 ({{shortcut}})",
+    "askBlocked": "모델에 질문하기가 열려 있는 동안에는 프로젝트에 질문할 수 없습니다.",
+    "dismissMenu": "메뉴 닫기",
+    "projectAdmin": "프로젝트 관리자",
+    "projectMember": "프로젝트 구성원",
+    "expand": "메뉴 펼치기",
+    "collapse": "메뉴 접기",
+    "expandShort": "펼치기",
+    "breadcrumbs": "위치",
+    "projects": "프로젝트",
+    "closed": "이 프로젝트는 {{date}}부터 종료(읽기 전용) 상태입니다. 파일은 보고 내려받을 수 있지만 올리거나 바꿀 수 없습니다.",
+    "menuHidden": "이 프로젝트에서 내 역할에는 이 메뉴가 꺼져 있습니다. 프로젝트 관리자에게 접근을 요청하세요.",
+    "menuReadOnly": "이 메뉴는 보기만 할 수 있으며 변경 내용은 저장되지 않습니다."
+  },
+  "app": {
+    "loading": "CASK 불러오는 중…"
+  },
+  "notifications": {
+    "title": "알림",
+    "unreadLabel": "알림 (읽지 않음 {{count}}건)",
+    "actions": {
+      "readAll": "모두 읽음 처리",
+      "seeAll": "모두 보기",
+      "settings": "알림 설정",
+      "readAllFiltered": "이 알림 읽음 처리",
+      "clearFilters": "거르기 해제",
+      "myTasks": "내 할 일로 이동",
+      "more": "더 보기"
+    },
+    "otherProject": "다른 프로젝트",
+    "empty": "알림이 없습니다.",
+    "allTitle": "모든 알림",
+    "settingsHint": "알림 종류별 이메일 수신을 선택합니다. 알림은 항상 여기에도 표시됩니다.",
+    "accountLink": "계정 설정 전체",
+    "filter": {
+      "project": "프로젝트",
+      "allProjects": "모든 프로젝트",
+      "noProject": "프로젝트 없음",
+      "state": "상태",
+      "allStates": "읽음과 읽지 않음",
+      "unread": "읽지 않음",
+      "read": "읽음",
+      "type": "종류",
+      "allTypes": "모든 종류",
+      "otherType": "기타"
+    },
+    "emptyHint": "내게 지정된 단계, 기한, 검토 결과가 여기에 표시됩니다.",
+    "emptyFiltered": "이 조건에 맞는 알림이 없습니다.",
+    "emptyFilteredHint": "거르기를 해제하면 모든 알림을 볼 수 있습니다."
+  },
+  "privacyBanner": {
+    "message": "외부 연결이 모두 꺼져 있습니다. 서버는 네트워크 밖으로 연결하지 않으며 AI는 전부 로컬에서 실행됩니다.",
+    "link": "개인정보 센터"
+  },
+  "assignee": {
+    "types": {
+      "user": "사람",
+      "company": "회사",
+      "role": "역할 / 팀"
+    },
+    "deletedRole": "(삭제된 역할)",
+    "roleMembers_one": "{{name}} ({{count}}명)",
+    "roleMembers_other": "{{name}} ({{count}}명)",
+    "none": "담당자 없음",
+    "remove": "제거",
+    "choose": "선택…"
+  },
+  "filterBar": {
+    "placeholder": "검색…",
+    "search": "검색",
+    "removeFilter": "{{filter}} 거르기 제거",
+    "remove": "제거"
+  },
+  "location": {
+    "field": "위치",
+    "none": "— 위치 없음 —"
+  },
+  "moreMenu": {
+    "label": "더 보기"
+  },
+  "attribute": {
+    "invalid": "{{value}} (올바르지 않음)"
+  },
+  "about": {
+    "viewer": "모델 보기는 That Open Company의 오픈소스 구성 요소(MIT)를 기반으로 동작합니다."
+  },
+  "apiErrors": {
+    "sheet": "표를 읽을 수 없습니다(HTTP {{status}}).",
+    "file": "파일을 읽을 수 없습니다(HTTP {{status}})."
+  },
+  "recordCard": {
+    "due": "기한 {{date}}"
+  },
+  "offline": {
+    "queuedMessage": "연결이 없어 이 기기에 저장했습니다. 연결이 돌아오면 전송됩니다(동기화).",
+    "badge": {
+      "offline": "오프라인",
+      "syncing": "전송 대기",
+      "attention": "동기화 확인",
+      "title": "이 기기에서 전송을 기다리는 변경 {{count}}건"
+    },
+    "notice": {
+      "sent": "오프라인 변경 {{count}}건을 전송했습니다.",
+      "failed": "오프라인 변경 {{count}}건을 전송하지 못했습니다. 동기화를 여세요.",
+      "conflicts": "오프라인 변경 {{count}}건이 더 새로운 판과 충돌합니다. 동기화를 여세요."
+    },
+    "status": {
+      "pending": "대기 중",
+      "error": "실패",
+      "conflict": "충돌"
+    },
+    "kinds": {
+      "issue_create": "새 이슈",
+      "issue_update": "이슈 변경",
+      "issue_comment": "이슈 의견",
+      "issue_photo": "이슈 사진",
+      "form_update": "양식 값",
+      "form_submit": "양식 제출",
+      "form_photo": "양식 사진"
+    },
+    "conflict": {
+      "title": "서버에서 변경되었습니다.",
+      "body": "오프라인에서 편집한 뒤 다른 사람이 이 기록을 변경했습니다. 서버의 판을 유지하거나, 내 판으로 덮어쓰세요.",
+      "server": "서버 판: {{title}} · {{time}}",
+      "theirs": "서버 판 유지",
+      "mine": "내 판 보내기"
+    },
+    "page": {
+      "title": "동기화",
+      "online": "온라인입니다. 연결 없이 한 변경은 자동으로 전송됩니다.",
+      "offline": "오프라인입니다. 새 이슈, 이슈 변경, 양식 입력은 이 기기에 보관되었다가 연결이 돌아오면 전송됩니다.",
+      "disabled": "관리자가 오프라인 모드를 꺼 두었습니다.",
+      "sendNow": "지금 전송",
+      "stillOffline": "아직 연결이 없습니다. 변경 내용은 이 기기에 남아 있습니다.",
+      "retry": "다시 시도",
+      "discard": "버리기",
+      "discardTitle": "변경 버리기",
+      "discardMessage": "\"{{what}}\"을(를) 이 기기에서 지우고 전송하지 않습니다.",
+      "discardAll": "모두 버리기",
+      "discardAllTitle": "모든 변경 버리기",
+      "discardAllMessage": "이 기기에서 대기 중인 변경 {{count}}건을 지우고 전송하지 않습니다.",
+      "empty": "전송을 기다리는 항목이 없습니다.",
+      "emptyHint": "연결 없이 저장한 이슈와 양식은 전송될 때까지 여기에 표시됩니다.",
+      "withPhoto": "사진 또는 파일이 포함되어 있습니다.",
+      "open": "열기"
+    }
+  },
+  "search": {
+    "title": "프로젝트 검색",
+    "open": "검색",
+    "placeholder": "파일 코드, 이슈 또는 업무 번호, 제목, 모델 객체…",
+    "results": "검색 결과",
+    "searching": "검색 중…",
+    "none": "찾은 내용이 없습니다.",
+    "hint": "방향키로 이동, Enter로 열기, Esc로 닫기. 읽을 권한이 있는 항목만 표시됩니다.",
+    "groups": {
+      "files": "파일",
+      "issues": "이슈",
+      "works": "업무",
+      "elements": "모델 객체"
+    }
+  },
+  "columnChooser": {
+    "button": "열",
+    "hint": "목록에 표시할 열을 선택하세요",
+    "reset": "모두 표시"
+  },
+  "shortcuts": {
+    "title": "단축키",
+    "list": "이 목록 열기 / 닫기",
+    "new": "페이지에서 새로 만들기(새 이슈, 새 업무, 올리기…)",
+    "topSearch": "상단에서 페이지 또는 프로젝트 검색",
+    "projectSearch": "프로젝트 검색(파일, 이슈, 업무…)",
+    "ask": "프로젝트에 질문",
+    "escape": "열려 있는 창, 메뉴, 패널 닫기",
+    "tab": "버튼과 입력란 사이 이동",
+    "then": "다음",
+    "note": "입력란에 입력하는 동안에는 단축키가 동작하지 않습니다.",
+    "go": {
+      "today": "오늘로 이동",
+      "works": "업무로 이동",
+      "files": "문서로 이동",
+      "issues": "이슈로 이동",
+      "viewer": "모델 보기로 이동",
+      "reports": "보고서로 이동"
+    }
+  },
+  "feedback": {
+    "open": "의견 보내기",
+    "title": "의견 보내기",
+    "question": "무슨 일이 있었나요? 또는 무엇을 기대하셨나요?",
+    "attach": "화면 캡처 첨부",
+    "noScreenshot": "이 브라우저에서는 화면 캡처를 할 수 없습니다. 이미지를 첨부할 수 있습니다.",
+    "preview": "화면 캡처 미리보기",
+    "replace": "다른 이미지:",
+    "pick": "이미지 첨부:",
+    "tooLarge": "이미지가 너무 큽니다(최대 1.9MB).",
+    "privacy": "작성한 내용, 열려 있는 페이지 이름, 화면 캡처는 이 서버의 시스템 관리자에게만 전달됩니다.",
+    "cancel": "취소",
+    "send": "보내기",
+    "sent": "감사합니다. 의견을 관리자에게 전달했습니다."
+  },
+  "theme": {
+    "title": "화면 모양",
+    "system": "시스템",
+    "light": "밝게",
+    "dark": "어둡게"
+  }
+}

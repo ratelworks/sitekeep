@@ -1110,7 +1110,7 @@
   },
   "export": {
     "heading": "Full Project Export",
-    "description": "Take the project's data out of SiteKeep in open formats: one ZIP with the folder tree, every version of every file with its attributes, document code, suitability and revision codes, CDE state and SHA-256, the issues as BCF 3.0, reviews with their approval steps, transmittals, the audit log (CSV and JSON), members, roles, task teams and folder permissions, a manifest and a checksum list. It can be restored into another SiteKeep installation. The export is built in the background and you get a notification when it is ready; it can be downloaded for {{days}} days, then its file is deleted.",
+    "description": "Take the project's data out of CASK in open formats: one ZIP with the folder tree, every version of every file with its attributes, document code, suitability and revision codes, CDE state and SHA-256, the issues as BCF 3.0, reviews with their approval steps, transmittals, the audit log (CSV and JSON), members, roles, task teams and folder permissions, a manifest and a checksum list. It can be restored into another CASK installation. The export is built in the background and you get a notification when it is ready; it can be downloaded for {{days}} days, then its file is deleted.",
     "scope": {
       "full": "Scope: the whole project (you are a system administrator).",
       "visible": "Scope: what you can see in this project (folder permissions and the task team WIP rule apply). A system administrator's export holds everything.",

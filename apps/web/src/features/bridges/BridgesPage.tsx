@@ -2,6 +2,7 @@
  * Köprüler (#207 P3, docs/features/PROJECT_BRIDGES.md): folders and issues shared read-only between projects.
  * Members see what other projects share into this one; administrators of both projects share and revoke.
  */
+import { Icon } from "../../shared/ui/Icon";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { BridgeDto, BridgeFileDto, BridgeIssueDto, BridgeKind } from "@sitekeep/shared";
@@ -123,7 +124,7 @@ function IncomingBridge({ bridge }: { bridge: BridgeDto }) {
   return (
     <div className="bridge-in" data-testid={`bridge-in-${bridge.id}`}>
       <button type="button" className="ghost" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        {open ? "▾" : "▸"} <strong>{bridge.label}</strong>{" "}
+        <Icon name={open ? "chevronDown" : "chevronRight"} /> <strong>{bridge.label}</strong>{" "}
         <span className="muted small">
           · {t("bridges.from", { project: `${bridge.sourceProject.code} · ${bridge.sourceProject.name}` })} · {t(`bridges.kinds.${bridge.kind}`)}
         </span>

@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "register": "목록"
+  },
+  "errors": {
+    "pdfTimeout": "PDF를 읽는 시간이 초과되었습니다.",
+    "pdfPassword": "PDF에 비밀번호가 걸려 있습니다.",
+    "pdfInvalid": "올바른 PDF가 아닙니다.",
+    "pdfWorkerExit": "PDF 읽기 처리가 코드 {{code}}로 종료되었습니다.",
+    "folderIdRequired": "folderId가 필요합니다.",
+    "multipartExpected": "multipart/form-data 형식이어야 합니다.",
+    "tooManyFiles_one": "파일은 최대 {{count}}개까지 가능합니다.",
+    "tooManyFiles_other": "파일은 최대 {{count}}개까지 가능합니다.",
+    "invalidFileName": "올바르지 않은 파일 이름입니다.",
+    "tooBigForAntet": "도곽을 읽지 않았습니다. 파일이 {{mb}}MB 한도보다 큽니다.",
+    "noFile": "전송된 파일이 없습니다.",
+    "antetPdfOnly": "도곽은 PDF 파일에서만 읽을 수 있습니다.",
+    "antetNotRead": "이 판의 도곽을 아직 읽지 않았습니다.",
+    "aiUnavailable": "이 프로젝트에서는 AI를 사용할 수 없습니다.",
+    "specPdfOnly": "시방서 분석은 PDF 파일에서만 가능합니다.",
+    "registerEditDenied": "작성자, 폴더 편집 권한이 있는 사람 또는 프로젝트 관리자만 이 목록을 바꿀 수 있습니다.",
+    "duplicateItemIds": "항목 번호가 중복되었습니다.",
+    "badFormat": "format은 csv, xlsx 또는 json이어야 합니다."
+  },
+  "antet": {
+    "noPages": "PDF에 쪽이 없습니다.",
+    "noText": "글자 층이 없습니다. 스캔한 PDF일 수 있습니다 (OCR은 아직 지원하지 않습니다).",
+    "notFound": "도곽을 찾지 못했습니다. 일반 글 쪽으로 보입니다."
+  },
+  "revision": {
+    "sameContent": "{{version}}판의 내용이 {{previous}}판과 같습니다. 같은 파일을 다시 올린 것입니다.",
+    "sameRevisionChanged": "내용은 바뀌었지만 개정 기호는 그대로입니다 ({{revision}}). {{previous}}판도 {{previousRevision}}였습니다.",
+    "backwards": "개정 기호가 거꾸로 갔습니다: {{previous}}판 {{previousRevision}}, {{version}}판 {{revision}}.",
+    "tableMismatch": "도곽의 개정 기호({{antet}})가 개정 표의 마지막 행({{table}})과 다릅니다.",
+    "nameMismatch": "파일 이름의 개정 기호({{name}})가 도곽의 개정 기호({{revision}})와 다릅니다.",
+    "attributeMismatch": "개정 속성은 {{attribute}}인데 문서에서는 {{revision}}을(를) 읽었습니다."
+  },
+  "columns": {
+    "no": "번호",
+    "sectionCode": "절 코드",
+    "sectionTitle": "절 제목",
+    "page": "쪽",
+    "type": "유형",
+    "typeName": "유형 이름",
+    "discipline": "공종",
+    "description": "설명",
+    "excerpt": "시방서 본문",
+    "confidence": "신뢰도",
+    "keywords": "키워드",
+    "untyped": "미정"
+  },
+  "export": {
+    "fileSuffix": "제출",
+    "sheet": "제출"
+  },
+  "register": {
+    "types": {
+      "mos": "자재 승인 (자료 시트 / 카탈로그)",
+      "num": "견본",
+      "ucz": "시공 상세도 / 시공도",
+      "yb": "시공 방법서",
+      "ip": "공정표",
+      "isg": "안전보건 문서",
+      "tr": "기술 보고서 / 계산서",
+      "pmr": "정기 점검",
+      "ks": "시험 성적서 / 인증서",
+      "ikof": "공사 검측 승인",
+      "bas": "참고용 제출",
+      "mkf": "현장 자재 검수",
+      "untyped": "승인을 위해 제출할 문서"
+    },
+    "noAmbiguousItems": "불분명한 항목이 없습니다."
+  },
+  "suggest": {
+    "fromAntetLabel": "도곽 '{{label}}: {{text}}' → {{field}} {{value}}",
+    "fromAntetDocCode": "도곽의 문서 코드 '{{code}}' → {{field}} {{value}}",
+    "fromAntet": "도곽 '{{text}}' → {{field}} {{value}}",
+    "fromAntetCode": "도곽의 코드 '{{code}}' → {{field}} {{value}}",
+    "fromFileName": "파일 이름 '{{text}}' → {{field}} {{value}}",
+    "fromFolder": "폴더 '{{folder}}' → {{field}} {{value}}",
+    "fromCurrentName": "현재 파일 이름에서 → {{field}} {{value}}",
+    "labelsTurkish": "도곽 항목 이름이 터키어입니다 → {{field}} {{value}}",
+    "labelsEnglish": "도곽 항목 이름이 영어입니다 → {{field}} {{value}}",
+    "singleValue": "허용된 값이 하나뿐입니다 → {{field}} {{value}}",
+    "fromAntetText": "도곽 '{{label}}: {{text}}' → {{field}}",
+    "noEvidence": "{{field}}: 도곽, 파일 이름, 폴더에서 일치하는 내용을 찾지 못했습니다.",
+    "otherCandidate": "{{text}} (다른 후보: {{value}})",
+    "undetermined": "정하지 못한 항목: {{fields}}.",
+    "fromRevisionTableRow": "개정 표 {{rev}}행 → {{name}} {{value}}",
+    "freeForm": "{{text}} (자유 입력 속성)",
+    "revisionFromAntet": "도곽 '{{raw}}' → {{name}} {{value}}",
+    "revisionFromTable": "개정 표 '{{raw}}' → {{name}} {{value}}",
+    "revisionFromFileName": "파일 이름 '{{raw}}' → {{name}} {{value}}",
+    "revisionFromAttribute": "속성 '{{raw}}' → {{name}} {{value}}"
+  },
+  "ai": {
+    "noAmbiguousFields": "불분명한 항목이 없습니다.",
+    "unreadable": "AI의 답을 읽지 못했습니다: {{error}}",
+    "notAllowed": "AI가 허용되지 않은 값을 제안했습니다 ({{field}}: {{value}}). 제안을 받아들이지 않았습니다.",
+    "noChoice": "AI가 불분명한 항목의 값을 고르지 않았습니다.",
+    "chosen": "AI가 선택 → {{field}} {{value}}",
+    "chosenWithCandidates": "AI가 선택 → {{field}} {{value}} (후보: {{candidates}})",
+    "nameInvalid": "AI 제안대로 하면 이름이 규칙에 맞지 않습니다: {{errors}}"
+  }
+}

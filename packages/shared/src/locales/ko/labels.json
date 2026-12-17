@@ -1,0 +1,720 @@
+{
+  "accessVia": {
+    "user": "개인 권한",
+    "company": "회사 권한",
+    "role": "역할 권한",
+    "project_admin": "프로젝트 관리자",
+    "system_admin": "시스템 관리자",
+    "task_team_wip": "작업 팀 작업 중"
+  },
+  "antetField": {
+    "projectNo": "프로젝트 번호",
+    "projectName": "프로젝트 이름",
+    "drawingNo": "도면 번호",
+    "docNo": "문서 번호",
+    "sheetNo": "도면 번호",
+    "title": "도면 제목",
+    "revision": "개정",
+    "date": "날짜",
+    "scale": "축척",
+    "drawnBy": "작성",
+    "checkedBy": "검토",
+    "approvedBy": "승인",
+    "discipline": "공종",
+    "status": "상태",
+    "company": "회사"
+  },
+  "approvalStatus": {
+    "approved": "승인",
+    "approved_with_comments": "의견부 승인",
+    "reviewed": "검토됨",
+    "revise_resubmit": "수정 후 재제출",
+    "rejected": "반려",
+    "in_review": "검토 중"
+  },
+  "attributeType": {
+    "text": "글",
+    "list": "선택 목록",
+    "date": "날짜",
+    "number": "숫자"
+  },
+  "bcfImportState": {
+    "new": "새로 만듦",
+    "update": "갱신 예정",
+    "unchanged": "변경 없음",
+    "conflict": "충돌"
+  },
+  "clashGroupBy": {
+    "elementA": "객체 A별",
+    "storey": "층별",
+    "classPair": "클래스 조합별",
+    "system": "계통별"
+  },
+  "deliveryStatus": {
+    "pending": "준비 중",
+    "sent": "발송됨",
+    "delivered": "전달됨",
+    "failed": "전달 안 됨"
+  },
+  "diffRegion": {
+    "added": "추가",
+    "removed": "삭제",
+    "changed": "변경"
+  },
+  "folderState": {
+    "wip": "작업 중",
+    "shared": "공유",
+    "published": "발행",
+    "archived": "보관"
+  },
+  "formItemType": {
+    "yes_no": "예 / 아니요 / 해당 없음",
+    "text": "글",
+    "number": "숫자(단위 포함)",
+    "km": "Km(측점)",
+    "date": "날짜",
+    "choice": "하나 선택",
+    "multi_choice": "여러 개 선택",
+    "signature": "서명",
+    "photo": "사진",
+    "location": "위치",
+    "file": "파일 참조",
+    "table": "표(반복 행)",
+    "score": "점수(자동 계산)"
+  },
+  "formStatus": {
+    "draft": "초안",
+    "submitted": "제출됨",
+    "in_review": "검토 중",
+    "closed": "종료"
+  },
+  "formTemplateOrigin": {
+    "pdf": "PDF 양식",
+    "library": "라이브러리 템플릿",
+    "manual": "직접 작성"
+  },
+  "ifcClass": {
+    "IfcWall": "벽",
+    "IfcWallStandardCase": "벽",
+    "IfcWallElementedCase": "벽",
+    "IfcCurtainWall": "커튼월",
+    "IfcDoor": "문",
+    "IfcDoorStandardCase": "문",
+    "IfcWindow": "창",
+    "IfcWindowStandardCase": "창",
+    "IfcSlab": "슬래브",
+    "IfcSlabStandardCase": "슬래브",
+    "IfcRoof": "지붕",
+    "IfcColumn": "기둥",
+    "IfcColumnStandardCase": "기둥",
+    "IfcBeam": "보",
+    "IfcBeamStandardCase": "보",
+    "IfcMember": "부재",
+    "IfcPlate": "판재",
+    "IfcStair": "계단",
+    "IfcStairFlight": "계단 단",
+    "IfcRamp": "경사로",
+    "IfcRampFlight": "경사로 구간",
+    "IfcRailing": "난간",
+    "IfcCovering": "마감재",
+    "IfcFooting": "기초",
+    "IfcPile": "말뚝",
+    "IfcFurnishingElement": "가구",
+    "IfcFurniture": "가구",
+    "IfcBuildingElementProxy": "일반 객체",
+    "IfcPipeSegment": "배관",
+    "IfcPipeFitting": "배관 부속",
+    "IfcDuctSegment": "덕트",
+    "IfcDuctFitting": "덕트 부속",
+    "IfcFlowSegment": "배관 / 덕트",
+    "IfcFlowFitting": "부속",
+    "IfcFlowTerminal": "말단 장치",
+    "IfcAirTerminal": "공기 토출구",
+    "IfcSanitaryTerminal": "위생기구",
+    "IfcLightFixture": "조명기구",
+    "IfcCableCarrierSegment": "케이블 트레이",
+    "IfcValve": "밸브",
+    "IfcPump": "펌프",
+    "IfcSpace": "공간",
+    "IfcOpeningElement": "개구부"
+  },
+  "issuePriority": {
+    "low": "낮음",
+    "normal": "보통",
+    "high": "높음",
+    "critical": "긴급"
+  },
+  "issueStatus": {
+    "open": "열림",
+    "in_progress": "진행 중",
+    "in_review": "검토 중",
+    "closed": "종료"
+  },
+  "letterLayout": {
+    "columns": "나란히(2단)",
+    "stacked": "위아래로"
+  },
+  "level": {
+    "none": "접근 불가",
+    "view": "보기",
+    "view_download": "보기 + 내려받기",
+    "view_download_markup": "보기 + 내려받기 + 표시",
+    "upload_only": "올리기만",
+    "edit": "편집",
+    "manage": "관리"
+  },
+  "locationLinkKind": {
+    "issue": "이슈",
+    "form": "양식",
+    "file": "파일"
+  },
+  "modelAgg": {
+    "count": "개수",
+    "sum": "합계",
+    "avg": "평균",
+    "min": "최소",
+    "max": "최대"
+  },
+  "modelChange": {
+    "added": "추가",
+    "changed": "변경",
+    "removed": "삭제"
+  },
+  "modelOp": {
+    "=": "=",
+    "!=": "≠",
+    "contains": "포함",
+    ">": ">",
+    "<": "<",
+    ">=": "≥",
+    "<=": "≤",
+    "exists": "있음",
+    "missing": "없음"
+  },
+  "newRecordKind": {
+    "gelen-yazi": "받은 공문",
+    "giden-yazi": "보낸 공문",
+    "rfi": "질의(RFI)",
+    "submittal": "제출",
+    "meeting": "회의",
+    "action": "조치",
+    "transmittal": "송부",
+    "issue": "이슈",
+    "form": "양식",
+    "review": "검토 시작",
+    "param-change": "파라미터 변경",
+    "upload": "문서 올리기"
+  },
+  "oauthClientType": {
+    "public": "공개 클라이언트",
+    "confidential": "비공개 클라이언트"
+  },
+  "oauthScope": {
+    "bcf": "BCF 이슈",
+    "documents": "OpenCDE 문서",
+    "documents:read": "OpenCDE 문서(읽기)",
+    "read": "읽기",
+    "write": "쓰기"
+  },
+  "outcomeKind": {
+    "approved": "승인",
+    "approved_with_comments": "조건부 / 의견부 승인",
+    "info": "참고(검토됨)",
+    "revise": "수정(반송)",
+    "rejected": "반려"
+  },
+  "outcome": {
+    "approved": "승인",
+    "approved_with_comments": "의견부 승인",
+    "reviewed": "검토됨",
+    "revise_resubmit": "수정 후 재제출",
+    "rejected": "반려"
+  },
+  "paramChangeOwnership": {
+    "revit": "Revit에도 적용",
+    "cde_only": "CDE에만"
+  },
+  "paramChangeSource": {
+    "selection": "선택에서",
+    "query": "조건에서",
+    "ai": "문장에서"
+  },
+  "paramChangeStatus": {
+    "draft": "초안",
+    "pending": "승인 대기",
+    "approved": "승인",
+    "applying": "적용 중",
+    "applied": "적용됨",
+    "rejected": "반려",
+    "cancelled": "취소됨",
+    "authoring": "Revit에서 적용 예정",
+    "values_lost": "값 유실"
+  },
+  "paramItemResult": {
+    "pending": "대기",
+    "ok": "정상",
+    "failed": "실패",
+    "lost": "유실",
+    "skipped": "건너뜀"
+  },
+  "paramItemSource": {
+    "instance": "인스턴스",
+    "type": "유형",
+    "missing": "추가 예정"
+  },
+  "paramTypeMode": {
+    "instance": "인스턴스에 쓰기",
+    "type": "유형에서 변경"
+  },
+  "paramValueType": {
+    "text": "글",
+    "number": "숫자",
+    "boolean": "예 / 아니요",
+    "enum": "선택지"
+  },
+  "party": {
+    "client": "발주처",
+    "consultant": "컨설턴트",
+    "contractor": "시공사",
+    "designer": "설계자",
+    "subcontractor": "하도급사 / 공급업체",
+    "other": "기타"
+  },
+  "pdfDetection": {
+    "acroform": "입력 가능한 PDF(AcroForm)",
+    "text": "텍스트 층이 있는 PDF",
+    "scanned": "스캔한 PDF"
+  },
+  "projectModule": {
+    "correspondence": "공문",
+    "rfi": "질의(RFI)",
+    "submittals": "제출",
+    "meetings": "회의와 조치",
+    "transmittals": "송부",
+    "issues": "이슈",
+    "reviews": "검토",
+    "forms": "양식",
+    "coordination": "협업 조정",
+    "schedule": "공정",
+    "spec": "시방서 분석",
+    "reports": "보고서"
+  },
+  "reportModule": {
+    "documents": "문서",
+    "issues": "이슈",
+    "works": "모든 업무",
+    "correspondence": "공문",
+    "rfi": "질의(RFI)",
+    "submittals": "제출",
+    "meetings": "회의와 조치",
+    "transmittals": "송부",
+    "reviews": "검토",
+    "forms": "양식",
+    "locations": "위치",
+    "schedule": "공정",
+    "coordination": "간섭",
+    "doccompare": "문서 비교",
+    "spec": "시방서 분석",
+    "models": "모델",
+    "project": "프로젝트와 활동"
+  },
+  "reportSharing": {
+    "private": "나만",
+    "project": "프로젝트 구성원 전체",
+    "company": "우리 회사",
+    "admins": "프로젝트 관리자"
+  },
+  "reportValue": {
+    "status": {
+      "open": "열림",
+      "in_progress": "진행 중",
+      "in_review": "검토 중",
+      "closed": "종료"
+    },
+    "priority": {
+      "low": "낮음",
+      "normal": "보통",
+      "high": "높음",
+      "critical": "긴급"
+    },
+    "derivativeStatus": {
+      "none": "없음",
+      "pending": "대기",
+      "processing": "처리 중",
+      "ready": "준비됨",
+      "failed": "실패"
+    },
+    "folderState": {
+      "wip": "작업 중",
+      "shared": "공유",
+      "published": "발행",
+      "archived": "보관"
+    }
+  },
+  "reviewParty": {
+    "designer": "설계자",
+    "contractor": "시공사",
+    "consultant": "컨설턴트",
+    "client": "발주처",
+    "other": "기타"
+  },
+  "rolePackageAction": {
+    "create": "새 권한을 기록합니다",
+    "upgrade": "현재 권한을 높입니다",
+    "unchanged": "같은 권한이 이미 있습니다",
+    "kept_higher": "더 높은 권한을 유지합니다",
+    "covered_by_inherited": "상위 폴더에서 이미 물려받았습니다",
+    "rejected_lower_than_inherited": "상위 폴더의 권한보다 낮게 할 수 없습니다",
+    "no_grant": "접근 권한을 주지 않습니다"
+  },
+  "ruleTarget": {
+    "code": "액티비티 코드",
+    "wbs": "작업 분류(WBS)"
+  },
+  "scheduleSource": {
+    "mspdi": "MS Project XML",
+    "xer": "Primavera P6 XER",
+    "csv": "CSV",
+    "xlsx": "Excel"
+  },
+  "simMode": {
+    "planned": "계획",
+    "actual": "실적"
+  },
+  "stageRevise": {
+    "stop": "수정/반려로 표시된 파일은 흐름을 멈추고 시작한 사람에게 돌아갑니다",
+    "continue": "수정/반려로 표시되어도 다음 단계로 넘어갑니다"
+  },
+  "stepRule": {
+    "any": "한 명이면 충분",
+    "all": "모두 응답해야 함"
+  },
+  "todayMineGroup": {
+    "tasks": "내 승인 대기",
+    "works": "내게 지정된 업무",
+    "actions": "내 조치",
+    "replies": "회신 대기 공문",
+    "receipts": "수신 확인 대기",
+    "forms": "작성할 양식",
+    "issues": "내게 지정된 이슈"
+  },
+  "transmittalPurpose": {
+    "bilgi": "참고용",
+    "onay": "승인용",
+    "uygulama": "시공용"
+  },
+  "workflowKind": {
+    "review": "문서 검토",
+    "rfi": "질의(RFI)",
+    "submittal": "제출",
+    "transmittal": "송부",
+    "form": "양식 승인",
+    "progress_payment": "기성 승인"
+  },
+  "workflowRole": {
+    "project_admin": "프로젝트 관리자",
+    "starter": "흐름 시작자"
+  },
+  "workflowStatus": {
+    "running": "진행 중",
+    "completed": "완료",
+    "cancelled": "취소됨"
+  },
+  "workCategory": {
+    "correspondence": "공문",
+    "transmittal": "송부",
+    "generic": "일반 업무",
+    "rfi": "질의(RFI)",
+    "submittal": "제출 항목",
+    "submittal_package": "제출 묶음",
+    "meeting": "회의",
+    "action": "조치"
+  },
+  "workFieldType": {
+    "text": "글",
+    "textarea": "긴 글",
+    "date": "날짜",
+    "number": "숫자",
+    "list": "목록",
+    "boolean": "예 / 아니요"
+  },
+  "workLinkRole": {
+    "ilgi": "참조",
+    "ek": "첨부",
+    "kaynak": "출처",
+    "kapak": "표지"
+  },
+  "yesNo": {
+    "yes": "예",
+    "no": "아니요",
+    "na": "해당 없음"
+  },
+  "workTypeText": {
+    "gelen-yazi": {
+      "name": "받은 공문",
+      "fields": {
+        "sayi": "발신처 문서 번호",
+        "tarih": "공문 날짜",
+        "konu": "제목",
+        "ozet": "요약 / 메모",
+        "proje_kodu": "프로젝트 코드",
+        "seri": "공문 계열",
+        "departman": "부서",
+        "sube": "지점"
+      },
+      "help": {
+        "sayi": "공문에 적힌 번호(예: E-12345678-000-1234)",
+        "proje_kodu": "발주처의 프로젝트 코드, 예: P.87.1019",
+        "seri": "예: L25"
+      },
+      "statuses": {
+        "taslak": "초안",
+        "gonderildi": "발송됨",
+        "alindi": "수신됨",
+        "cevaplandi": "회신됨",
+        "kapandi": "종료",
+        "arsivlendi": "보관됨",
+        "iptal": "취소됨"
+      }
+    },
+    "giden-yazi": {
+      "name": "보낸 공문",
+      "fields": {
+        "belge_no": "문서 번호",
+        "tarih": "공문 날짜",
+        "konu": "제목",
+        "ozet": "요약 / 메모",
+        "proje_kodu": "프로젝트 코드",
+        "seri": "공문 계열",
+        "departman": "부서",
+        "sube": "지점"
+      },
+      "help": {
+        "belge_no": "공문의 문서 번호이며, 공식 공문 PDF에 문서 번호로 인쇄됩니다",
+        "proje_kodu": "발주처의 프로젝트 코드, 예: P.87.1019",
+        "seri": "예: L25"
+      },
+      "statuses": {
+        "taslak": "초안",
+        "gonderildi": "발송됨",
+        "alindi": "수신됨",
+        "cevaplandi": "회신됨",
+        "kapandi": "종료",
+        "arsivlendi": "보관됨",
+        "iptal": "취소됨"
+      }
+    },
+    "transmittal": {
+      "name": "송부",
+      "fields": {
+        "amac": "목적",
+        "not": "메모"
+      },
+      "help": {},
+      "statuses": {
+        "taslak": "초안",
+        "gonderildi": "발송됨",
+        "alindi": "수신됨",
+        "kapandi": "종료"
+      }
+    },
+    "rfi": {
+      "name": "질의(RFI)",
+      "fields": {
+        "soru": "질문",
+        "kategori": "분류",
+        "disiplin": "공종",
+        "oncelik": "우선순위",
+        "maliyet_etkisi": "비용 영향",
+        "takvim_etkisi": "공정 영향",
+        "onerilen_cozum": "제안 해결안",
+        "model_elemanlari": "관련 모델 객체",
+        "resmi_cevap": "공식 회신"
+      },
+      "help": {
+        "model_elemanlari": "객체 ID / GUID. 도면은 참조로 연결하세요",
+        "resmi_cevap": "회신되면 업무 흐름에서 채워집니다"
+      },
+      "statuses": {
+        "taslak": "초안",
+        "acik": "열림",
+        "cevaplandi": "회신됨",
+        "kapandi": "종료",
+        "iptal": "취소됨"
+      }
+    },
+    "submittal-kalemi": {
+      "name": "제출 항목",
+      "fields": {
+        "bolum_kodu": "시방 절 코드",
+        "bolum_adi": "시방 절 제목",
+        "tur": "유형",
+        "disiplin": "공종",
+        "aciklama": "설명",
+        "sayfa": "시방서 쪽",
+        "alinti": "시방서 발췌",
+        "sahada_gerekli": "현장 필요일",
+        "temin_suresi": "조달 기간(일)",
+        "faaliyet": "공정 액티비티"
+      },
+      "help": {
+        "bolum_kodu": "시방서 절, 예: 05 12 00",
+        "sahada_gerekli": "자재가 현장에 있어야 하는 날. 비어 있으면 연결된 액티비티의 시작일",
+        "temin_suresi": "승인 뒤 제작과 납품에 필요한 일수",
+        "faaliyet": "공정의 액티비티 코드(계획 모듈)"
+      },
+      "statuses": {
+        "taslak": "초안",
+        "incelemede": "검토 중",
+        "onaylandi": "승인",
+        "notlu_onay": "의견부 승인",
+        "goruldu": "검토됨",
+        "revize": "수정 후 재제출",
+        "reddedildi": "반려",
+        "kapandi": "종료",
+        "iptal": "취소됨"
+      }
+    },
+    "submittal-paketi": {
+      "name": "제출 묶음",
+      "fields": {
+        "bolum": "절",
+        "disiplin": "공종",
+        "aciklama": "설명"
+      },
+      "help": {
+        "bolum": "유형 코드(MOS, UCZ…) 또는 시방 절 코드"
+      },
+      "statuses": {
+        "taslak": "초안",
+        "incelemede": "검토 중",
+        "revize": "수정 대기",
+        "kismen": "일부 승인",
+        "onaylandi": "승인",
+        "reddedildi": "반려",
+        "kapandi": "종료"
+      }
+    },
+    "toplanti": {
+      "name": "회의",
+      "fields": {
+        "tur": "회의 유형",
+        "tarih": "날짜",
+        "saat": "시간",
+        "yer": "장소",
+        "cevrimici": "온라인 링크"
+      },
+      "help": {
+        "saat": "예: 10:00"
+      },
+      "statuses": {
+        "planlandi": "예정",
+        "yapildi": "회의록 작성 중",
+        "kapandi": "회의록 발행",
+        "iptal": "취소됨"
+      }
+    },
+    "aksiyon": {
+      "name": "조치",
+      "fields": {
+        "aciklama": "설명",
+        "karar": "결정"
+      },
+      "help": {},
+      "statuses": {
+        "acik": "열림",
+        "kapandi": "종료",
+        "iptal": "취소됨"
+      }
+    }
+  },
+  "workStatus": {
+    "taslak": "초안",
+    "gonderildi": "발송됨",
+    "alindi": "수신됨",
+    "cevaplandi": "회신됨",
+    "kapandi": "종료",
+    "arsivlendi": "보관됨",
+    "iptal": "취소됨",
+    "acik": "열림",
+    "incelemede": "검토 중",
+    "onaylandi": "승인",
+    "notlu_onay": "의견부 승인",
+    "goruldu": "검토됨",
+    "revize": "수정 후 재제출",
+    "reddedildi": "반려",
+    "kismen": "일부 승인",
+    "planlandi": "예정",
+    "yapildi": "회의록 작성 중"
+  },
+  "seededText": {
+    "Proje Dosyaları": "프로젝트 파일",
+    "Gönderim formları": "송부 표지",
+    "Yazılar": "공문",
+    "Gelen belgeler": "받은 문서",
+    "Transmittaller": "송부",
+    "01-WIP (Çalışmada)": "01-WIP",
+    "02-SHARED (Paylaşılan)": "02-SHARED",
+    "03-PUBLISHED (Yayınlanan)": "03-PUBLISHED",
+    "04-ARCHIVED (Arşiv)": "04-ARCHIVED",
+    "Görüntüleyici": "보기 권한자",
+    "Dosyaları görüntüler ve indirir; yükleme yok.": "파일을 보고 내려받을 수 있으며 올릴 수는 없습니다.",
+    "Düzenleyici": "편집 권한자",
+    "Dosya yükler ve düzenler.": "파일을 올리고 편집합니다.",
+    "Yönetici": "관리자",
+    "Klasör yetkilerini yönetir ve proje ayarlarına girer.": "폴더 권한을 관리하고 프로젝트 설정에 들어갑니다.",
+    "G - Genel": "G - 일반",
+    "A - Mimari": "A - 건축",
+    "S - Statik": "S - 구조",
+    "M - Mekanik": "M - 기계",
+    "E - Elektrik": "E - 전기",
+    "I - Altyapı": "I - 기반 시설",
+    "H - Harita": "H - 측량",
+    "Z - Zemin": "Z - 지반",
+    "P - Peyzaj": "P - 조경",
+    "Tasarım Koordinasyonu": "설계 협업 조정",
+    "Saha Uygulaması": "현장 시공",
+    "Malzeme": "자재",
+    "Diğer": "기타",
+    "Düşük": "낮음",
+    "Normal": "보통",
+    "Yüksek": "높음",
+    "Acil": "긴급",
+    "Yok": "없음",
+    "Var": "있음",
+    "Belirsiz": "불명확",
+    "MOS - Malzeme Onay": "MOS - 자재 승인",
+    "NUM - Numune": "NUM - 견본",
+    "UCZ - Uygulama / Atölye Çizimi": "UCZ - 시공 상세도",
+    "YB - Yöntem Beyanı": "YB - 공법 설명서",
+    "IP - İş Programı": "IP - 공정표",
+    "ISG - İSG": "ISG - 안전보건",
+    "TR - Teknik Rapor": "TR - 기술 보고서",
+    "PMR - Periyodik Muayene": "PMR - 정기 점검",
+    "KS - Kalite": "KS - 품질",
+    "IKOF - İmalat Kontrol Onay Formu": "IKOF - 시공 점검 승인 양식",
+    "BAS - Bilgi Amaçlı": "BAS - 참고용",
+    "MKF - Saha Malzeme Kabul": "MKF - 현장 자재 인수",
+    "Malzeme Onay": "자재 승인",
+    "Numune": "견본",
+    "Uygulama / Atölye Çizimi": "시공 상세도",
+    "Yöntem Beyanı": "공법 설명서",
+    "İş Programı": "공정표",
+    "İSG": "안전보건",
+    "Teknik Rapor": "기술 보고서",
+    "Periyodik Muayene": "정기 점검",
+    "Kalite": "품질",
+    "İmalat Kontrol Onay Formu": "시공 점검 승인 양식",
+    "Bilgi Amaçlı": "참고용",
+    "Saha Malzeme Kabul": "현장 자재 인수",
+    "Koordinasyon": "협업 조정",
+    "İlerleme": "진행",
+    "Tasarım": "설계",
+    "BIM": "BIM",
+    "bilgi": "참고용",
+    "onay": "승인용",
+    "uygulama": "시공용",
+    "Saha": "현장",
+    "Form": "양식"
+  }
+}

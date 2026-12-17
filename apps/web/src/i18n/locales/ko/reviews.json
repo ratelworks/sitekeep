@@ -1,0 +1,214 @@
+{
+  "chain": {
+    "due": "기한 {{date}}"
+  },
+  "list": {
+    "options": {
+      "allStatuses": "모든 상태",
+      "allTemplates": "모든 템플릿",
+      "allSteps": "모든 단계",
+      "allInitiators": "누구나",
+      "allFolders": "모든 폴더",
+      "allDueDates": "모든 기한"
+    },
+    "actions": {
+      "newFromDocuments": "문서에서 새 검토",
+      "report": "보고서"
+    },
+    "empty": "아직 검토가 없습니다. 문서 화면에서 파일을 선택하고 \"검토 시작\"을 눌러 시작하세요.",
+    "badges": {
+      "myTurn": "내 차례",
+      "overdue": "기한 초과"
+    },
+    "columns": {
+      "number": "번호",
+      "step": "단계",
+      "startedBy": "시작한 사람"
+    },
+    "placeholder": "번호, 이름, 템플릿, 단계 검색…",
+    "emptyFiltered": "조건에 맞는 검토가 없습니다.",
+    "emptyMine": "회원님이나 회원님 회사를 기다리는 검토가 없습니다.",
+    "views": {
+      "label": "보기",
+      "all": "전체",
+      "mine": "내게 배정됨"
+    },
+    "fields": {
+      "template": "템플릿",
+      "step": "현재 단계",
+      "initiator": "시작한 사람",
+      "folder": "폴더",
+      "due": "기한"
+    },
+    "due": {
+      "overdue": "기한 초과",
+      "week": "7일 이내 기한",
+      "none": "기한 없음"
+    },
+    "chips": {
+      "search": "검색: \"{{query}}\"",
+      "field": "{{field}}: {{value}}"
+    },
+    "emptyActions": {
+      "files": "문서로 이동"
+    }
+  },
+  "detail": {
+    "cancel": {
+      "title": "검토 취소",
+      "message": "사유를 적을 수 있습니다."
+    },
+    "actions": {
+      "cancel": "검토 취소",
+      "reassign": "담당자 변경",
+      "returnStep": "이전 단계로",
+      "addFiles": "파일 추가"
+    },
+    "approvedTo": "승인 →",
+    "marks": {
+      "title": "검토자 의견",
+      "empty": "아직 의견이 없습니다."
+    },
+    "timeline": {
+      "title": "진행 내역",
+      "system": "시스템"
+    },
+    "returnStep": {
+      "title": "이전 단계로",
+      "message": "검토가 \"{{step}}\" 단계로 돌아갑니다. 그 단계와 현재 단계의 응답은 철회되고(내역에는 남음) 담당자에게 다시 요청합니다. 사유:"
+    }
+  },
+  "behalf": {
+    "company": "{{name}} 회사",
+    "projectAdmins": "프로젝트 관리자",
+    "team": "{{name}} 팀",
+    "deletedRole": "(삭제된 역할)",
+    "onBehalfOf": "{{names}} 대신",
+    "delegated": "{{name}} 대신(대리인으로서)"
+  },
+  "actions": {
+    "stepN": "{{n}}단계",
+    "start": "검토 시작",
+    "submit": "\"{{step}}\" 응답",
+    "submitWithOutcome": "\"{{step}}\" 응답 — 가장 나쁜 결과: {{outcome}}",
+    "stepCompleted": "\"{{step}}\" 단계 완료",
+    "stepCompletedReturned_one": "\"{{step}}\" 단계 완료 — 파일 {{count}}개를 시작한 사람에게 반송",
+    "stepCompletedReturned_other": "\"{{step}}\" 단계 완료 — 파일 {{count}}개를 시작한 사람에게 반송",
+    "completed": "검토 완료",
+    "cancel": "검토 취소됨",
+    "reassign": "\"{{step}}\" 담당자 변경",
+    "note": "메모 추가",
+    "returnStep": "\"{{from}}\"에서 \"{{step}}\"(으)로 되돌림",
+    "filesAdded_one": "파일 {{count}}개 추가",
+    "filesAdded_other": "파일 {{count}}개 추가",
+    "filesRemoved": "파일 제외: {{name}}"
+  },
+  "steps": {
+    "badges": {
+      "done": "완료",
+      "current": "현재"
+    },
+    "stageDays_one": "구간 {{count}}일",
+    "stageDays_other": "구간 {{count}}일",
+    "required": "필수: {{attributes}}",
+    "days_one": "{{count}}일",
+    "days_other": "{{count}}일",
+    "submittedBy": "응답한 사람: {{names}}"
+  },
+  "files": {
+    "columns": {
+      "version": "판",
+      "chain": "연결",
+      "copy": "복사"
+    },
+    "compareHint": "이전 개정과 비교",
+    "badges": {
+      "returned": "시작한 사람에게 반송",
+      "copied": "복사됨"
+    },
+    "errors": {
+      "unresolved": "정할 수 없는 항목: {{fields}}"
+    }
+  },
+  "act": {
+    "title": "내 차례: {{n}}. {{step}}",
+    "instructions": "파일마다 결과를 선택한 뒤 단계를 제출하세요.",
+    "instructionsWithAttributes": "파일마다 결과를 선택하고 필수 속성({{attributes}})을 입력한 뒤 단계를 제출하세요.",
+    "behalfHint": "응답은 회원님 이름으로 기록되며, 이 팀/회사를 대신한 것으로도 기록됩니다.",
+    "answeringFor": "{{who}} 대신 응답하는 중입니다",
+    "options": {
+      "applyToAll": "모두에 적용…",
+      "choose": "선택…"
+    },
+    "columns": {
+      "yourResult": "내 결과",
+      "note": "메모"
+    },
+    "returned": "반송됨: <badge></badge>",
+    "fileNotePlaceholder": "파일 메모",
+    "commentPlaceholder": "전체 의견(선택)",
+    "actions": {
+      "submit": "단계 제출"
+    }
+  },
+  "reassign": {
+    "title": "담당자 변경 — {{step}}",
+    "description": "이 검토의 현재 단계만 바뀌며 템플릿은 그대로입니다. 이미 한 응답은 유지됩니다."
+  },
+  "external": {
+    "number": "ACC 번호 {{number}}",
+    "readOnly": "Autodesk ACC({{status}})에서 가져왔으며 여기서는 읽기 전용입니다. 단계는 ACC에서 진행합니다. CASK에서는 아무에게도 알림이나 독촉이 가지 않습니다.",
+    "workflow": "워크플로 {{name}}",
+    "createdBy": "시작한 사람",
+    "approvedBy": "승인한 사람",
+    "finishedAt": "종료 시각",
+    "next": "ACC 다음 단계",
+    "steps": "ACC 단계",
+    "by": "담당",
+    "files": "ACC 파일({{count}})",
+    "waiting": "아직 CASK에 없는 파일: {{count}}개. 파일이 들어오면 각각 연결됩니다(Autodesk에서 가져오기 또는 폴더 매핑).",
+    "linked": "CASK에 있음",
+    "linkedOther": "CASK에 v{{version}}으로 있음(이 판은 CASK에 없음)",
+    "linkedCopy": "CASK에 있음(승인된 복사본)",
+    "fileWaiting": "파일 대기 중"
+  },
+  "workspace": {
+    "title": "검토 화면",
+    "hint": "이 검토의 파일을 나란히 봅니다. 여기서 한 표시와 스탬프는 검토 안에만 남고, 반영할 때만 파일에 들어갑니다.",
+    "open": "나란히 보기",
+    "close": "숨기기",
+    "left": "왼쪽",
+    "right": "오른쪽",
+    "none": "—",
+    "syncScroll": "함께 스크롤",
+    "noPreview": "이 파일 형식은 미리보기가 없습니다.",
+    "openViewer": "뷰어에서 열기",
+    "cadUnavailable": "이 창에서 도면을 표시할 수 없습니다(미리보기가 준비되지 않았거나 파일을 볼 권한이 없습니다).",
+    "cadOnePane": "도면은 검토 화면에서 한 칸에만 열립니다. 이 도면은 새 창에서 열어 나란히 보세요.",
+    "download": "내려받기",
+    "tools": {
+      "none": "선택",
+      "stamp": "스탬프",
+      "cloud": "구름표",
+      "text": "메모"
+    },
+    "stampKind": "스탬프 종류",
+    "notePrompt": "메모 내용",
+    "markups": {
+      "title": "검토 표시",
+      "empty": "이 파일에는 아직 표시가 없습니다.",
+      "release": "파일에 반영",
+      "released": "반영됨",
+      "delete": "삭제",
+      "page": "{{page}}쪽",
+      "releaseTitle": "표시 반영",
+      "releaseMessage": "이 표시는 파일 자체의 표시가 되어 검토 밖에서도 보입니다. 감사 기록에 남습니다."
+    },
+    "files": {
+      "remove": "제외",
+      "removeTitle": "검토에서 파일 제외",
+      "removeMessage": "\"{{name}}\"이(가) 검토에서 빠지며, 응답은 내역에 남습니다. 사유:",
+      "added": "파일을 검토에 추가했습니다."
+    }
+  }
+}

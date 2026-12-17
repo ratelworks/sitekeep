@@ -3,7 +3,7 @@ import { projectAvatar } from "../../../shared/lib/project-avatar";
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { foldTr, type ProjectDto } from "@sitekeep/shared";
-import { api, formatDateOnly } from "../../../shared/api/api";
+import { api } from "../../../shared/api/api";
 import { useAuth } from "../../../app/context/auth";
 import { useLoad } from "../../../app/context/project";
 import { Dialog } from "../../../shared/ui/Dialog";
@@ -24,7 +24,6 @@ export function ProjectsPage() {
   const [deleting, setDeleting] = useState<ProjectDto | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  const [copiedProjectId, setCopiedProjectId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
   const visible = useMemo(() => {
@@ -48,22 +47,6 @@ export function ProjectsPage() {
     }
   }
 
-  async function copyProjectName(project: ProjectDto) {
-    try {
-      await navigator.clipboard.writeText(project.name);
-    } catch {
-      const input = document.createElement("textarea");
-      input.value = project.name;
-      input.style.position = "fixed";
-      input.style.opacity = "0";
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand("copy");
-      input.remove();
-    }
-    setCopiedProjectId(project.id);
-    window.setTimeout(() => setCopiedProjectId((current) => (current === project.id ? null : current)), 1600);
-  }
 
   return (
     <div className="page">
@@ -109,9 +92,6 @@ export function ProjectsPage() {
           <thead>
             <tr>
               <th>{t("list.columns.project")}</th>
-              <th>{t("list.columns.description")}</th>
-              <th style={{ width: 170 }}>{t("list.columns.myRole")}</th>
-              <th style={{ width: 130 }}>{t("list.columns.created")}</th>
               {user?.isAdmin && <th style={{ width: 56 }} aria-label={t("list.columns.actions")} />}
             </tr>
           </thead>
@@ -121,7 +101,7 @@ export function ProjectsPage() {
                 key={p.id}
                 className="clickable"
                 onClick={() => {
-                  if (!window.getSelection()?.toString()) navigate(`/projects/${p.id}/files`);
+                  if (!window.getSelection()?.toString()) navigate(`/projects/${p.id}/sheets`);
                 }}
               >
                 <td className="pc-title">
@@ -132,37 +112,21 @@ export function ProjectsPage() {
                     <div className="project-cell-text">
                       <div className="project-name-line">
                         <a
-                          href={`/projects/${p.id}/files`}
+                          href={`/projects/${p.id}/sheets`}
                           className="strong-link"
                           onClick={(e) => {
                             e.preventDefault();
                             if (window.getSelection()?.toString()) return;
-                            navigate(`/projects/${p.id}/files`);
+                            navigate(`/projects/${p.id}/sheets`);
                           }}
                         >
                           {p.name}
                         </a>
-                        <button
-                          className={`ghost icon-button project-copy${copiedProjectId === p.id ? " copied" : ""}`}
-                          title={copiedProjectId === p.id ? t("common:status.copied") : t("list.actions.copyName")}
-                          aria-label={t("list.copyNameLabel", { name: p.name })}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            void copyProjectName(p);
-                          }}
-                        >
-                          <Icon name={copiedProjectId === p.id ? "tick" : "copy"} size={14} />
-                        </button>
                       </div>
                       <span className="project-code">{p.code}</span>
                     </div>
                   </div>
                 </td>
-                <td className="muted truncate" data-label={t("list.columns.description")}>{p.description || "—"}</td>
-                <td data-label={t("list.columns.myRole")}>
-                  {p.isProjectAdmin ? <span className="status ok">{t("list.status.projectAdmin")}</span> : <span className="status">{t("list.status.member")}</span>}
-                </td>
-                <td className="muted" data-label={t("list.columns.created")}>{formatDateOnly(p.createdAt)}</td>
                 {user?.isAdmin && (
                   <td className="pc-actions" onClick={(e) => e.stopPropagation()}>
                     <button

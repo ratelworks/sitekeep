@@ -32,7 +32,7 @@
     "defaultClient": "Yapay zekâ istemcisi",
     "messages": {
       "working": "{{client}} üzerinde çalışıyor…",
-      "waiting": "Yapay zekâ istemcisinde bekliyor — bağlı istemcinize (Claude, ChatGPT…) “bekleyen SiteKeep görevlerini yap” deyin."
+      "waiting": "Yapay zekâ istemcisinde bekliyor — bağlı istemcinize (Claude, ChatGPT…) “bekleyen CASK görevlerini yap” deyin."
     }
   },
   "provider": {

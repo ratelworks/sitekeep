@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -114,7 +115,7 @@ export function MoreMenu<K extends string>({
                 }}
               >
                 <span className="more-menu-check" aria-hidden="true">
-                  {it.checked ? "✓" : ""}
+                  {it.checked ? <Icon name="tick" /> : ""}
                 </span>
                 <span className="more-menu-label">{it.label}</span>
                 {it.note && <span className="more-menu-note">{it.note}</span>}

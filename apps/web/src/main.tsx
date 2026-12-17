@@ -9,9 +9,11 @@ import { Toaster } from "./shared/ui/Toast";
 import { initI18n, preloadRememberedLanguage } from "./i18n";
 import { loadEnabledModules } from "./app/modules";
 import "@fontsource-variable/inter";
+import "material-symbols/outlined.css";
 import "./styles.css";
 import "./theme.css";
 import "./theme-dark.css";
+import "./theme-cask.css";
 import "./touch.css";
 import { startTheme } from "./shared/lib/theme";
 // 4D / 5D panels (Planning, Cost modules) style with these classes.

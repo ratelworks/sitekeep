@@ -1,3 +1,4 @@
+import { Icon } from "../../../shared/ui/Icon";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -156,7 +157,7 @@ export function AntetPanel({
           {antet.revisionTable.length > 0 && (
             <div className="small">
               <button className="small ghost" onClick={() => setShowTable((x) => !x)}>
-                {showTable ? "▾" : "▸"} {t("antet.actions.revisionTable", { count: antet.revisionTable.length })}
+                <Icon name={showTable ? "chevronDown" : "chevronRight"} /> {t("antet.actions.revisionTable", { count: antet.revisionTable.length })}
               </button>
               {showTable && (
                 <table className="props-table">

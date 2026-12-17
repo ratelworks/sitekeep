@@ -74,7 +74,8 @@ import {
   type SheetJoined,
 } from "./service.js";
 import { sheetCheckMergeRoutes } from "./check-merge.js";
-import { SHEET_THUMBS_JOB, buildSheetThumbnails, queueSheetThumbnails, thumbnailOf } from "./thumbnails.js";
+import { requireClassAllows } from "../core/security/security-classes.js";
+import { SHEET_THUMBS_JOB, buildSheetThumbnails, queueSheetThumbnails, thumbnailOf, thumbnailable } from "./thumbnails.js";
 import { OCR_DPI, OCR_LANGUAGES, ocrDisabledByEnv, ocrEnabledForInstance, ocrInstanceSwitch, setOcrInstanceSwitch } from "./ocr.js";
 
 type SetRow = typeof sheetSets.$inferSelect;
@@ -151,7 +152,7 @@ export async function sheetRoutes(api: FastifyInstance, deps: ResolvedDeps) {
     // Thumbnails of the pages read, made in the bulk lane (a new reading may change the pages).
     if (count > 0) {
       const [f] = await db.select({ name: files.name }).from(fileVersions).innerJoin(files, eq(files.id, fileVersions.fileId)).where(eq(fileVersions.id, versionId));
-      if (f && /\.pdf$/i.test(f.name)) await queueSheetThumbnails(db, jobs, versionId, { force: true });
+      if (f && thumbnailable(f.name)) await queueSheetThumbnails(db, jobs, versionId, { force: true });
     }
   });
   jobs.register(SHEET_THUMBS_JOB, async (job) => {
@@ -261,6 +262,8 @@ export async function sheetRoutes(api: FastifyInstance, deps: ResolvedDeps) {
     const a = await projectAccess(db, req.params.pid, req.user!);
     const tree = await FolderTree.load(db, a.project.id);
     const row = await loadSheet(tree, a, req.params.sid);
+    // 썸네일은 도면 내용의 축소본 — 미리보기(previews/routes.ts)와 같이 내려받기 제한 등급이면 내주지 않는다
+    requireClassAllows(tree, a, row.f, "restrictDownload");
     const thumb = await thumbnailOf(db, row.v.id, row.s.page);
     if (!thumb) throw notFound(msg("sheets:entities.thumbnail"));
     // A version's content never changes; a new rendering gets a new storage key.

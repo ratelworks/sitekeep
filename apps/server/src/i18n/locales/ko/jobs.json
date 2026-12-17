@@ -1,0 +1,65 @@
+{
+  "queue": {
+    "indexNotCreated": "색인이 만들어지지 않았습니다.",
+    "indexFailed": "색인을 만들 수 없었습니다.",
+    "ifcTimeout": "IFC 변환 시간이 초과되었습니다.",
+    "ifcExit": "IFC 변환 처리가 코드 {{code}}(으)로 종료되었습니다.",
+    "noModelConverter": ".{{ext}} 파일을 IFC로 변환하는 켜진 모듈이 없습니다. 파일은 보관되지만 모델 보기는 없습니다.",
+    "ifcReaderError": "모델을 읽을 수 없습니다(IFC 읽기 오류). 작성 프로그램에서 IFC(IFC4 또는 IFC2x3)로 다시 내보내 올려 주세요.",
+    "unknownError": "알 수 없는 이유로 작업이 실패했습니다. 자세한 내용은 서버 기록에 있습니다."
+  },
+  "spatial": {
+    "versionNotFound": "IFC 판을 찾을 수 없습니다.",
+    "timeout": "IFC 위치 정보 읽기 시간이 초과되었습니다.",
+    "exit": "IFC 위치 처리가 코드 {{code}}(으)로 종료되었습니다."
+  },
+  "clash": {
+    "timeLimit": "간섭 검사가 제한 시간 {{minutes}}분을 넘었습니다. 선택 범위(파일, 클래스 또는 속성 조건)를 좁혀 주세요.",
+    "tooManyElements": "선택한 객체가 너무 많습니다({{count}}개, 한쪽 제한 {{limit}}개). 클래스나 파일 조건으로 좁혀 주세요.",
+    "tooManyElementsAB": "선택한 객체가 너무 많습니다(A: {{a}}개, B: {{b}}개, 한쪽 제한 {{limit}}개). 클래스나 파일 조건으로 좁혀 주세요.",
+    "geometryTooLarge": "선택한 객체의 형상이 너무 큽니다(삼각형 {{limit}}개 제한 초과). 선택 범위를 좁혀 주세요.",
+    "tooManyPairs": "1차 검사에서 후보 쌍이 너무 많습니다(>{{limit}}). 선택 범위를 좁히거나 허용 오차를 낮춰 주세요.",
+    "tooManyClashes": "간섭이 너무 많이 발견되었습니다(>{{limit}}). 선택 범위를 좁혀 주세요. 결과는 저장되지 않았습니다.",
+    "failed": "간섭 검사에 실패했습니다: {{reason}}"
+  },
+  "ids": {
+    "restriction": "제한 조건",
+    "empty": "비어 있음",
+    "entityExpected": "클래스 {{expected}}이(가) 필요한데 {{found}}입니다",
+    "predefinedTypeExpected": "미리 정의된 유형 {{expected}}이(가) 필요한데 {{found}}입니다",
+    "attributeProhibited": "속성 {{name}}은(는) 있으면 안 됩니다",
+    "attributeMissing": "속성 {{name}}이(가) 비어 있거나 없습니다",
+    "valueExpected": "{{name}} = \"{{value}}\"; {{expected}} 필요",
+    "propertyProhibited": "{{name}}은(는) 있으면 안 됩니다",
+    "propertyMissing": "속성 {{name}}이(가) 없거나 비어 있습니다",
+    "dataTypeExpected": "{{name}}의 데이터 유형이 {{type}}입니다. {{expected}} 필요",
+    "schemaSkipped": "모델 스키마는 {{schema}}이고, 이 명세는 {{versions}}용입니다.",
+    "applicabilityUnsupported": "적용 대상에 지원하지 않는 조건이 있습니다.",
+    "prohibited": "이 명세와 일치하는 객체가 있으면 안 됩니다",
+    "noApplicable": "적용 대상 객체가 없습니다. 이 명세는 하나 이상 있어야 합니다.",
+    "unsupportedFacets": "평가하지 못한 조건: {{facets}}",
+    "failed": "정보 요구사항 검사(IDS)에 실패했습니다: {{reason}}"
+  },
+  "paramChange": {
+    "notBoolean": "\"{{value}}\"은(는) 예/아니요 값이 아닙니다.",
+    "notNumberTyped": "\"{{value}}\"은(는) 숫자가 아닙니다. 이 속성은 숫자형({{type}})입니다.",
+    "notInteger": "\"{{value}}\"은(는) 정수({{type}})가 아닙니다.",
+    "notNumber": "\"{{value}}\"은(는) 숫자가 아닙니다.",
+    "kindNotEditable": "이 속성 종류({{kind}})는 바꿀 수 없습니다. 단일 값 속성과 목록 선택 속성만 바꿀 수 있습니다.",
+    "elementNotFound": "모델에서 객체를 찾을 수 없습니다.",
+    "duplicate": "같은 객체의 같은 속성이 요청에 두 번 들어 있습니다.",
+    "quantity": "수량(Qto)은 형상에서 계산되므로 바꿀 수 없습니다.",
+    "valueUpdated": "값을 바꿨습니다.",
+    "typeOverridden": "객체에서 유형 값을 덮어썼습니다.",
+    "typeOverriddenNewSet": "새 속성 집합으로 객체에서 유형 값을 덮어썼습니다.",
+    "typeChanged": "유형에서 바꿨습니다(객체 {{count}}개에 영향).",
+    "typePropertyAdded": "유형에 속성을 추가했습니다(객체 {{count}}개에 영향).",
+    "typeSetAdded": "유형에 속성 집합을 추가했습니다(객체 {{count}}개에 영향).",
+    "propertyAdded": "속성을 추가했습니다.",
+    "setAndPropertyAdded": "속성 집합과 속성을 추가했습니다.",
+    "sharedSetSplit": "{{note}} 공유 속성 집합을 이 객체용으로 분리했습니다.",
+    "typeConflict": "같은 유형의 객체에 서로 다른 값이 요청되어 유형에서는 바꿀 수 없습니다. 객체에 쓰기 옵션을 사용해 주세요.",
+    "notApplied": "적용할 수 없었습니다.",
+    "ifcOpenFailed": "IFC 파일을 열 수 없었습니다."
+  }
+}

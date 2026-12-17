@@ -212,209 +212,6 @@
       "fourD": "Takvim"
     }
   },
-  "cad": {
-    "messages": {
-      "loading": "Çizim yükleniyor…",
-      "missingGlyphs": "Bazı karakterler yazı tipinde yok; kutu olarak görünebilir."
-    },
-    "errors": {
-      "webgl": "WebGL başlatılamadı: {{message}}",
-      "openFailed": "Çizim açılamadı: {{message}}",
-      "sceneUnknown": "Sahne dosyası tanınmadı.",
-      "sceneFormat": "Sahne biçimi desteklenmiyor ({{version}}).",
-      "sceneDownload": "Sahne indirilemedi (HTTP {{status}})."
-    },
-    "phases": {
-      "font": "Yazı tipi",
-      "fetch": "İndiriliyor",
-      "parse": "Okunuyor",
-      "prepare": "Hazırlanıyor"
-    },
-    "progress": "{{phase}}…",
-    "progressPercent": "{{phase}} {{percent}}…",
-    "notices": {
-      "civil3dPartial": "Civil 3D nesneleri (hizalama, koridor, yüzey) gösterilemiyor; yalnız AutoCAD nesneleri görünüyor.",
-      "converterPartial_one": "Dönüştürücü bu çizimdeki bazı çizim nesnelerini okuyamadı ({{count}} hata); çizim eksik görünebilir.",
-      "converterPartial_other": "Dönüştürücü bu çizimdeki bazı çizim nesnelerini okuyamadı ({{count}} hata); çizim eksik görünebilir."
-    },
-    "toolbar": {
-      "fitHint": "Çizimin ana gövdesini göster",
-      "fitAllHint": "Uzaktaki nesneler dahil tüm çizim",
-      "snapHint": "Uç nokta, orta nokta, merkez ve çizgi üzerine yakala",
-      "backgroundHint": "Arka plan",
-      "space": "Görünüm",
-      "model": "Model",
-      "spaceHint": "Model alanı ya da bir pafta düzeni (antet, notlar ve tablolar; model, pafta pencerelerinden)",
-      "modelOnlyHint": "Kağıt alanı (layout) nesnelerini gizle",
-      "actions": {
-        "fitAll": "Tümünü Göster",
-        "snap": "Yakalama",
-        "lightBackground": "Açık Arka Plan",
-        "darkBackground": "Koyu Arka Plan",
-        "modelSpaceOnly": "Yalnız Model Alanı",
-        "layers": "Katmanlar ({{count}})",
-        "markups": "İşaretlemeler ({{count}})"
-      }
-    },
-    "layers": {
-      "placeholder": "Katman ara",
-      "actions": {
-        "allOn": "Tümünü Aç",
-        "allOff": "Tümünü Kapat",
-        "showFrozen": "Donmuş ve Kapalı Katmanları Göster ({{count}})"
-      },
-      "empty": "Katman yok.",
-      "noMatch": "Eşleşen katman yok.",
-      "frozenHint": "Çizimde dondurulmuş ya da kapatılmış katmanlar, AutoCAD'de olduğu gibi açılışta gizlenir.",
-      "state": {
-        "frozen": "Donmuş",
-        "off": "Kapalı",
-        "locked": "Kilitli"
-      }
-    },
-    "tools": {
-      "length": "Uzunluk",
-      "chain": "Zincir Uzunluk",
-      "area": "Alan",
-      "angle": "Açı",
-      "coord": "Koordinat",
-      "info": "Bilgi"
-    },
-    "hints": {
-      "lengthFirst": "Birinci noktaya tıklayın.",
-      "lengthSecond": "İkinci noktaya tıklayın.",
-      "chainStart": "Başlangıç noktasına tıklayın.",
-      "chainNext": "Sonraki noktaya tıklayın.",
-      "chainNextOrFinish": "Sonraki noktaya tıklayın; bitirmek için çift tıklayın ya da Enter.",
-      "areaCorners": "Alanın köşelerine sırayla tıklayın.",
-      "areaNextOrClose": "Sonraki köşeye tıklayın; kapatmak için çift tıklayın ya da Enter.",
-      "angleFirstArm": "Birinci kolun ucuna tıklayın.",
-      "angleVertex": "Köşeye tıklayın.",
-      "angleSecondArm": "İkinci kolun ucuna tıklayın.",
-      "coord": "Noktaya tıklayın.",
-      "info": "Bir çizgiye tıklayın: katmanı ve türü gösterilir."
-    },
-    "snapKinds": {
-      "end": "Uç Nokta",
-      "mid": "Orta Nokta",
-      "center": "Merkez",
-      "near": "Üzerinde"
-    },
-    "shapes": {
-      "line": "Çizgi",
-      "polyline": "Çoklu Çizgi",
-      "arc": "Yay",
-      "circle": "Daire",
-      "point": "Nokta"
-    },
-    "units": {
-      "unknown": "Belirsiz",
-      "unitShort": "birim",
-      "names": {
-        "unitless": "Birimsiz",
-        "inch": "İnç",
-        "foot": "Fit",
-        "mile": "Mil",
-        "millimetre": "Milimetre",
-        "centimetre": "Santimetre",
-        "metre": "Metre",
-        "kilometre": "Kilometre",
-        "microinch": "Mikroinç",
-        "mil": "Binde İnç",
-        "yard": "Yarda",
-        "angstrom": "Angstrom",
-        "nanometre": "Nanometre",
-        "micron": "Mikron",
-        "decimetre": "Desimetre",
-        "decametre": "Dekametre",
-        "hectometre": "Hektometre",
-        "gigametre": "Gigametre",
-        "astronomicalUnit": "Astronomik Birim",
-        "lightYear": "Işık Yılı",
-        "parsec": "Parsek",
-        "usSurveyFoot": "ABD Ölçme Fiti",
-        "usSurveyInch": "ABD Ölçme İnçi",
-        "usSurveyYard": "ABD Ölçme Yardası",
-        "usSurveyMile": "ABD Ölçme Mili"
-      }
-    },
-    "measure": {
-      "title": "Ölçümler",
-      "segments_one": "{{count}} Parça",
-      "segments_other": "{{count}} Parça",
-      "perimeter": "Çevre {{length}}",
-      "unitManual": "{{unit}} (elle seçildi)",
-      "unitAssumed": "{{unit}} (m varsayıldı)",
-      "clipboardHeading": "Ölçümler — {{file}} (Çizim Birimi: {{unitNote}}; gösterim: {{unit}})",
-      "unitSummary": "Çizim Birimi: {{unit}}",
-      "infoHit": "Katman: <b>{{layer}}</b> · Tür: {{shape}}",
-      "deleteLabel": "{{n}}. ölçümü sil",
-      "empty": "Henüz ölçüm yok.",
-      "fields": {
-        "drawingUnit": "Çizim Birimi",
-        "displayUnit": "Gösterim"
-      },
-      "options": {
-        "fromFile": "Dosyadan ({{unit}})"
-      },
-      "messages": {
-        "copied": "Panoya kopyalandı.",
-        "preparingSnap": "Yakalama hazırlanıyor…",
-        "noLineNearby": "Yakında çizgi bulunamadı."
-      },
-      "errors": {
-        "copyFailed": "Kopyalanamadı; tarayıcı izin vermedi."
-      },
-      "actions": {
-        "finish": "Bitir",
-        "undo": "Geri Al",
-        "copy": "Panoya Kopyala",
-        "clearAll": "Ölçümleri Temizle"
-      },
-      "takeoff": {
-        "add": "Metraja Ekle",
-        "addLabel": "{{n}}. ölçümü metraja ekle",
-        "saved": "Metrajda",
-        "open": "2B Metrajı Aç"
-      }
-    },
-    "gate": {
-      "phases": {
-        "parse": "Çizim okunuyor",
-        "build": "Sahne kuruluyor",
-        "compress": "Paketleniyor"
-      },
-      "civil3d": {
-        "title": "Civil 3D Çizimi",
-        "description": "Bu çizim Civil 3D nesneleri içeriyor (hizalama, koridor, yüzey). Açık kaynak dönüştürücü bu nesneleri okuyamaz. Civil 3D'de 'AutoCAD'e Aktar' (EXPORTTOAUTOCAD) ile kaydedip yeniden yükleyin; 3B model için IFC 4.3 olarak dışa aktarın."
-      },
-      "empty": {
-        "title": "Çizim Okunamadı",
-        "description": "Çizimde gösterilecek nesne bulunamadı. Dönüştürücü bu dosyayı okuyamamış olabilir. AutoCAD'de DXF ya da güncel DWG olarak kaydedip yeniden yükleyin."
-      },
-      "tooBig": "Bu çizim telefonda açılamayacak kadar büyük ({{size}} DXF). Hızlı görünüm (2B sahne) hazır olunca burada açılır; bilgisayardan açabilirsiniz.",
-      "preparingLarge": "Büyük çizim ({{size}} DXF): sunucu hızlı görünümü (2B sahne) bir kez hazırlıyor, hazır olunca burada açılır.",
-      "openRawDxfHint": "Tarayıcıda okunur; büyük çizimlerde uzun sürer",
-      "actions": {
-        "openRawDxf": "Ham DXF'i Aç"
-      },
-      "errors": {
-        "sceneFailed": "Hızlı görünüm hazırlanamadı.",
-        "sceneFailedWith": "Hızlı görünüm hazırlanamadı: {{error}}",
-        "sceneUnavailable": "Hızlı görünüm bu sunucuda hazırlanamıyor."
-      },
-      "messages": {
-        "preparing": "Hazırlanıyor…",
-        "preparingQueued": "Hazırlanıyor (sırada)…",
-        "preparingPhase": "Hazırlanıyor: {{phase}}…"
-      },
-      "fields": {
-        "objects": "Nesne",
-        "civil3dClasses": "Civil 3D Sınıfı",
-        "converterErrors": "Dönüştürücü Hatası"
-      }
-    }
-  },
   "pdf": {
     "thumbnails": "Sayfalar",
     "page": "{{page}}. sayfa",
@@ -429,5 +226,81 @@
       "next": "Sonraki sonuç",
       "close": "Aramayı kapat"
     }
+  },
+  "cask": {
+    "sheetbar": "Paftalar",
+    "prev": "Önceki pafta",
+    "next": "Sonraki pafta",
+    "pick": "Pafta seç",
+    "position": "{{n}} / {{total}}",
+    "whole": "Çizimi sığdır",
+    "parts": {
+      "view": "Görünüm · {{name}}",
+      "combination": "{{name}} + {{n}}",
+      "choose": "Görünecek bilgiler",
+      "hint": "Birlikte gösterilecek bilgileri seçin. Sayılar blok içindekiler hariç tüm dosyayı kapsar.",
+      "nested": "Blok içinde",
+      "needOne": "En az bir kategori seçin.",
+      "apply": "Uygula",
+      "close": "Kapat",
+      "original": "Tam orijinal",
+      "restore": "Seçime dön",
+      "failed": "Seçim açılamadı. Çizimi tam orijinal üzerinden kontrol edin.",
+      "texts": "Çizim yazıları",
+      "current": "Bu pafta",
+      "outside": "Pafta dışı",
+      "file": "Tüm dosya",
+      "search": "Yazı ara",
+      "all": "Tüm kategoriler",
+      "found": "{{n}} sonuç · Çizimde konumunu görmek için bir yazı seçin.",
+      "empty": "Gösterilecek yazı yok.",
+      "more": "Daha fazla",
+      "body": "Çizimin gövdesi",
+      "presentation": "Sunum",
+      "dimensions": "Ölçüler",
+      "identity": "Pafta kimliği",
+      "design": "Tasarım bilgileri",
+      "instructions": "Uygulama talimatları",
+      "law": "Mevzuat",
+      "management": "Yönetim",
+      "unresolved": "Sınıflandırılmamış",
+      "openOriginal": "Orijinali göster",
+      "lawHint": "Mevzuat atıfları çizimden alınmıştır. Hâlâ geçerli olup olmadığını kontrol edin."
+    },
+    "loading": "Çizim açılıyor",
+    "failed": "Çizim açılamadı. Tekrar deneyin veya dosyayı indirin.",
+    "changes": "Değişiklikler",
+    "changesCount": "V{{base}} sürümünden beri {{n}}",
+    "changesHere": "Bu paftada {{n}}",
+    "changesNone": "V{{base}} sonrası bu paftada değişiklik yok",
+    "newSheet": "Yeni pafta (V{{base}} içinde yok)",
+    "status": {
+      "added": "Eklendi",
+      "removed": "Silindi",
+      "changed": "Değişti",
+      "moved": "Taşındı",
+      "other": "tarama/eğri değişti"
+    },
+    "changesNotComparable": "Çizim birimleri V{{base}} sürümünden farklı, değişiklikler karşılaştırılamıyor",
+    "legend": "Renk açıklaması",
+    "prevChange": "Önceki değişiklik",
+    "nextChange": "Sonraki değişiklik",
+    "cloud": "İnceleme grubu",
+    "clusterAt": "{{total}} içinden {{n}}",
+    "changedMark": "değişti",
+    "renumbered": "Numara değişti {{from}} → {{to}}",
+    "previousUnreadable": "V{{base}} okunamadı (dosya kesik veya bozuk), karşılaştırılmadı",
+    "scaleDiffers": "Bu paftanın ölçeği V{{base}} ile farklı, karşılaştırılmadı",
+    "redrawn": "Çizgilerin neredeyse tamamı V{{base}} ile farklı; yeniden çizilmiş kabul edildi ve tek tek işaretlenmedi",
+    "changesSheets": "V{{base}} sonrası {{n}} pafta değişti",
+    "fileSummary": "Tüm sürüm: {{parts}}",
+    "sumNew": "{{n}} yeni",
+    "sumRemoved": "{{n}} kaldırıldı",
+    "sumRedrawn": "{{n}} yeniden çizildi",
+    "sumRenumbered": "{{n}} numara değişti",
+    "sumScale": "{{n}} ölçek farklı",
+    "shapesSkipped": "Çok fazla çizgi — bu paftada yalnızca yazı ve bloklar karşılaştırıldı (çizgi değişiklikleri kontrol edilmedi)",
+    "uncheckedCount": "{{n}} pafta çizgi kontrolü yapılmadı",
+    "unitsUnknown": "çizim birimi belirtilmemiş (uzunluk ve miktarları kontrol edin)"
   }
 }

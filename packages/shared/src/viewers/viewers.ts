@@ -28,15 +28,13 @@ export type ViewerKind =
  * - pdf: page-layout PDF of an office file, made by an optional converter plug-in. Office files
  *   are viewed in the browser without it (docx, odt, pptx, xlsx…); the PDF adds the exact layout.
  * - sheet: spreadsheet as compact JSON (SheetJS)
- * - dxf: DXF of a DWG (LibreDWG dwg2dxf); for a DXF only its text and encoding are read. Both are
- *   checked (Civil 3D objects, failed conversions) and repaired (values broken over lines)
- * - scene: the drawing's prebuilt 2D scene ("2B sahne"): dxf-viewer's scene built once on the
- *   server, so the browser shows large drawings without parsing the DXF (docs/features/VIEWERS.md)
+ * - dxf: DXF of a DWG (the CASK engine when CASK_ENGINE_URL is set); for a DXF only its text and
+ *   encoding are read. Both are checked (Civil 3D objects, failed conversions) and repaired
  * - text: plain text only (search and the "Sor" assistant); office text and speaker notes are
  *   read from the XML parts, no converter needed
  */
-export type PreviewKind = "pdf" | "sheet" | "dxf" | "scene" | "text";
-export const PREVIEW_KINDS: readonly PreviewKind[] = ["pdf", "sheet", "dxf", "scene", "text"];
+export type PreviewKind = "pdf" | "sheet" | "dxf" | "text";
+export const PREVIEW_KINDS: readonly PreviewKind[] = ["pdf", "sheet", "dxf", "text"];
 
 export type PreviewStatus = "pending" | "processing" | "ready" | "failed" | "unavailable";
 
@@ -104,8 +102,7 @@ function previewsOf(kind: ViewerKind, ext: string): { previews: PreviewKind[]; o
       // Delimited text has no layout worth printing.
       return { previews: ["sheet"], onDemand: ext === "csv" || ext === "tsv" ? [] : ["pdf"] };
     case "cad":
-      // The scene follows the DXF automatically (it is built from it).
-      return { previews: ["dxf"], onDemand: ["scene"] };
+      return { previews: ["dxf"], onDemand: [] };
     case "text":
     case "markdown":
     case "email":
@@ -220,14 +217,10 @@ export interface PreviewMeta {
   dxfBytes?: number;
   /** DXF: what the drawing holds and how it can be shown. */
   cad?: CadCheck;
-  /** Scene: the prebuilt 2D scene. */
-  scene?: CadSceneMeta;
-  /** Scene: build phase while processing. */
-  phase?: "parse" | "build" | "compress";
-  /** Scene: storage key of the model-space-only scene (server side; not sent to the browser). */
-  sceneModelKey?: string;
   /** Sheet thumbnails (kind "thumbs", server side): each page's JPEG inside the stored object. */
   thumbs?: SheetThumbEntry[];
+  /** CASK 엔진이 구운 DWG·DXF 썸네일의 그리는 방식 판(cask.thumbs/1 version) — 엔진 판이 다르면 시작 때 다시 굽는다. */
+  caskThumbs?: number;
 }
 
 /** One page's thumbnail in the stored thumbnails of a version: its byte range. */
@@ -274,21 +267,6 @@ export interface CadCheck {
   normalize?: CadNormalizeInfo;
 }
 
-/** The prebuilt 2D scene of a drawing (preview kind "scene"). */
-export interface CadSceneMeta {
-  /** Container size before and after gzip (the download). */
-  bytes: number;
-  gzBytes: number;
-  /** Model-space-only variant ("Yalnız Model Alanı"); null when the drawing has no paper-space entities (the full scene is the same). */
-  model: { bytes: number; gzBytes: number } | null;
-  batches: number;
-  layers: number;
-  /** Server build time per phase, milliseconds. */
-  timings: { parse: number; build: number; encode: number };
-  /** Container format version. */
-  format: number;
-}
-
 export interface VersionPreviewDto {
   versionId: string;
   fileId: string;
@@ -310,6 +288,11 @@ export interface VersionPreviewDto {
    * Without it office files are still viewed in the browser.
    */
   pdfConverter: boolean;
+  /**
+   * CASK: this install has the CASK drawing engine (CASK_ENGINE_URL). DWG/DXF then open in the CASK
+   * viewer straight from the engine, without waiting for the DXF preview.
+   */
+  caskEngine?: boolean;
   /** Security class of the file (#279): effective code, its name, the one set on the file. */
   securityClass?: string;
   securityClassName?: string;
