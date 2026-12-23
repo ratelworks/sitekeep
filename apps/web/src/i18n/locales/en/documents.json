@@ -1,14 +1,19 @@
 {
   "bim": {
-    "title": "Rebuild 3D BIM",
+    "title": "3D BIM and takeoff",
     "close": "Close",
-    "choose": "Select the architectural and structural drawings for one site. The latest versions will be used.",
+    "choose": "Select the drawings for one site. The latest versions are used to build the 3D BIM, and quantities are taken off when structural floor plans are included. Changes from the previous version are marked.",
     "empty": "Open a folder containing DWG or DXF files or upload drawings.",
-    "start": "Rebuild ({{count}})",
-    "pending": "Comparing drawings and building the model. Keep this window open.",
-    "busy": "Another model is being built. Try again shortly.",
+    "start": "Start ({{count}})",
+    "pending": "Building the 3D BIM. This can take a few minutes. You can close this window and open the same drawings again later.",
+    "model": "3D BIM",
+    "takeoff": "Takeoff",
+    "book": "Download takeoff",
+    "uncounted": "No structural floor plans were found, so quantities were not taken off. Select the structural drawings as well.",
     "denied": "View and download access to all selected drawings is required.",
-    "failed": "Could not rebuild. Select drawings from one site, up to 100 files and 200 MB in total."
+    "noPlan": "No plan with a floor name was found. Select the floor plans as well.",
+    "unread": "The drawings could not be read. Save them again in your CAD program and upload them.",
+    "failed": "The 3D BIM could not be built. Try again shortly. Up to 100 files and 200 MB in total."
   },
   "newFolder": {
     "title": "New Folder",

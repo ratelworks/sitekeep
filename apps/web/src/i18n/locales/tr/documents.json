@@ -1,14 +1,19 @@
 {
   "bim": {
-    "title": "3B BIM oluştur",
+    "title": "3B BIM ve metraj",
     "close": "Kapat",
-    "choose": "Aynı şantiyenin mimari ve statik çizimlerini seçin. Son sürümler kullanılır.",
+    "choose": "Aynı şantiyenin çizimlerini seçin. 3B BIM son sürümlerle oluşturulur, kat kalıp planları varsa metraj da çıkarılır. Önceki sürüme göre değişen yerler işaretlenir.",
     "empty": "DWG veya DXF dosyaları olan bir klasör açın veya çizim yükleyin.",
-    "start": "Oluştur ({{count}})",
-    "pending": "Çizimler karşılaştırılıyor ve model oluşturuluyor. Pencereyi açık tutun.",
-    "busy": "Başka bir model hazırlanıyor. Biraz sonra tekrar deneyin.",
+    "start": "Başlat ({{count}})",
+    "pending": "3B BIM oluşturuluyor. Birkaç dakika sürebilir. Pencereyi kapatıp aynı çizimlerle daha sonra yeniden açabilirsiniz.",
+    "model": "3B BIM",
+    "takeoff": "Metraj",
+    "book": "Metrajı indir",
+    "uncounted": "Kat kalıp planı bulunamadığı için metraj çıkarılmadı. Statik çizimleri de seçin.",
     "denied": "Seçili çizimleri görüntüleme ve indirme izni gerekiyor.",
-    "failed": "Aynı şantiyeden en fazla 100 dosya ve toplam 200 MB seçin."
+    "noPlan": "Kat adı yazan bir plan bulunamadı. Kat planlarını da seçin.",
+    "unread": "Çizimler okunamadı. CAD programında yeniden kaydedip yükleyin.",
+    "failed": "3B BIM oluşturulamadı. Biraz sonra tekrar deneyin. En fazla 100 dosya ve toplam 200 MB."
   },
   "newFolder": {
     "title": "Yeni Klasör",

@@ -3,9 +3,9 @@ import { createServer, type Server } from "node:http";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { Converters } from "../../src/previews/converters.js";
-import { caskChanges, caskDxf, changeMarks, caskSheets, caskThumbs, caskThumbsVersion } from "../../src/cask/engine.js";
+import { caskChanges, caskDxf, changeMarks, caskModel, caskModelFile, caskModelReceipt, caskSheets, caskThumbs, caskThumbsVersion } from "../../src/cask/engine.js";
 import { sheetsFromCask } from "../../src/sheets/extract.js";
 
 const SHEETS = {
@@ -68,6 +68,9 @@ beforeAll(async () => {
             removedSheets: [{ number: { text: "A-103" }, title: { text: "지붕층" } }],
           }),
         );
+      if (req.url === "/api/model") return res.writeHead(202).end(JSON.stringify({ schema: "cask.model-receipt/1", id: String(req.headers["x-cask-drawings"]), status: "building", reason: null, files: [] }));
+      if (req.url === "/api/model/k") return res.end(JSON.stringify({ schema: "cask.site/1" }));
+      if (req.url === "/api/model/k/bim.html") return res.end("<!doctype html>");
       if (req.url === "/healthz") return res.end(JSON.stringify({ ok: true, thumbsVersion: 3 }));
       if (req.url === "/api/thumbs")
         return res.end(JSON.stringify({ schema: "cask.thumbs/1", version: 3, width: 440, format: "jpeg", thumbs: [{ index: 1, sheet: "S2", jpeg: Buffer.from([0xff, 0xd8, 0xff, 1]).toString("base64") }] }));
@@ -113,6 +116,20 @@ describe("CASK 엔진 연결", () => {
     expect(calls).toEqual([]);
     expect(await readFile(out, "utf8")).toContain("SECTION");
     expect(seen.at(-1)).toMatchObject({ route: "/api/dxf", bytes: 3 });
+  });
+
+  it("현장 묶음 — 바이트 경계와 판만 알리고 이름은 보내지 않는다", async () => {
+    vi.stubEnv("CASK_ENGINE_URL", url);
+    try {
+      const made = await caskModel([{ bytes: Buffer.from("abc"), side: "both" }, { bytes: Buffer.from("de"), side: "old" }]);
+      expect([made.id, made.status]).toEqual(['[[3,"both"],[2,"old"]]', "building"]);
+      expect(seen.at(-1)).toEqual({ route: "/api/model", name: "", bytes: 5 });
+      expect((await caskModelFile("k", "bim.html")).toString()).toBe("<!doctype html>");
+      await expect(caskModelReceipt("k")).rejects.toThrow("cask.model-receipt/1");
+      await expect(caskModelReceipt("none")).rejects.toThrow("422");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("도곽마다 한 장 — 번호 없는 도곽은 순번, 도면명은 안쪽 제목 먼저", async () => {

@@ -384,24 +384,54 @@ export async function caskCompareDxf(
 }
 
 
-/** 파일 이름·저장소 주소는 엔진에 보내지 않는다. 버전 순서와 바이트 경계만 전달한다. */
-export async function caskSite(files: { extension: string; bytes: Buffer }[], env: NodeJS.ProcessEnv = process.env): Promise<Buffer> {
-  const base = caskEngineUrl(env);
+/** 새 판에만 · 이전 판에만 · 두 판에 모두 든 도면. */
+export type CaskSide = "new" | "old" | "both";
+
+/** cask.model-receipt/1 — 도면 묶음 하나로 세운 3D BIM 과 적산. id 는 도면 내용으로 정해지므로 같은 묶음이면 같다. */
+export interface CaskModelReceipt {
+  schema: "cask.model-receipt/1";
+  id: string;
+  status: "building" | "ready" | "failed";
+  /** 세우지 못한 까닭: unread(읽은 도면 없음) · noPlan(층 평면 없음) · 그 밖의 탈 */
+  reason: string | null;
+  files: string[];
+  /** 적산하지 못했으면 reason 에 까닭(noFrame = 층별 구조평면 없음) */
+  takeoff?: { reason: string | null };
+  /** 이전 판을 함께 보냈을 때만 */
+  change?: { counts: Record<string, number> } | null;
+}
+
+async function model(route: string, init: RequestInit = {}): Promise<Response> {
+  const base = caskEngineUrl();
   if (!base) throw new CaskEngineError("CASK_ENGINE_URL 이 없다");
-  const res = await outboundFetch("cask:engine", base + "/api/site", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/octet-stream",
-      "X-Cask-Drawings": JSON.stringify(files.map((f) => [f.extension, f.bytes.length])),
-    },
-    body: Buffer.concat(files.map((f) => f.bytes)),
-    signal: AbortSignal.timeout(CASK_TIMEOUT_MS),
-  }, { connection: "cask:engine" });
-  if (!res.ok || !res.headers.get("content-type")?.startsWith("text/html")) {
+  const res = await outboundFetch("cask:engine", `${base}/api/model${route}`, { ...init, signal: AbortSignal.timeout(CASK_TIMEOUT_MS) }, { connection: "cask:engine" });
+  if (!res.ok) {
     await res.body?.cancel();
-    throw new CaskEngineError("CASK " + res.status);
+    throw new CaskEngineError(`CASK 엔진 ${res.status}`);
   }
-  const result = Buffer.from(await res.arrayBuffer());
-  if (!result.subarray(0, 64).toString().startsWith("<!doctype html>")) throw new CaskEngineError("CASK HTML");
-  return result;
+  return res;
+}
+
+async function receipt(res: Response): Promise<CaskModelReceipt> {
+  const data = (await res.json()) as CaskModelReceipt;
+  if (data.schema !== "cask.model-receipt/1" || !Array.isArray(data.files)) throw new CaskEngineError("CASK 엔진 응답이 cask.model-receipt/1 이 아니다");
+  return data;
+}
+
+/** 한 현장의 도면들 → 3D BIM 과 적산의 영수증. 파일 이름·저장소 주소는 보내지 않는다. 바이트 경계와 판만 전한다. */
+export async function caskModel(files: { bytes: Buffer; side: CaskSide }[]): Promise<CaskModelReceipt> {
+  return receipt(await model("", {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream", "X-Cask-Drawings": JSON.stringify(files.map((f) => [f.bytes.length, f.side])) },
+    body: Buffer.concat(files.map((f) => f.bytes)),
+  }));
+}
+
+export async function caskModelReceipt(id: string): Promise<CaskModelReceipt> {
+  return receipt(await model(`/${id}`));
+}
+
+/** 결과 파일 하나(bim.html · takeoff.html · takeoff.xlsx). */
+export async function caskModelFile(id: string, name: string): Promise<Buffer> {
+  return Buffer.from(await (await model(`/${id}/${name}`)).arrayBuffer());
 }

@@ -308,34 +308,48 @@ describe("viewer API", () => {
     folderId = f.json().id;
   });
 
-  it("같은 현장 CAD의 판·순서와 검토 권한을 보존한다", async () => {
-    const a = await upload("Site-A.dwg", Buffer.from("AC1032 example"));
+  it("같은 현장 CAD의 판과 직전 판을 보내고 내줄 때마다 권한을 본다", async () => {
+    const past = await upload("Site-A.dwg", Buffer.from("AC1032 example"));
+    const a = await upload("Site-A.dwg", Buffer.from("AC1032 revised example"));
     const b = await upload("Site-B.dxf", Buffer.from(dxf([])));
     const other = await upload("Site-C.txt", Buffer.from("text"));
+    expect(a).not.toBe(past);
     const root = `/projects/${pid}/cask/site`;
     const run = (versions: string[]) => app.inject({ method: "POST", url: "/api/v1" + root, headers: { cookie }, payload: { versions } });
-    const build = vi.spyOn(engine, "caskSite").mockResolvedValue(Buffer.from("<!doctype html><title>Site</title>"));
+    const said = (status: engine.CaskModelReceipt["status"], more = {}): engine.CaskModelReceipt => ({ schema: "cask.model-receipt/1", id: "k", status, reason: null, files: [], ...more });
+    const build = vi.spyOn(engine, "caskModel").mockResolvedValue(said("building"));
+    const receipt = vi.spyOn(engine, "caskModelReceipt").mockResolvedValue(said("building"));
+    const file = vi.spyOn(engine, "caskModelFile").mockImplementation(async (_, name) => Buffer.from(name));
     vi.stubEnv("CASK_ENGINE_URL", "http://localhost");
     try {
-      expect((await run([])).statusCode).toBe(400);
-      expect((await run([a, a])).statusCode).toBe(400);
-      expect((await run([a, other])).statusCode).toBe(400);
+      for (const wrong of [[], [a, a], [a, other], ["x"]]) expect((await run(wrong)).statusCode).toBe(400);
       expect(build).not.toHaveBeenCalled();
       const started = await run([b, a]);
       expect(started.statusCode, started.body).toBe(202);
+      const sent = build.mock.calls[0]![0].map((f) => [f.side, f.bytes.toString().slice(0, 14)]);
+      expect(sent).toEqual([["both", dxf([]).slice(0, 14)], ["new", "AC1032 revised"], ["old", "AC1032 example"]]);
+      expect((await run([b])).statusCode).toBe(202);
+      expect(build.mock.calls[1]![0].map((f) => f.side)).toEqual(["new"]); // 고친 도면이 없으면 견주지 않는다
+
       const path = root + "/" + started.json().id;
-      await vi.waitFor(async () => expect((await call("GET", path)).json().state).toBe("ready"));
-      expect(build.mock.calls[0]![0].map((f) => f.extension)).toEqual(["dxf", "dwg"]);
+      expect((await call("GET", path)).json()).toEqual({ state: "building", reason: null, files: [], takeoff: null, changes: null });
+      receipt.mockResolvedValue(said("ready", { files: ["bim.html", "bim.ifc", "takeoff.html", "takeoff.xlsx"], takeoff: { reason: null }, change: { counts: { changed: 7 } } }));
+      expect((await call("GET", path)).json()).toEqual({ state: "ready", reason: null, files: ["bim.html", "takeoff.html", "takeoff.xlsx"], takeoff: null, changes: { changed: 7 } });
       expect((await call("GET", path.replace(pid, crypto.randomUUID()))).statusCode).toBe(404);
-      expect((await app.inject({ method: "GET", url: "/api/v1" + path + "/view" })).statusCode).toBe(401);
-      const view = await call("GET", path + "/view");
-      expect(view.statusCode).toBe(200);
-      expect(view.headers["content-security-policy"]).toContain("sandbox allow-scripts");
-      expect(view.headers["cache-control"]).toContain("no-store");
-      expect(view.body).toContain("<title>Site</title>");
-      expect((await call("GET", path + "/view")).statusCode).toBe(404);
+      expect((await app.inject({ method: "GET", url: "/api/v1" + path + "/bim.html" })).statusCode).toBe(401);
+      for (const name of ["bim.html", "takeoff.html"]) {
+        const view = await call("GET", `${path}/${name}`);
+        expect([view.statusCode, view.body]).toEqual([200, name]);
+        expect(view.headers["content-security-policy"]).toContain("sandbox allow-scripts");
+        expect(view.headers["cache-control"]).toContain("no-store");
+      }
+      const book = await call("GET", path + "/takeoff.xlsx");
+      expect(book.headers["content-disposition"]).toBe(`attachment; filename*=UTF-8''${encodeURIComponent("적산서.xlsx")}`);
+      for (const name of ["bim.ifc", "constructor"]) expect((await call("GET", `${path}/${name}`)).statusCode).toBe(404);
+      file.mockRejectedValueOnce(new engine.CaskEngineError("CASK 엔진 404"));
+      expect((await call("GET", path + "/bim.html")).statusCode).toBe(502);
     } finally {
-      build.mockRestore();
+      vi.restoreAllMocks();
       vi.unstubAllEnvs();
     }
   });
