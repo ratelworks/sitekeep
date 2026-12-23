@@ -7,7 +7,7 @@ const POLL_MS = 2000;
 type Drawing = { name: string; latest: { id: string }; id: string };
 type Props = { pid: string; files: Drawing[]; checked: Set<string> };
 type State = { state: "building" | "ready" | "failed"; reason: string | null; files: string[]; takeoff: string | null };
-type Made = { url: string; files: string[] };
+type Made = { url: string; files: string[]; takeoff: string | null };
 type Page = "bim" | "takeoff";
 
 /** 도면 → 3D BIM → 적산. 목록에 보이는 최신 판만 제시하고, 시작할 때 선택한 판을 고정한다. */
@@ -54,7 +54,7 @@ export function SiteReview({ pid, files, checked }: Props) {
         const said = await request<State>("GET", job, undefined, signal);
         if (signal.aborted) return;
         if (said.state === "ready") {
-          setMade({ url: "/api/v1" + job + "/", files: said.files });
+          setMade({ url: "/api/v1" + job + "/", files: said.files, takeoff: said.takeoff });
           return;
         }
         if (said.state === "failed") {
@@ -83,7 +83,7 @@ export function SiteReview({ pid, files, checked }: Props) {
           <button type="button" onClick={close}>{t("bim.close")}</button>
         </header>
         {made ? <>
-          {!counted && <p className="site-note">{t("bim.uncounted")}</p>}
+          {!counted && <p className="site-note">{t(made.takeoff === "noFrame" ? "bim.noFrame" : made.takeoff === "noHeight" ? "bim.noHeight" : "bim.uncounted")}</p>}
           <iframe key={page} title={page === "bim" ? t("bim.model") : t("bim.takeoff")} sandbox="allow-scripts" src={made.url + page + ".html"} />
         </> :
           <section>

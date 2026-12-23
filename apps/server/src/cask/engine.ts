@@ -395,7 +395,7 @@ export interface CaskModelReceipt {
   /** 세우지 못한 까닭: unread(읽은 도면 없음) · noPlan(층 평면 없음) · 그 밖의 탈 */
   reason: string | null;
   files: string[];
-  /** 적산하지 못했으면 reason 에 까닭(noFrame = 층별 구조평면 없음) */
+  /** 적산하지 못했으면 reason 에 까닭(noFrame = 층별 구조평면 없음, noHeight = 구조평면의 층 높이를 못 읽음) */
   takeoff?: { reason: string | null };
   /** 이전 판을 함께 보냈을 때만 */
   change?: { counts: Record<string, number> } | null;
